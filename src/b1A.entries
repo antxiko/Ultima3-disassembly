@@ -1,0 +1,19 @@
+0xA123  # A108 la mete en la pila: es la vuelta de la tabla A0CA
+0xAF4D  # AF37 la mete en la pila: es la vuelta de la tabla AEC8
+0xB23B  # B221 la mete en la pila: es la vuelta de la tabla B158
+0xB292  # B26E la mete en la pila
+0xB592  # B574 la mete en la pila
+0xA59F  # A580 la mete en la pila: es la vuelta de la rutina de la tienda
+0xA6AE  # A691 la mete en la pila
+0xA6FB  # A69D, destino metido en la pila
+0xA6E9  # A6A3, destino metido en la pila
+0xACAA  # AC87 la mete en la pila: es la vuelta de la tabla AB80
+0xB253  # B23E la mete en la pila
+0xB701  # B6E0 la mete en la pila
+0xB7C4  # B7A4 la mete en la pila
+0xA6BE  # tabla de tiendas A433, rutina de comprar armadura
+0xA70D  # tabla de tiendas A433, rutina de la comida
+0xA6D0  # tabla de tiendas A433
+0xA6EF  # tabla de tiendas A433
+0xBD18  # rutina de tres bytes a la que no llama nadie
+0xB650  # B585 la mete en la pila

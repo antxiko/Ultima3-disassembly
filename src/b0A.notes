@@ -1,0 +1,79 @@
+B 0xA000 ===== BANCO 0A, en 0xA000: las letras de los sitios y la gente de cada lugar =====
+D 0xA000 0xA014 t_juegos  Los juegos de letras: 0 mapas (y 1 y 2, sus letras que se mueven), 3 calabozo, 5 fuentes, 6 marcas, 7 el Rey del Tiempo y 8 la escena de salida
+F 0xA000 2
+D 0xA014 0xA03C t_gente_de  Donde empieza la gente de cada lugar, del 0 al 13h (el 2 y el 6 no tienen)
+F 0xA014 2
+D 0xA03C 0xA040 juego_mapas_mide  Cuanto miden, comprimidos, los dibujos y los colores
+F 0xA03C 2
+D 0xA040 0xA2A5 juego_mapas_dibujo  Los dibujos
+D 0xA2A5 0xA3B2 juego_mapas_color  Los colores
+D 0xA3B2 0xA7F2 mueve_0  Las letras que se mueven, primer cuadro: 544 bytes de dibujo y 544 de color
+F 0xA3B2 8
+D 0xA7F2 0xAAB2 mueve_1  El segundo cuadro: 352 y 352
+F 0xA7F2 8
+D 0xAAB2 0xAAB6 juego_calabozo_mide  Cuanto miden, comprimidos, los dibujos y los colores
+F 0xAAB2 2
+D 0xAAB6 0xAE86 juego_calabozo_dibujo  Los dibujos
+D 0xAE86 0xB027 juego_calabozo_color  Los colores
+D 0xB027 0xB02B juego_fuentes_mide  Cuanto miden, comprimidos, los dibujos y los colores
+F 0xB027 2
+D 0xB02B 0xB20C juego_fuentes_dibujo  Los dibujos
+D 0xB20C 0xB2C4 juego_fuentes_color  Los colores
+D 0xB2C4 0xB2C8 juego_marcas_mide  Cuanto miden, comprimidos, los dibujos y los colores
+F 0xB2C4 2
+D 0xB2C8 0xB3A4 juego_marcas_dibujo  Los dibujos
+D 0xB3A4 0xB3D3 juego_marcas_color  Los colores
+D 0xB3D3 0xB3D7 juego_tiempo_mide  Cuanto miden, comprimidos, los dibujos y los colores
+F 0xB3D3 2
+D 0xB3D7 0xB5BD juego_tiempo_dibujo  Los dibujos
+D 0xB5BD 0xB702 juego_tiempo_color  Los colores
+D 0xB702 0xB706 juego_escena_mide  Cuanto miden, comprimidos, los dibujos y los colores
+F 0xB702 2
+D 0xB706 0xB7DE juego_escena_dibujo  Los dibujos
+D 0xB7DE 0xB829 juego_escena_color  Los colores
+D 0xB829 0xB882 gente_sosaria  La gente de Sosaria: 22 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh. No se usa: 4917 no se llama en el mundo, donde los monstruos se siembran
+F 0xB829 4
+D 0xB882 0xB885 gente_sosaria_cola  Detras del FFh
+D 0xB885 0xB906 gente_lord_british  La gente de el castillo de Lord British: 32 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xB885 4
+D 0xB906 0xB909 gente_lord_british_cola  Detras del FFh
+D 0xB909 0xB98E gente_royal_city  La gente de Royal City: 33 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xB909 4
+D 0xB98E 0xB991 gente_royal_city_cola  Detras del FFh
+D 0xB991 0xB9EE gente_fawn  La gente de Fawn: 23 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xB991 4
+D 0xB9EE 0xB9F1 gente_fawn_cola  Detras del FFh
+D 0xB9F1 0xBA4E gente_yew  La gente de Yew: 23 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xB9F1 4
+D 0xBA4E 0xBA51 gente_yew_cola  Detras del FFh
+D 0xBA51 0xBAB2 gente_moon  La gente de Moon: 24 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBA51 4
+D 0xBAB2 0xBAB5 gente_moon_cola  Detras del FFh
+D 0xBAB5 0xBB16 gente_montor_east  La gente de Montor East: 24 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBAB5 4
+D 0xBB16 0xBB19 gente_montor_east_cola  Detras del FFh
+D 0xBB19 0xBB7E gente_montor_west  La gente de Montor West: 25 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBB19 4
+D 0xBB7E 0xBB81 gente_montor_west_cola  Detras del FFh
+D 0xBB81 0xBBE6 gente_grey  La gente de Grey: 25 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBB81 4
+D 0xBBE6 0xBBE9 gente_grey_cola  Detras del FFh
+D 0xBBE9 0xBC5A gente_death_gulch  La gente de Death Gulch: 28 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBBE9 4
+D 0xBC5A 0xBC5D gente_death_gulch_cola  Detras del FFh
+D 0xBC5D 0xBCB6 gente_devil_guard  La gente de Devil Guard: 22 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBC5D 4
+D 0xBCB6 0xBCB9 gente_devil_guard_cola  Detras del FFh
+D 0xBCB9 0xBD26 gente_dawn  La gente de Dawn: 27 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBCB9 4
+D 0xBD26 0xBD29 gente_dawn_cola  Detras del FFh
+D 0xBD29 0xBD66 gente_ambrosia  La gente de Ambrosia: 15 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBD29 4
+D 0xBD66 0xBD69 gente_ambrosia_cola  Detras del FFh
+D 0xBD69 0xBDDE gente_exodus  La gente de el castillo de Exodus: 29 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBD69 4
+D 0xBDDE 0xBDE1 gente_exodus_cola  Detras del FFh
+D 0xBDE1 0xBDF2 gente_templo_destreza  La gente de el templo de la destreza (amor), el templo de la fe (luna), el templo de la magia (sol), el templo de la fuerza (muerte): 4 fichas (figura y bit 7, si no se mueve; frase; X; Y) y FFh
+F 0xBDE1 4
+D 0xBDF2 0xC000 hueco_a  Relleno
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

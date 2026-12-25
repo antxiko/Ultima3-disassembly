@@ -1,0 +1,377 @@
+B 0x6000 ===== BANCO 1: siempre en 0x6000. Sitios, partidas guardadas, biblioteca de C, letras, grupo, menus y colores =====
+D 0x6000 0x6001 cruza_banco_1  Ultimo byte de `ld (EA39),hl`, que empieza en b00:5FFE
+L 0x6001 pon_letras_0_colores  Sigue pon_letras_0: los colores, y las letras que se mueven
+C 0x602E el bloque de las que se mueven, primer cuadro
+C 0x6031 32 letras desde la 8Ch
+C 0x6052 desde la A0h
+C 0x6073 desde la C0h
+C 0x608F desde la E0h
+C 0x60AA y sus colores
+D 0x6145 0x614B t_letras_desde  Desde que letra se cargan los juegos parciales
+L 0x614B pon_letras_parte  Cambia solo una parte del juego de letras: los calabozos, las fuentes, las marcas
+C 0x614E el banco 0A
+C 0x6159 su bloque
+C 0x6163 lo que miden los dibujos
+C 0x616F y los colores
+C 0x617D desde que letra
+C 0x6198 el primer tercio
+C 0x61B1 el segundo
+C 0x61CB el tercero
+C 0x61F3 y los colores, en los tres
+D 0x6222 0x62A9 t_lugares  Los 27 lugares, cinco bytes cada uno: banco, numero en ese banco, si da la vuelta, por donde se entra y musica
+L 0x62A9 musica_de  La musica del lugar A: a caballo la 4 y en barco la 6
+C 0x62AD a caballo
+C 0x62B4 en barco
+C 0x62C1 cinco bytes por lugar
+L 0x62B4 musica_barco  No van a caballo
+L 0x62BE musica_lugar  La del lugar
+L 0x62CB entrada_de  Por donde se entra en el lugar A
+L 0x62D9 trae_mapa  Trae el mapa del lugar A a C100, y una copia a D100
+C 0x62EF si da la vuelta
+C 0x62F3 su banco
+C 0x62F6 de 14h en adelante, un calabozo
+C 0x62FE 2.048 bytes, sin comprimir
+C 0x630A ocho pisos de 16 x 16
+L 0x6313 trae_mapa_comprimido  Los demas van en rachas
+C 0x6326 por filas en la ROM, por columnas en la RAM
+C 0x6329 64 filas
+L 0x632E trae_mapa_fila  Una fila
+L 0x6331 trae_mapa_casilla  Una casilla
+C 0x6345 a la fila siguiente
+L 0x6351 trae_mapa_fin  Vuelve el banco, y los colores del sitio
+C 0x635A la copia
+L 0x636A abre_rachas  Empieza a leer rachas en HL
+L 0x6372 byte_racha  El byte siguiente: bit 7, repetido
+C 0x6386 lo que queda por repetir
+L 0x63A0 byte_racha_sigue  Queda racha
+L 0x63AF byte_racha_suelto  Uno suelto
+D 0x63B8 0x63EA firma  "Ultima Msx2 version by Miki & Fujiwara Production": lo que se busca en la SRAM para saber si hay partidas
+L 0x63EA hay_sram  Mira si la SRAM lleva la firma: 0, si; 1, hay que prepararla
+C 0x63EC el banco 20h es la SRAM
+C 0x63F2 en el ultimo rincon
+L 0x63F5 hay_sram_letra  Letra a letra
+L 0x6407 hay_sram_otra  Coincide
+L 0x640C hay_sram_no  No coincide
+L 0x6415 firma_sram  Escribe la firma en la SRAM
+L 0x642D borra_personajes  Borra (FFh) los veinte personajes de la partida A
+C 0x6435 0x53D bytes por partida
+C 0x643E 1.300 bytes: 20 de 65
+L 0x644E borra_personaje  Borra el personaje E de la partida A
+L 0x647E hay_partida  Si la partida A tiene nombre
+C 0x6495 FFh: vacia
+L 0x649A hay_partida_no  No
+L 0x649B hay_partida_fin  Vuelve el banco
+L 0x64A4 hay_personaje  Si el personaje E de la partida A existe
+L 0x64CF hay_personaje_no  No
+L 0x64D0 hay_personaje_fin  Vuelve el banco
+L 0x64D9 guarda_nombre  El nombre de la partida A, a la SRAM
+L 0x64FB lee_nombre  Y de la SRAM
+L 0x651C lee_partida  Los 41 bytes de la partida A: nombre, grupo, sitio y senales
+L 0x653D guarda_partida  Y al reves, a la SRAM
+L 0x655F lee_personaje  Los 65 bytes del personaje E de la partida A, a BC
+L 0x6594 guarda_personaje  Y de BC a la SRAM
+L 0x65CA compara_signo  Compara HL y DE con signo. Biblioteca de C a la que no llama nadie
+L 0x65D2 compara_sin_signo  Si los signos son iguales
+L 0x65D8 divide_2n  A entre 2 elevado a B
+L 0x65D9 divide_2n_otra  Otra vez
+L 0x65DF divide_2n_signo  HL entre 2 elevado a B, con signo. No la llama nadie
+L 0x65E8 parte_2n_16  HL entre 2 elevado a B
+L 0x65E9 parte_2n_16_otra  Otra vez
+L 0x65F1 por_2n  A por 2 elevado a B
+L 0x65F2 por_2n_otra  Otra vez
+L 0x65F7 por_2n_16  HL por 2 elevado a B
+L 0x65F8 por_2n_16_otra  Otra vez
+L 0x65FD divide_8  A entre B: el cociente en A y el resto en B
+C 0x6600 ocho bits
+C 0x6603 resta mientras quepa
+L 0x6612 divide_signo  HL = HL / DE, con signo
+C 0x6614 el signo del dividendo
+C 0x6616 y el del resultado
+L 0x662D positivo  El valor absoluto de HL
+L 0x6630 cambia_signo  -HL
+L 0x6638 divide  HL = HL / DE; el resto, en DE
+C 0x663D dieciseis bits
+L 0x6654 multiplica_8  A = A * B
+L 0x6661 multiplica  HL = HL * DE
+L 0x6673 local_10_pon  Guarda HL en una variable de la pila. Biblioteca de C: hay una entrada por sitio
+L 0x6679 local_9_pon  Otra
+L 0x667F local_8_pon  Otra
+L 0x6685 local_7_pon  Otra. No la llama nadie
+L 0x668B local_6_pon  Otra
+L 0x6691 local_5_pon  Otra. No la llama nadie
+L 0x6697 local_4_pon  Otra
+L 0x669D local_3_pon  Otra. No la llama nadie
+L 0x66A3 local_pon  La misma, con el sitio en los dos bytes que siguen a la llamada
+C 0x66A4 el sitio: los dos bytes de detras
+L 0x66A9 local_pon_ya  Lo guarda
+L 0x66B0 local_10_lee  Trae a HL una variable de la pila
+L 0x66B6 local_9_lee  Otra
+L 0x66BC local_8_lee  Otra
+L 0x66C2 local_7_lee  Otra. No la llama nadie
+L 0x66C8 local_6_lee  Otra
+L 0x66CE local_5_lee  Otra. No la llama nadie
+L 0x66D4 local_4_lee  Otra
+L 0x66DA local_3_lee  Otra. No la llama nadie
+L 0x66E0 local_lee  La misma, con el sitio detras de la llamada
+L 0x66E7 local_lee_ya  Lo trae
+D 0x66ED 0x66FF t_compilador  "MSX-C ver 1.1 CRUN": la firma de la biblioteca del compilador
+D 0x66FF 0x6718 t_razas  Los nombres de las cinco razas
+D 0x6718 0x6753 t_oficios  Los de los once oficios
+D 0x6753 0x67C3 t_armas  Los de las armas (el 0 es no llevar nada)
+D 0x67C3 0x6805 t_armaduras  Los de las armaduras
+D 0x6805 0x6858 t_objetos  Los de los nueve objetos
+D 0x6858 0x6875 t_marcas  Los de las cuatro marcas
+D 0x6875 0x689A t_tablillas  Los de las cuatro tablillas
+D 0x689A 0x6DEA t_letra  Los dibujos de las 170 letras propias, ocho bytes cada una
+F 0x689A 8
+L 0x6DEA cursor_nuevo  El cursor aun no esta puesto
+L 0x6DF7 pon_cursor_menu  El cursor que gira, en la columna A y la fila E
+C 0x6E07 acabado de poner
+C 0x6E0E se ha movido?
+C 0x6E2A en SCREEN 4 devuelve lo que habia debajo
+L 0x6E15 cursor_movido  Si
+L 0x6E1A cursor_quieto  No
+L 0x6E1B cursor_mira  Lo apunta
+L 0x6E39 cursor_borra_5  En SCREEN 5 lo tapa con un espacio
+L 0x6E49 cursor_tiempo  Cada cuatro cuadros, otro dibujo
+L 0x6E5C cursor_pinta  Si toca pintarlo
+C 0x6E94 guarda lo que tapa
+L 0x6E68 cursor_guarda  Donde esta
+L 0x6E8E cursor_guarda_ya  Los ocho bytes de debajo
+L 0x6E99 cursor_letra  Las letras A4h a A7h
+L 0x6EBA espera_boton_cursor  Espera un boton con el cursor girando
+L 0x6EC4 espera_boton_suelto  Que los suelte
+L 0x6ED2 espera_boton_gira  Y que apriete uno
+L 0x6EE9 numeros_grupo  Los numeros de los cuatro en su ventana
+D 0x6EFD 0x6F05 t_rotulos  Los rotulos H (vida), M (magia), F (comida) y L (nivel)
+L 0x6F05 numeros  Los de uno: nombre, estado, vida, magia, comida y nivel
+C 0x6F1B cuatro filas por personaje
+C 0x6F2C el nombre
+C 0x6F34 estado, raza y oficio, en letras
+C 0x6F5C la vida
+C 0x6F78 la magia
+C 0x6FC3 la comida
+C 0x6FF8 el nivel
+D 0x7028 0x706A t_oficio  Seis bytes por oficio: dos letras, arma y armadura mayores, de que sale la magia y habilidad de ladron
+L 0x706A puede_arma  Si el oficio de HL puede con el arma E (la 15, todos)
+L 0x7085 puede_arma_si  Si
+L 0x7088 puede_arma_no  No
+L 0x708A puede_armadura  Lo mismo con la armadura E (la 7, todos)
+L 0x70A5 puede_armadura_si  Si
+L 0x70A8 puede_armadura_no  No
+L 0x70AA calcula_magia  La magia maxima, de la inteligencia y la sabiduria segun el oficio
+L 0x70E2 magia_formula  0, nada; impar, la sabiduria partida; par, la inteligencia; 5 y 6, la mitad de la mayor o la menor
+L 0x70EA magia_5  La mitad de la mayor
+L 0x70F9 magia_5_otra  La otra
+L 0x70FA magia_5_mitad  Entre dos
+L 0x70FE magia_6  La mitad de la menor
+L 0x710D magia_6_otra  La otra
+L 0x710E magia_6_mitad  Entre dos
+L 0x7112 magia_impar  La sabiduria, entera o a medias
+L 0x7122 magia_par  La inteligencia, entera o a medias
+D 0x712D 0x7146 t_raza  Cinco bytes por raza: una letra y el tope de fuerza, destreza, inteligencia y sabiduria
+D 0x7146 0x714B t_estado  La letra de cada estado: G sano, P envenenado, C acatarrado, D muerto, A cenizas
+L 0x714B letras_de  Las cuatro letras de un personaje: estado, raza y oficio
+L 0x71C9 sube_atributo  Suma C al atributo E del personaje A, sin pasar del tope de su raza, y recalcula la magia
+C 0x7201 el tope
+L 0x7219 sube_atributo_pon  Lo deja
+L 0x7223 suma_vida  Suma DE a la vida de HL: 1 si se queda sin ella. A los muertos no les hace nada
+C 0x722B muerto o en cenizas
+L 0x7232 suma_vida_vivo  Vivo
+C 0x7242 menos de cero
+L 0x724E suma_vida_tope  Sin pasar de la maxima
+L 0x7261 suma_vida_pon  La deja
+L 0x726A cura  Suma DE a la vida y deja en F5h lo que de verdad ha subido
+L 0x7298 cura_cifra  En cifras, para el mensaje
+L 0x72A3 suma_magia  Suma E a la magia, entre 0 y la maxima
+L 0x72B1 suma_magia_vivo  Vivo
+L 0x72C3 suma_magia_tope  Sin pasar de la maxima
+L 0x72D1 suma_magia_pon  La deja
+L 0x72D7 cura_del_todo  Toda la vida (fuente buena)
+L 0x72DE cifra_mensaje  Deja el numero HL como texto E de los mensajes (F3h, F4h o F5h)
+L 0x72F6 quita_vida  Quita DE a la vida de HL; si no le queda, muere: 1
+C 0x7314 estado: muerto
+C 0x7320 uno menos
+L 0x732A quita_vida_no  Sigue vivo
+L 0x732C envenena_fuente  Dano de trampa (fuente mala)
+D 0x7336 0x733E t_dano_piso  Lo que dana una trampa, por piso
+L 0x733E dano_trampa  De 0 a 77, mas lo del piso
+L 0x734F limpia  Se cura de lo que tenga, menos de la muerte (fuente que limpia)
+L 0x7360 veneno  Envenena a quien este sano: 1
+L 0x7373 veneno_no  Ya tenia algo
+L 0x7375 catarro  Acatarra a quien este sano o envenenado
+L 0x7386 resucita  Vuelve a la vida sin vida ni magia
+L 0x73A5 quita_dano  Dano E a HL, con su mensaje, si no esta muerto
+L 0x73B3 quita_dano_ya  Sin mirar
+L 0x73C9 trampa_veneno  Una trampa que envenena
+L 0x73E0 trampa_catarro  Una trampa que acatarra
+L 0x73ED trampa  Cae en una trampa: la esquiva, le envenena, le acatarra, o hiere a uno o a todos
+L 0x7400 trampa_cae  No la ha esquivado
+C 0x7404 una de cuatro
+L 0x7420 trampa_catarro_va  Catarro
+L 0x7423 trampa_va  A la que toque
+L 0x7428 trampa_vuelve  Hecho
+L 0x7429 trampa_gas  Veneno a los cuatro
+L 0x7447 trampa_uno  Dano a uno
+L 0x7456 trampa_todos  Dano a los cuatro
+L 0x747A esquiva  Destreza mas la habilidad del oficio, contra un numero al azar de 0 a 255
+L 0x749E esquiva_no  No la esquiva
+L 0x74A0 menu  Un menu con cursor: HL donde, E filas, C opciones. Devuelve la elegida, FFh si se deja
+C 0x74C0 donde estaba
+C 0x74FB el segundo boton lo deja
+L 0x74B8 menu_columnas  Cuantas columnas
+L 0x74D4 menu_suelta  Que suelte el boton
+L 0x74E2 menu_espera  Mira los mandos
+C 0x74E9 fila por columnas mas columna
+L 0x74F8 menu_no_boton  No ha elegido
+L 0x750A menu_mueve  Hacia donde
+C 0x7515 arriba
+C 0x7522 abajo
+C 0x752F izquierda
+C 0x753C derecha
+L 0x7525 menu_abajo  Abajo
+L 0x7532 menu_izquierda  Izquierda
+L 0x753F menu_derecha  Derecha
+L 0x7549 menu_cabe  Si cae dentro
+L 0x758A menu_vuelta  Se sale: da la vuelta, si el menu lo permite
+L 0x75A1 menu_vuelta_izq  Por la izquierda
+L 0x75B5 menu_vuelta_sube  La ultima fila que tenga
+L 0x75D0 menu_vuelta_abajo  Por abajo
+L 0x75E1 menu_vuelta_arriba  Por arriba
+L 0x760E menu_pagina  O pide otra pagina: 80h o 81h
+L 0x7625 menu_cursor  Pinta el cursor donde toque
+L 0x7645 casilla_calabozo  Que hay en la casilla X = A, Y = E de este piso
+C 0x764F 256 por piso
+C 0x765E 16 por fila
+L 0x7668 pon_calabozo  Pone C en ella
+L 0x7692 vacia_calabozo  La que se pisa, a 0Dh: suelo
+L 0x769F casilla  Que hay en la casilla X = A, Y = E del mapa
+C 0x76A4 se sale del mapa
+L 0x76B9 casilla_fuera  Fuera: hierba, o la vuelta
+C 0x76BD 22h
+L 0x76C3 casilla_vuelta  Da la vuelta
+L 0x76DC pon_mapa  Pone C en el mapa, y en la pantalla si se ve
+C 0x7701 desde la primera columna que se ve
+L 0x771B pon_mapa_ve  Si se ve
+C 0x7734 tapada por lo que no se ve
+L 0x7750 casilla_grupo  La casilla en que se esta
+D 0x775B 0x7764 t_dx  Lo que suma a la X cada rumbo
+D 0x7764 0x776D t_dy  Lo que suma a la Y
+L 0x776D casilla_delante  La casilla de delante
+L 0x7773 casilla_a  La que hay A pasos adelante
+L 0x77B0 hay_cofre  Si hay un cofre: debajo, delante o detras de un mostrador
+C 0x77C4 en el calabozo, la casilla 0Bh
+L 0x77CA hay_cofre_no  No
+L 0x77CC hay_cofre_fuera  Fuera, la 10h
+C 0x77DC un mostrador: mira detras
+L 0x77E6 hay_cofre_si  Si
+L 0x77E9 hay_cofre_nada  No
+L 0x77EB pon_cofre  Deja un cofre donde se ha ganado la pelea
+L 0x7800 pon_cofre_fuera  Fuera, en la casilla del enemigo
+L 0x781A quita_cofre  Quita el cofre que se abre
+C 0x7871 lo que habia debajo, en la copia del mapa
+C 0x7880 si era el propio cofre, suelo
+L 0x7825 quita_cofre_fuera  Fuera
+L 0x785C quita_cofre_ya  En esa casilla
+L 0x7882 quita_cofre_pon  La deja, y hay que repintar
+L 0x789A abre_cofre  Abre un cofre: E la habilidad contra la trampa
+C 0x78AF en el castillo de Lord British o en un pueblo
+C 0x78BF a medias, le descubren: ya no son amigos
+C 0x78D6 el pico de plata
+C 0x78DF el de oro
+C 0x78E7 de 48 a 100 monedas
+C 0x78F7 la trampa
+C 0x7902 salta si el azar pasa de la habilidad
+L 0x78BA cofre_robo  Le pueden ver
+L 0x78CD cofre_dentro  Que lleva
+L 0x7903 cofre_plata  El pico de plata: calabozo 17h, en X = 1, Y = 15, y una sola vez
+L 0x7934 cofre_plata_no  No es ese
+L 0x7936 cofre_oro  El de oro: lugar 3, en X = 32, Y = 21, y una sola vez
+L 0x7968 cofre_oro_no  No es ese
+L 0x796A pon_casilla_en  Pone la casilla C en el punto X = HL, Y = DE de la pantalla
+D 0x798A 0x79AA pal_mundo  Paleta 0: el mundo
+D 0x79AA 0x79CA pal_salida  Paleta 7: la escena de salida
+D 0x79CA 0x79EA pal_ambrosia  Paleta 1: Ambrosia
+D 0x79EA 0x7A0A pal_portada  Paleta 6: la portada
+D 0x7A0A 0x7A2A pal_creditos  Paleta 8: el principio y los creditos
+D 0x7A2A 0x7A3C t_paletas  Las nueve paletas: 0, 2, 4 y 5 la misma, 1 Ambrosia, 3 la que haya puesta (los calabozos), 6 la portada, 7 la escena de salida y 8 el principio
+F 0x7A2A 2
+L 0x7A3C pon_sitio_colores  Trae la paleta de la clase de sitio A
+L 0x7A52 enciende_luz  Luz para A pasos: la vista se aclara poco a poco
+C 0x7A55 los nombres de debajo
+C 0x7A74 en una casilla de viento se apaga
+L 0x7A59 enciende_luz_otra  Un paso
+L 0x7A6E enciende_luz_viento  El viento
+L 0x7A94 enciende_luz_ya  Queda la cuenta
+D 0x7A9B 0x7ABB pal_vista  La paleta de la vista del calabozo, con toda la luz
+L 0x7ABB luz  Los colores de la vista con A de luz (0 a oscuras, 7 entera)
+L 0x7ABD luz_color  Un color
+L 0x7AF7 enciende  Los colores, poco a poco: A = 1 se encienden, 0 se apagan
+L 0x7AFC enciende_paso  Un paso de ocho
+L 0x7B00 enciende_espera  Cuatro cuadros
+L 0x7B17 enciende_apaga  Al reves
+L 0x7B1A enciende_pon  Los pone
+L 0x7B25 paleta_a  La paleta del sitio, con A de luz como mucho
+L 0x7B27 paleta_a_color  Un color
+L 0x7B50 color_a  Recorta el rojo, el verde y el azul de un color a E
+D 0x7B88 0x7BA8 pal_negra  Una paleta entera a cero
+L 0x7BA8 pon_colores  De golpe: A = 0 en negro; si no, la del sitio
+L 0x7BB2 pon_colores_negro  Negro
+L 0x7BB5 pon_colores_ya  Los 16
+L 0x7BBD espera_cuadros  Espera A cuadros
+L 0x7BC2 espera_cuadros_mas  Mas
+L 0x7BCA rumbo_repite  El rumbo, con repeticion a los 13 cuadros
+L 0x7BDE rumbo_repite_mira  El mismo de antes
+L 0x7BF5 rumbo_repite_no  Todavia no
+L 0x7BF7 boton_1_repite  El primer boton, con repeticion a los 19 cuadros
+L 0x7C0B boton_1_repite_mira  El mismo
+L 0x7C22 boton_1_repite_no  Todavia no
+L 0x7C24 boton_2_repite  El segundo, igual. No la llama nadie
+L 0x7C51 a_screen_5  Pasa a SCREEN 5
+C 0x7C55 M4 y M3
+C 0x7C5F sin sprites de mas
+C 0x7C67 la pagina 2
+L 0x7C7F a_screen_4  Vuelve a SCREEN 4
+L 0x7C92 coloca_grupo  Pone a los cuatro en el sitio del grupo, y cuenta los vivos
+C 0x7CA3 el estado
+C 0x7CD7 de casillas a puntos
+L 0x7C99 coloca_uno  Uno
+L 0x7CBA coloca_muerto  Muerto
+L 0x7CBB coloca_pon  Su ficha
+L 0x7D26 coloca_vista  Lo que se ve empieza siete casillas a la izquierda y cinco arriba
+L 0x7D3F pinta_grupo  Los cuatro en la pantalla
+C 0x7D42 el primero, en el centro
+C 0x7D54 embarcados, solo el barco
+L 0x7D7C esconde_del_grupo  El A, fuera de la pantalla
+L 0x7D84 pinta_uno  Uno, donde diga su ficha
+L 0x7DBB pinta_si_se_ve  Si su casilla no esta tapada
+C 0x7DF5 tapada
+L 0x7DFF pinta_si_se_ve_si  Se ve
+L 0x7E03 mira_gema  El mapa entero, con la gema
+C 0x7E13 en un calabozo es otro
+C 0x7E32 la otra mitad de la pagina, segun sea el mundo o Ambrosia
+C 0x7E57 donde se esta
+L 0x7E1C mira_gema_mundo  En SCREEN 5
+L 0x7E3F mira_gema_ambrosia  Los demas
+L 0x7E42 mira_gema_pon  Copia el dibujo
+L 0x7E76 mira_gema_fin  Vuelve
+D 0x7E7C 0x7E8A t_plano  Que letra pinta cada casilla del plano de un calabozo
+L 0x7E8A plano_calabozo  El plano de este piso, de 16 x 16
+C 0x7E9C donde empieza el piso
+L 0x7EAA plano_fila  Una fila
+L 0x7EB4 plano_letra  Una letra
+C 0x7EF0 la primera fila se repite abajo
+L 0x7F01 plano_sigue  La siguiente
+L 0x7F06 plano_vuelta  Y la primera columna, a la derecha: el piso da la vuelta
+L 0x7F2B plano_fin  La esquina, y el cursor donde se esta
+L 0x7F60 carga_planos  Al arrancar: los dibujos del mundo y de Ambrosia, a la VRAM
+L 0x7F62 carga_planos_otro  Uno
+L 0x7F73 carga_planos_0  El primero
+L 0x7F76 carga_planos_banco  Su banco
+L 0x7F85 carga_planos_n  Su numero
+L 0x7F88 carga_planos_abre  8.192 bytes en rachas
+L 0x7FA0 carga_planos_byte  A la RAM
+L 0x7FBF carga_planos_sitio  Al lado izquierdo
+L 0x7FC2 carga_planos_pon  A la pagina 3
+L 0x7FCE carga_planos_fin  Vuelve el banco
+L 0x7FD5 plano_a_vram  128 lineas de 64 bytes

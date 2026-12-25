@@ -1,0 +1,28 @@
+B 0xA000 ===== BANCO 08, en 0xA000: los once oficios, los caballos y un barco =====
+D 0xA000 0xA240 dib_guerrero  Guerrero: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xA000 32
+D 0xA240 0xA480 dib_hermana  Hermana: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xA240 32
+D 0xA480 0xA6C0 dib_mago  Mago: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xA480 32
+D 0xA6C0 0xA900 dib_ladron  Ladron: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xA6C0 32
+D 0xA900 0xAB40 dib_caballero  Caballero: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xA900 32
+D 0xAB40 0xAD80 dib_bandolero  Bandolero: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xAB40 32
+D 0xAD80 0xAFC0 dib_poeta  Poeta: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xAD80 32
+D 0xAFC0 0xB200 dib_bruja  Bruja: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xAFC0 32
+D 0xB200 0xB440 dib_monje  Monje: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xB200 32
+D 0xB440 0xB680 dib_cientifico  Cientifico: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xB440 32
+D 0xB680 0xB8C0 dib_explorador  Explorador: nueve posturas de 16 x 16; dos sprites de 32 bytes que se suman
+F 0xB680 32
+D 0xB8C0 0xBAC0 dib_a_caballo  A caballo: cuatro rumbos, dos pasos
+F 0xB8C0 32
+D 0xBAC0 0xBE00 dib_barco_8  Un barco con sus colores, como el del banco 9. No lo lee nadie: 4E5E usa el otro
+F 0xBAC0 32
+D 0xBE00 0xC000 hueco_8  Ceros

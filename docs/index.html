@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultima - Kyoufu no Exodus (MSX2) - commented disassembly</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Ultima - Kyoufu no Exodus">
+  <p class="claim">The third Ultima, in Japanese and for the MSX2: four heroes, two moons and a demon about to wake. Here are <b>both worlds</b>, <b>the seven dungeons</b>, <b>every text translated</b> and the game finished. And its secrets: <b>the composer and the author, hidden in two towns</b>, an order to bribe guards and <b>pieces of the Famicom version</b> left inside.</p>
+  <p class="ficha"><b>Richard A. Garriott</b> - &copy; <b>Origin Systems</b> - &copy; <b>Pony Canyon</b> - <b>MSX2</b>, <b>256 KB</b> - Dump <b>18be429f...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>There are no screenshots from another emulator here.</b> Every picture comes from <b>the ROM's own data</b> or from <b>running it</b> on an emulator of ours.</p>
+<nav><a href="THE-GAME.html">The game</a><a href="THE-WORLD.html">The world</a><a href="TOWNS-AND-CASTLES.html">Towns and castles</a><a href="THE-DUNGEONS.html">The dungeons</a><a href="THE-TRADES.html">The trades</a><a href="THE-MONSTERS.html">The monsters</a><a href="THE-RULES.html">The rules</a><a href="THE-SOLUTION.html">The solution</a><a href="THE-PICTURES.html">The pictures</a><a href="THE-SOUND.html">The sound</a><a href="THE-TEXTS.html">The texts</a><span style="opacity:.35">|</span><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html">Under the hood</a><a href="es/" style="margin-left:auto;color:var(--oro)">En castellano</a></nav>
+<section id="numbers">
+  <h2>The cartridge in numbers</h2>
+  <div class="cifras"><div class="cifra"><b>100%</b><span>of the binary explained</span></div><div class="cifra"><b>2,020</b><span>routines and labels</span></div><div class="cifra"><b>47.3%</b><span>of the listing commented</span></div><div class="cifra"><b>48,636</b><span>bytes of code</span></div><div class="cifra"><b>213,508</b><span>bytes of data</span></div><div class="cifra"><b>0</b><span>bytes unidentified</span></div></div>
+</section>
+<section id="pages"><h2>What is inside</h2><div class="hall"><h3>The game</h3><ul><li><a href="THE-GAME.html">The game</a>: what it is about, the heroes and the orders.</li><li><a href="THE-WORLD.html">The world</a>: both maps, the moons and where to dig.</li><li><a href="TOWNS-AND-CASTLES.html">Towns and castles</a>: all the plans and what everyone says.</li><li><a href="THE-DUNGEONS.html">The dungeons</a>: all seven, floor by floor.</li><li><a href="THE-TRADES.html">The trades</a>: five races and eleven trades.</li><li><a href="THE-MONSTERS.html">The monsters</a>: the twenty-two, and where they appear.</li><li><a href="THE-RULES.html">The rules</a>: fights, spells, shops and objects.</li><li><a href="THE-SOLUTION.html">The solution</a>: from power-up to the credits.</li><li><a href="THE-PICTURES.html">The pictures</a>: the title, the letters and the people.</li><li><a href="THE-SOUND.html">The sound</a>: twelve tunes and twenty noises.</li><li><a href="THE-TEXTS.html">The texts</a>: all 669, translated.</li></ul></div><div class="hall"><h3>Curiosities</h3><ul><li><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a>: the hidden authors, the bribe and what was left inside.</li></ul></div><div class="hall"><h3>Under the hood</h3><ul><li><a href="UNDER-THE-HOOD.html">Under the hood</a>: the figures, who made it and the copies.</li></ul></div></section>
+<footer><p>This is documentation and preservation work: the code and artwork still belong to their authors and to Origin Systems / Pony Canyon, and the cartridge image is not distributed.</p></footer>

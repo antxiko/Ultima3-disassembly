@@ -1,0 +1,3 @@
+B 0x8000 ===== BANCO 10, en 0x8000: la imagen de la portada =====
+D 0x8000 0xA000 portada_1  La portada, SCREEN 5, en rachas: 15.696 bytes, primera parte
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

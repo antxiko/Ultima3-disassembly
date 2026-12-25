@@ -1,0 +1,37 @@
+0x4010  # INIT, la cabecera del cartucho (4002)
+0x4184  # gancho H.TIMI: 4040 escribe en FD9F `rst 30h / slot / 4184 / ret`
+0x44F3  # 44E3 y 44FF la meten en la pila: es la vuelta de las rutinas llamadas por banco e indice
+0x452A  # 4516 la mete en la pila: es la vuelta de las del banco 12
+0x4545  # 4539 la mete en la pila: es la vuelta de la musica
+0x57FA  # 57D9 la mete en la pila: es la vuelta de 5842 o 5861
+0x4086  # a esta no la llama nadie
+0x40B5  # a esta no la llama nadie
+0x40EB  # a esta no la llama nadie
+0x4103  # a esta no la llama nadie
+0x412D  # a esta no la llama nadie
+0x414F  # a esta no la llama nadie
+0x4163  # a esta no la llama nadie
+0x4176  # a esta no la llama nadie
+0x4183  # a esta no la llama nadie
+0x4187  # a esta no la llama nadie
+0x4189  # a esta no la llama nadie
+0x418B  # a esta no la llama nadie
+0x41B7  # a esta no la llama nadie
+0x41C5  # a esta no la llama nadie
+0x41D5  # a esta no la llama nadie
+0x41DB  # a esta no la llama nadie
+0x41DF  # a esta no la llama nadie
+0x420F  # a esta no la llama nadie
+0x4287  # a esta no la llama nadie
+0x42E3  # a esta no la llama nadie
+0x4326  # a esta no la llama nadie
+0x43C3  # a esta no la llama nadie
+0x4457  # a esta no la llama nadie
+0x44A7  # a esta no la llama nadie
+0x44B1  # a esta no la llama nadie
+0x44FF  # a esta no la llama nadie
+0x454F  # a esta no la llama nadie
+0x4637  # a esta no la llama nadie
+0x475E  # a esta no la llama nadie
+0x539F  # a esta no la llama nadie
+0x581F  # a esta no la llama nadie

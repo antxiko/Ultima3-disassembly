@@ -1,0 +1,9 @@
+B 0xA000 ===== BANCO 07, en 0xA000: mapas: Ambrosia, Moon, Montor West y Fawn =====
+D 0xA000 0xA008 t_mapas_7  Donde empieza cada mapa
+F 0xA000 2
+D 0xA008 0xA877 mapa_ambrosia  Mapa de Ambrosia: 64 x 64 casillas, por filas, en rachas
+D 0xA877 0xB097 mapa_moon  Mapa de Moon: 64 x 64 casillas, por filas, en rachas
+D 0xB097 0xB872 mapa_montor_west  Mapa de Montor West: 64 x 64 casillas, por filas, en rachas
+D 0xB872 0xBEBD mapa_fawn  Mapa de Fawn: 64 x 64 casillas, por filas, en rachas
+D 0xBEBD 0xC000 sobras_mapas_7  Restos: rachas de otros mapas y codigo del banco 0 (5F06 a 5FFF, montado una vez para otro sitio). No lo lee nadie
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

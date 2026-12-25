@@ -1,0 +1,14 @@
+B 0xA000 ===== BANCO 0B, en 0xA000: los retratos =====
+D 0xA000 0xA014 t_retratos_b  Donde empieza cada uno
+F 0xA000 2
+D 0xA014 0xA394 retrato_guerrero  Retrato: guerrero, 48 x 48 a 16 colores, en rachas
+D 0xA394 0xA6CC retrato_mago  Retrato: mago, 48 x 48 a 16 colores, en rachas
+D 0xA6CC 0xA9C2 retrato_ladron  Retrato: ladron, 48 x 48 a 16 colores, en rachas
+D 0xA9C2 0xAC89 retrato_bandolero  Retrato: bandolero, 48 x 48 a 16 colores, en rachas
+D 0xAC89 0xAF7B retrato_monje  Retrato: monje, 48 x 48 a 16 colores, en rachas
+D 0xAF7B 0xB1D7 retrato_cientifico  Retrato: cientifico, 48 x 48 a 16 colores, en rachas
+D 0xB1D7 0xB4FD retrato_explorador  Retrato: explorador, 48 x 48 a 16 colores, en rachas
+D 0xB4FD 0xB7B8 retrato_hermana  Retrato: hermana, 48 x 48 a 16 colores, en rachas
+D 0xB7B8 0xBACD retrato_caballero  Retrato: caballero, 48 x 48 a 16 colores, en rachas
+D 0xBACD 0xBD5C retrato_poeta  Retrato: poeta, 48 x 48 a 16 colores, en rachas
+D 0xBD5C 0xC000 hueco_b  Restos y ceros

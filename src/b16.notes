@@ -1,0 +1,3 @@
+B 0xA000 ===== BANCO 16, en 0xA000: vacio =====
+D 0xA000 0xC000 hueco_16  Ceros
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

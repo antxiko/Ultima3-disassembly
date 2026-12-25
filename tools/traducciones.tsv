@@ -1,0 +1,670 @@
+direccion	original	espanol	ingles
+01:66FF	ひと	Humano	Human
+01:6702	ようせい	Elfo	Elf
+01:6707	けものぞく	Hombre bestia	Beastman
+01:670E	こびと	Enano	Dwarf
+01:6713	まぞく	Demonio	Demon
+01:6718	せんし	Guerrero	Fighter
+01:671C	シスター	Hermana	Sister
+01:6721	まじゅつし	Mago	Wizard
+01:6728	とうぞく	Ladrón	Thief
+01:672E	きし	Caballero	Knight
+01:6731	さんぞく	Bandolero	Bandit
+01:6737	しじん	Poeta	Poet
+01:673C	ましょ	Bruja	Witch
+01:6740	そうりょ	Monje	Priest
+01:6745	かがくしゃ	Científico	Scientist
+01:674C	レンジヤー	Explorador	Ranger
+01:6753	そうびしていない	Sin arma	Nothing equipped
+01:675D	ナイフ	Cuchillo	Knife
+01:6761	こんぼう	Garrote	Club
+01:6767	パチンコ	Tirachinas	Slingshot
+01:676D	いしのおの	Hacha de piedra	Stone axe
+01:6773	ふきや	Cerbatana	Blowgun
+01:6777	せいどうのつるぎ	Espada de bronce	Bronze sword
+01:6782	やり	Lanza	Spear
+01:6785	まさかり	Hacha	Broad axe
+01:678A	ゆみや	Arco	Bow
+01:678E	はがねのつるぎ	Espada de acero	Steel sword
+01:6798	ゴーストバスター	Ghostbuster	Ghostbuster
+01:67A3	せんしのおの	Hacha de guerrero	Warrior's axe
+01:67AA	ぎんのゆみ	Arco de plata	Silver bow
+01:67B1	たいようのつるぎ	Espada del sol	Sword of the Sun
+01:67BB	てんのつるぎ	Espada del cielo	Sword of Heaven
+01:67C3	そうびしていない	Sin armadura	Nothing equipped
+01:67CD	ぬののふく	Ropa de tela	Cloth
+01:67D3	かわのよろい	Armadura de cuero	Leather armor
+01:67DA	せいどうのよろい	Armadura de bronce	Bronze armor
+01:67E4	てつのよろい	Armadura de hierro	Iron armor
+01:67EB	はがねのよろい	Armadura de acero	Steel armor
+01:67F4	りゅうのよろい	Armadura de dragón	Dragon armor
+01:67FC	だいちのよろい	Armadura de la tierra	Armor of Earth
+01:6805	ろうそく   	Vela	Candle
+01:680D	まほうのかぎ 	Llave mágica	Magic key
+01:6816	ジプシーのたま	Gema de gitana	Gypsy's gem
+01:6820	ときのすな  	Arena del tiempo	Sand of time
+01:6828	テント    	Tienda de campaña	Tent
+01:6830	ぎんのつるはし	Pico de plata	Silver pickaxe
+01:6839	おうごんのつるはし	Pico de oro	Golden pickaxe
+01:6844	ぎんのつのぶえ	Cuerno de plata	Silver horn
+01:684E	ハートのじしゃく	Imán de corazones	Heart magnet
+01:6858	ちからのしるし	Marca de la fuerza	Mark of Force
+01:6860	ひのしるし	Marca del fuego	Mark of Fire
+01:6866	へびのしるし	Marca de la serpiente	Mark of the Snake
+01:686E	おうのしるし	Marca del rey	Mark of the King
+01:6875	あいのせきばん	Tablilla del amor	Tablet of Love
+01:687E	つきのせきばん	Tablilla de la luna	Tablet of the Moon
+01:6887	たいようのせきばん	Tablilla del sol	Tablet of the Sun
+01:6892	しのせきばん	Tablilla de la muerte	Tablet of Death
+02:819C	だれが	¿Quién?	Who?
+02:81A2	だれに	¿A quién?	To whom?
+02:92DE	LEVEL    ほうこう	LEVEL (piso) / Dirección	LEVEL / Direction
+0C:A340	しのどうくつ/とかいてある	Pone: «Cueva de la muerte».	It says: "Cave of death".
+0C:A34F	ひみつの みち/とかいてある	Pone: «Camino secreto».	It says: "Secret path".
+0C:A35E	みえること かならずしも/しんならず/とかいてある	Pone: «Lo que se ve no siempre es verdad».	It says: "What you see is not always true".
+0C:A37A	くじけるでないぞ/とかいてある	Pone: «No desfallezcáis».	It says: "Do not lose heart".
+0C:A38D	グレムリンに/きをつけるがよい/とかいてある	Pone: «Cuidado con los gremlins».	It says: "Beware of gremlins".
+0C:A3A6	わなに きをつけるがよい/とかいてある	Pone: «Cuidado con las trampas».	It says: "Beware of traps".
+0C:A3BB	おうごんと わなのみち/とかいてある	Pone: «Camino de oro y trampas».	It says: "Path of gold and traps".
+0C:A3CF	おうごんへの わな/とかいてある	Pone: «Trampas hacia el oro».	It says: "Traps on the way to the gold".
+0C:A3E1	おうごんの どうくつ/とかいてある	Pone: «Cueva de oro».	It says: "Golden cave".
+0C:A3F5	もどるがよい!/とかいてある	Pone: «¡Volved atrás!».	It says: "Turn back!".
+0C:A406	ここには ない/とかいてある	Pone: «Aquí no está».	It says: "It is not here".
+0C:A415	4つのひろま/とかいてある	Pone: «Cuatro salas».	It says: "Four halls".
+0C:A423	しが まっている/とかいてある	Pone: «La muerte os espera».	It says: "Death awaits".
+0C:A434	ちずを たしかめよ/とかいてある	Pone: «Mirad bien el mapa».	It says: "Check your map".
+0C:A446	グレムリンに/きをつけるがよい/とかいてある	Pone: «Cuidado con los gremlins».	It says: "Beware of gremlins".
+0C:A45F	もどるがよい/とかいてある	Pone: «Volved atrás».	It says: "Turn back".
+0C:A46F	ときは まっている/とかいてある	Pone: «El tiempo espera».	It says: "Time is waiting".
+0C:A480	グレムリンとたから/とかいてある	Pone: «Gremlins y tesoros».	It says: "Gremlins and treasure".
+0C:A492	たからのやま!/とかいてある	Pone: «¡Montañas de tesoros!».	It says: "Heaps of treasure!".
+0C:A4A1	おうごんへの かいだん/とかいてある	Pone: «Escalera hacia el oro».	It says: "Stairway to gold".
+0C:A4B6	ときは かねなり/とかいてある	Pone: «El tiempo es oro».	It says: "Time is money".
+0C:A4C6	まやかしを みやぶれ/とかいてある	Pone: «No os dejéis engañar».	It says: "See through the deception".
+0C:A4D9	わなに きをつけるがよい/とかいてある	Pone: «Cuidado con las trampas».	It says: "Beware of traps".
+0C:A4EE	ときは あなたのよこに/とかいてある	Pone: «El tiempo está a tu lado».	It says: "Time is at your side".
+0C:A501	もえさかる ほのう/とかいてある	Pone: «Llamas ardientes».	It says: "Blazing flames".
+0C:A512	きけんなとびら/とかいてある	Pone: «Puertas peligrosas».	It says: "Dangerous doors".
+0C:A522	いりくんだめいろ/とかいてある	Pone: «Laberinto enredado».	It says: "Tangled maze".
+0C:A533	かぜのように あるけ/とかいてある	Pone: «Andad como el viento».	It says: "Walk like the wind".
+0C:A546	グレムリンのまち/とかいてある	Pone: «Pueblo de los gremlins».	It says: "Gremlin town".
+0C:A557	あくまのすみか/とかいてある	Pone: «Morada del demonio».	It says: "Lair of the demon".
+0C:A566	わなだ!/もどるがよい/とかいてある	Pone: «¡Es una trampa! Volved atrás».	It says: "It's a trap! Turn back".
+0C:A57C	ほのおのへや/とかいてある	Pone: «Sala de las llamas».	It says: "Room of flames".
+0C:A58A	おろかものたちよ/まちわびていたぞ/とかいてある	Pone: «Necios, os estaba esperando».	It says: "Fools, I have been waiting for you".
+0C:A5A5	なぞのまがりかど/とかいてある	Pone: «Esquina misteriosa».	It says: "The mysterious corner".
+0C:A5B8	ざいほうとわな/とかいてある	Pone: «Tesoros y trampas».	It says: "Treasure and traps".
+0C:A5C8	やみに きをつけるがよい/とかいてある	Pone: «Cuidado con la oscuridad».	It says: "Beware of the dark".
+0C:A5DD	きけん!!/とかいてある	Pone: «¡¡Peligro!!».	It says: "Danger!!".
+0C:A5EA	ちずを たしかめよ/とかいてある	Pone: «Mirad bien el mapa».	It says: "Check your map".
+0C:A5FC	すぐそこに/とかいてある	Pone: «Muy cerca».	It says: "Very near".
+0C:A60A	ひみつは やみのなかに/とかいてある	Pone: «El secreto está en la oscuridad».	It says: "The secret lies in the dark".
+0C:A61D	くるったどうくつ/とかいてある	Pone: «Cueva de la locura».	It says: "Cave of madness".
+0C:A62E	きょうふの じゅうじろ/とかいてある	Pone: «Encrucijada del terror».	It says: "Crossroads of terror".
+0C:A643	まやかしを みやぶれ/とかいてある	Pone: «No os dejéis engañar».	It says: "See through the deception".
+0C:A656	とぎれたみち/とかいてある	Pone: «Camino cortado».	It says: "The broken path".
+0C:A665	くるったどうくつ/とかいてある	Pone: «Cueva de la locura».	It says: "Cave of madness".
+0C:A676	グレムリンと/わなとたから/とかいてある	Pone: «Gremlins, trampas y tesoros».	It says: "Gremlins, traps and treasure".
+0C:A68C	くらやみのへや/とかいてある	Pone: «Sala de las tinieblas».	It says: "Room of darkness".
+0C:A69B	かわいたひろま/とかいてある	Pone: «Sala reseca».	It says: "The dry hall".
+0C:A6AA	おしえのままに/とかいてある	Pone: «Haced lo que se os ha enseñado».	It says: "Follow the teachings".
+0C:A6B9	しろでいのれ/とかいてある	Pone: «Rezad en el castillo».	It says: "Pray at the castle".
+0C:A6C8	しんでんで いのれ/とかいてある	Pone: «Rezad en el templo».	It says: "Pray at the shrine".
+0C:A6DB		(vacío)	(empty)
+0C:A6DC	のむでない!/とかいてある	Pone: «¡No bebáis!».	It says: "Do not drink!".
+0C:A6EB	のむでない!/とかいてある	Pone: «¡No bebáis!».	It says: "Do not drink!".
+0C:A6FA	グレムリンに/きをつけるがよい/とかいてある	Pone: «Cuidado con los gremlins».	It says: "Beware of gremlins".
+0C:A713	やみと おうごん/とかいてある	Pone: «Oscuridad y oro».	It says: "Darkness and gold".
+0E:8200	はなす/まほう/たたかう/ステータス/どうぐ/わたす/とる/はしご/そのた	Hablar / Magia / Luchar / Estado / Objeto / Dar / Coger / Escalera / Otras	Talk / Magic / Fight / Status / Item / Give / Take / Ladder / More
+0E:8229	しょくりょう/ゴールド/うま/たいれつ/おくりもの/いのる	Comida / Oro / Caballo / Orden / Regalo / Rezar	Food / Gold / Horse / Order / Gift / Pray
+0E:8249	だれも いません	No hay nadie.	Nobody is there.
+0E:8253	クンテ/メドラ/ラー/シーラ/ウーラ/メドラス/カルーラ/ゴメドラ/メラー/アシュラム/ダクンテ/トドメラ/アルテラ/ダクメンテ/ダキニ/ナムソキア/クーン/ウネム/アリ/ミー/ウーダ/シーダ/ヨーダ/アルコト/セクイト/ホミー/アリナミ/ビエダ/スクーン/サラマンド/エスクーン/リインカ/なにも ありません	Kunte / Medora / Rā / Shīra / Ūra / Medorasu / Karūra / Gomedora / Merā / Ashuramu / Dakunte / Todomera / Arutera / Dakumente / Dakini / Namusokia (los 16 hechizos de magia); y siguen los 16 de fe	Kunte / Medora / Rā / Shīra / Ūra / Medorasu / Karūra / Gomedora / Merā / Ashuramu / Dakunte / Todomera / Arutera / Dakumente / Dakini / Namusokia (the 16 magic spells); the 16 faith spells follow
+0E:8279	メラー/アシュラム/ダクンテ/トドメラ/アルテラ/ダクメンテ/ダキニ/ナムソキア/クーン/ウネム/アリ/ミー/ウーダ/シーダ/ヨーダ/アルコト/セクイト/ホミー/アリナミ/ビエダ/スクーン/サラマンド/エスクーン/リインカ/なにも ありません	Merā / Ashuramu / Dakunte / Todomera / Arutera / Dakumente / Dakini / Namusokia (la segunda página de los de magia); y siguen los de fe	Merā / Ashuramu / Dakunte / Todomera / Arutera / Dakumente / Dakini / Namusokia (second page of the magic spells); the faith spells follow
+0E:82A6	クーン/ウネム/アリ/ミー/ウーダ/シーダ/ヨーダ/アルコト/セクイト/ホミー/アリナミ/ビエダ/スクーン/サラマンド/エスクーン/リインカ/なにも ありません	Kūn / Unemu / Ari / Mī / Ūda / Shīda / Yōda / Arukoto / Sekuito / Homī / Arinami / Bieda / Sukūn / Saramando / Esukūn / Rīnka (los 16 hechizos de fe); y «No hay nada»	Kūn / Unemu / Ari / Mī / Ūda / Shīda / Yōda / Arukoto / Sekuito / Homī / Arinami / Bieda / Sukūn / Saramando / Esukūn / Rīnka (the 16 faith spells); then "There is nothing"
+0E:82C8	セクイト/ホミー/アリナミ/ビエダ/スクーン/サラマンド/エスクーン/リインカ/なにも ありません	Sekuito / Homī / Arinami / Bieda / Sukūn / Saramando / Esukūn / Rīnka (la segunda página de los de fe); y «No hay nada»	Sekuito / Homī / Arinami / Bieda / Sukūn / Saramando / Esukūn / Rīnka (second page of the faith spells); then "There is nothing"
+0E:82F3	なにも ありません	No hay nada.	There is nothing.
+0E:82FD	{nombre}は/{cosa}GOLDを/てにいれた	{nombre} ha conseguido {cosa} de oro.	{name} got {thing} gold.
+0E:830D	はしごなんかないよ	Aquí no hay ninguna escalera.	There's no ladder here.
+0E:8318	しょくりょうを/みんなでわけた	Habéis repartido la comida entre todos.	You shared the food out among everyone.
+0E:8329	うまはいません	No tenéis caballos.	You have no horses.
+0E:8331	OK	OK	OK
+0E:8334	そんなにないよ	No tienes tanto.	You don't have that many.
+0E:833C	こうたいしました	Os habéis cambiado de sitio.	You swapped places.
+0E:8345	しかし/まほうは きかなかった	Pero la magia no ha hecho efecto.	But the magic had no effect.
+0E:8355	もうしわけ ありません/まだ できておりません	Lo sentimos mucho. Todavía no está hecho.	We are very sorry. It isn't finished yet.
+0E:836F	ほうりき/まりょく	Fe / Magia	Faith / Magic
+0E:8379	あたりがあかるくなった	Todo se ha iluminado a tu alrededor.	It grew bright all around.
+0E:8386	いっかいしたに/いどうします	Bajáis un piso.	You move down one floor.
+0E:8396	いっかいうえに/いどうします	Subís un piso.	You move up one floor.
+0E:83A6	あたりがいっそう/あかるくなった	Todo se ha iluminado todavía más.	It grew even brighter all around.
+0E:83B8	いどうします	Os trasladáis.	You are transported.
+0E:83C0	ちじょうに/もどります	Volvéis a la superficie.	You return to the surface.
+0E:83CE	マップを ひらきます	Desplegáis el mapa.	You open the map.
+0E:83DA	 たたかう/ まほう/ どうぐ	Luchar / Magia / Objeto	Fight / Magic / Item
+0E:83EC	{nombre}は/{cosa}のダメージを/うけた	{nombre} ha recibido {cosa} de daño.	{name} took {thing} damage.
+0E:83FD	{nombre}は/{cifra}を/やっつけた	{nombre} ha acabado con {cifra}.	{name} defeated the {number}.
+0E:8409	こうげきしっぱい	El ataque ha fallado.	The attack missed.
+0E:8414	わたしは まほうなんて/つかえません	Yo no sé usar la magia.	I cannot use magic.
+0E:8427	ほうこうは?	¿En qué dirección?	Which direction?
+0E:842E	ななめは ダメ	En diagonal no se puede.	Diagonals are no good.
+0E:8437	{nombre}は/{cosa}のダメージを/あたえた	{nombre} ha hecho {cosa} de daño.	{name} dealt {thing} damage.
+0E:8449	{nombre}は/しんでしまった	{nombre} ha muerto.	{name} has died.
+0E:8455	{cifra}を/ぜんめつさせた	Habéis aniquilado a: {cifra}.	You wiped out the {number}.
+0E:8461	パーティは /ぜんめつした	El grupo ha sido aniquilado.	The party was wiped out.
+0E:8471	そっちには /いけないよ	Por ahí no se puede ir.	You can't go that way.
+0E:847E	わなだ {nombre}は/{cosa}のダメージを/うけた	¡Una trampa! {nombre} ha recibido {cosa} de daño.	A trap! {name} took {thing} damage.
+0E:8494	{nombre}は/どくに おかされた	{nombre} está envenenado.	{name} has been poisoned.
+0E:84A2	わなだ/しかし {nombre}は/うまくよけた	¡Una trampa! Pero {nombre} la ha esquivado.	A trap! But {name} dodged it.
+0E:84B5	{nombre}は なにも/もっていません	{nombre} no lleva nada.	{name} is carrying nothing.
+0E:84C4	テントで ゆっくりやすみ/ぜんいんの たいりょくが/かいふくした	Habéis descansado en la tienda. Todos han recuperado fuerzas.	You rested in the tent. Everyone's strength recovered.
+0E:84E8	ときが とまった	El tiempo se ha parado.	Time has stopped.
+0E:84F2	なまあたたかい かぜが/ほおを なめた	Un viento tibio os ha acariciado la cara.	A lukewarm wind stroked your cheeks.
+0E:8508	しかし ふしぎなかぜが/ふいて まわりは/くらくなってしまった	Pero ha soplado un viento extraño y todo se ha quedado a oscuras.	But a strange wind blew and everything went dark.
+0E:852B	のぼる/おりる	Subir / Bajar	Go up / Go down
+0E:8534	グレムリンが あらわれた///{nombre}は/しょくりょうを/ぬすまれた	¡Un gremlin! Le ha robado la comida a {nombre}.	A gremlin appeared! It stole {name}'s food.
+0E:8556	へびのしるしを/はっけんした//だれがしるしを/おしますか	Habéis encontrado la marca de la serpiente. ¿Quién se la pone?	You found the Mark of the Snake. Who will press against it?
+0E:8577	うでをしるしに/おしつけると/うでに あとがのこった	Al apretar el brazo contra la marca, la señal se ha quedado grabada en él.	Pressing an arm against the mark left its imprint on it.
+0E:8595	ここには いずみが/あります/だれが のみますか?	Aquí hay una fuente. ¿Quién bebe?	There is a fountain here. Who will drink?
+0E:85B3	{nombre}がいずみの/みずを ひとくちのむと//とてもおいしいみずで/ちからが わいてきた	{nombre} ha tomado un sorbo de la fuente. El agua está buenísima y le ha devuelto las fuerzas.	{name} took a sip from the fountain. The water was delicious and strength welled up.
+0E:85E3	{nombre}がいずみの/みずを ひとくちのむと//どくが はいっていて/{nombre}はどくに/おかされてしまった	{nombre} ha tomado un sorbo de la fuente. Tenía veneno, y {nombre} se ha envenenado.	{name} took a sip from the fountain. It held poison, and {name} was poisoned.
+0E:8618	{nombre}がいずみの/みずを ひとくちのむと//へんなあじがして/きもちわるくなった	{nombre} ha tomado un sorbo de la fuente. Sabía raro y se ha puesto malo.	{name} took a sip from the fountain. It tasted odd and made them feel sick.
+0E:8644	{nombre}がいずみの/みずを ひとくちのむと//さわやかなみずで/からだから どくがぬけ//すがすがしい きもちに/なった	{nombre} ha tomado un sorbo de la fuente. El agua fresca le ha limpiado el veneno del cuerpo, y se siente como nuevo.	{name} took a sip from the fountain. The fresh water drew the poison out of the body, and {name} felt refreshed.
+0E:8688	ドアを あけた	Habéis abierto la puerta.	You opened the door.
+0E:8691	ちからのしるしを/はっけんした//だれがしるしを/おしますか	Habéis encontrado la marca de la fuerza. ¿Quién se la pone?	You found the Mark of Force. Who will press against it?
+0E:86B2	おうのしるしを/はっけんした//だれがしるしを/おしますか	Habéis encontrado la marca del rey. ¿Quién se la pone?	You found the Mark of the King. Who will press against it?
+0E:86D2	ひのしるしを/はっけんした//だれがしるしを/おしますか	Habéis encontrado la marca del fuego. ¿Quién se la pone?	You found the Mark of Fire. Who will press against it?
+0E:86F1	{nombre}のからだから/どくが きえさった	El veneno ha desaparecido del cuerpo de {nombre}.	The poison vanished from {name}'s body.
+0E:8706	{nombre}は/しんでいます	{nombre} está muerto.	{name} is dead.
+0E:8711	{nombre}は/はいに なっています	{nombre} es ceniza.	{name} is ashes.
+0E:871F	{nombre}は/はいから よみがえった	{nombre} ha renacido de sus cenizas.	{name} came back from the ashes.
+0E:872F	{nombre}は/いきかえった	{nombre} ha vuelto a la vida.	{name} came back to life.
+0E:8739	{nombre}ははいに/ なってしまいました	{nombre} se ha convertido en ceniza.	{name} has turned to ashes.
+0E:874A	こえが ひびいた/めのまえに あるのは/エクソダスの たいどうだ	Ha sonado una voz. Lo que tienes delante es el vientre de Exodus.	A voice rang out. What lies before you is the womb of Exodus.
+0E:8770	だいいちのさいだんに/ただしいせきばんを/おけ	Pon la tablilla correcta en el primer altar.	Place the correct tablet on the first altar.
+0E:878C	だいにのさいだんに/ただしいせきばんを/おけ	Pon la tablilla correcta en el segundo altar.	Place the correct tablet on the second altar.
+0E:87A7	だいさんのさいだんに/ただしいせきばんを/おけ	Pon la tablilla correcta en el tercer altar.	Place the correct tablet on the third altar.
+0E:87C3	だいよんのさいだんに/ただしいせきばんを/おけ	Pon la tablilla correcta en el cuarto altar.	Place the correct tablet on the fourth altar.
+0E:87DF	 せきばん/し/たいよう/あい/つき	Tablilla: Muerte / Sol / Amor / Luna	Tablet: Death / Sun / Love / Moon
+0E:87F3	あいの せきばんを/セットしました	Habéis colocado la tablilla del amor.	You set the Tablet of Love.
+0E:8806	たいようの せきばんを/セットしました	Habéis colocado la tablilla del sol.	You set the Tablet of the Sun.
+0E:881B	つきの せきばんを/セットしました	Habéis colocado la tablilla de la luna.	You set the Tablet of the Moon.
+0E:882E	しの せきばんを/セットしました	Habéis colocado la tablilla de la muerte.	You set the Tablet of Death.
+0E:8840	{nombre}が/とつぜん しょうめつした	{nombre} ha desaparecido de repente.	{name} suddenly vanished.
+0E:8852	すべての さいだんが/ふうじられ/あたりが しずかになった	Todos los altares han quedado sellados, y se ha hecho el silencio.	All the altars were sealed, and everything fell silent.
+0E:8876	エクソダスの/たいどうは やみ	El vientre de Exodus se ha parado.	The womb of Exodus has stopped.
+0E:8888	しっぱい した	Ha fallado.	It failed.
+0E:8891	どこからともなく/こえが ひびいた/{nombre}よ よくきたな/そなたの いのりにこたえ/ぎんのつのぶえを/さずけよう/そなたのまえに へびが/たちふさがったとき/ふくがよい	Una voz ha sonado de no se sabe dónde: «{nombre}, bienvenido. En respuesta a tu oración, te concedo el cuerno de plata. Hazlo sonar cuando la serpiente te cierre el paso».	A voice rang out from nowhere: "{name}, welcome. In answer to your prayer, I grant you the Silver Horn. Blow it when the snake stands in your way."
+0E:88EE	あなたは/とても しんじんぶかい/ひとですね	Eres una persona de mucha fe.	You are a very devout person.
+0E:8908	ありがとう	Gracias.	Thank you.
+0E:890F	ときのおうが あらわれた///ゆうしゃたちよ/よく ここまでまいられた/その ゆうきをたたえ/エクソダスをふういんする/せきばんの ひみつを/そなたたちに おしえよう/あい たいよう つき し/この じゅんじょで/さいだんに おくがよい	Ha aparecido el Rey del Tiempo. «¡Valientes! Bien habéis hecho en llegar hasta aquí. En honor a vuestro valor os diré el secreto de las tablillas que sellan a Exodus: amor, sol, luna, muerte. Ponedlas en los altares en este orden».	The Time Lord appeared. "Brave ones, well done for coming this far. To honour your courage I will tell you the secret of the tablets that seal Exodus: Love, Sun, Moon, Death. Place them on the altars in this order."
+0E:898F	{nombre}は/{cosa}ポイントの//たいりょくを/かいふくした	{nombre} ha recuperado {cosa} puntos de vida.	{name} recovered {thing} hit points.
+0E:89A9	どうぐ/ぶき/よろい	Objeto / Arma / Armadura	Item / Weapon / Armor
+0E:89B7	ぎんのつのぶえを ふいた/しかし なにも /おこらなかった	Habéis tocado el cuerno de plata, pero no ha pasado nada.	You blew the Silver Horn, but nothing happened.
+0E:89D7	ぎんのつるはしで/じめんを ほりおこすと//てんのつるぎが でてきた	Al cavar con el pico de plata ha salido la espada del cielo.	Digging with the Silver Pickaxe turned up the Sword of Heaven.
+0E:8A00	おうごんのつるはしで/じめんを ほりおこすと//だいちのよろいが/でてきた	Al cavar con el pico de oro ha salido la armadura de la tierra.	Digging with the Golden Pickaxe turned up the Armor of Earth.
+0E:8A2C	ぎんのつるはしで/じめんを ほりおこすと//なにも でてこなかった	Habéis cavado con el pico de plata, pero no ha salido nada.	You dug with the Silver Pickaxe, but nothing came up.
+0E:8A52	おうごんのつるはしで/じめんを ほりおこすと//なにも でてこなかった	Habéis cavado con el pico de oro, pero no ha salido nada.	You dug with the Golden Pickaxe, but nothing came up.
+0E:8A7A	うまに のりました	Habéis montado a caballo.	You mounted the horses.
+0E:8A84	うまを おりました	Os habéis bajado del caballo.	You dismounted.
+0E:8A8E	{nombre}は/はなを とりました	{nombre} ha cogido una flor.	{name} picked a flower.
+0E:8A9B	{nombre}は すでに/はなを もっています	{nombre} ya lleva una flor.	{name} already has a flower.
+0E:8AAE	きれいなおはなを/どうもありがとう//おれいに ハートの/じしゃくを/さしあげます	Muchísimas gracias por una flor tan bonita. A cambio, os doy el imán de corazones.	Thank you so much for the lovely flower. In return, please take this Heart Magnet.
+0E:8ADC	ひだかのりこ です/わたしの レコード/かってくれましたか?	Soy Noriko Hidaka. ¿Habéis comprado mi disco?	I'm Noriko Hidaka. Did you buy my record?
+0E:8AFE	ありがとう/いいきょくでしょ	Gracias. A que es una buena canción.	Thank you. It's a nice song, isn't it?
+0E:8B0F	ウソばっかり	¡Mentira!	You're lying!
+0E:8B17	わたすものが ありません	No tienes nada que darle.	You have nothing to give.
+0E:8B25	ありがとう	Gracias.	Thank you.
+0E:8B2C	なにか おなやみかな/うらなってみるかね	¿Te preocupa algo? ¿Quieres que te lo adivine?	Is something troubling you? Shall I tell your fortune?
+0E:8B41	はい/いいえ	Sí / No	Yes / No
+0E:8B48	それはざんねんなことじゃ	Pues es una pena.	That is a pity.
+0E:8B57	おかねがかかるよ/ 100GP/ 300GP/ 500GP/ 700GP/ 900GP	Cuesta dinero: 100 GP / 300 GP / 500 GP / 700 GP / 900 GP	It costs money: 100 GP / 300 GP / 500 GP / 700 GP / 900 GP
+0E:8B84	せっかくだけど/おかねがたりないよ	Lo siento, pero no te llega el dinero.	Sorry, but you don't have enough money.
+0E:8B99	なやみがあったら/またおいで	Vuelve cuando te preocupe algo.	Come back if something troubles you.
+0E:8BAA	わたしは いしゃです/どうしましたか?	Soy médico. ¿Qué le ocurre?	I am a doctor. What seems to be the matter?
+0E:8BC0	どくをけす      100GP/たいりょくのかいふく 200GP/いきかえらせる    500GP	Quitar el veneno, 100 GP / Recuperar la vida, 200 GP / Resucitar, 500 GP	Cure poison, 100 GP / Restore strength, 200 GP / Revive, 500 GP
+0E:8BF4	かぜをなおす     100GP/どくをけす      100GP/いきかえらせる    500GP/けんけつ	Curar el catarro, 100 GP / Quitar el veneno, 100 GP / Resucitar, 500 GP / Dar sangre	Cure a cold, 100 GP / Cure poison, 100 GP / Revive, 500 GP / Give blood
+0E:8C2E	ておくれだとおもいますが/ては つくしてみます	Creo que es demasiado tarde, pero haré todo lo que pueda.	I think it is too late, but I will do all I can.
+0E:8C48	やはりむりでした/{nombre}ははいに/なってしまいました	Era imposible. {nombre} se ha convertido en ceniza.	It was no use after all. {name} has turned to ashes.
+0E:8C62	たいりょくがひくすぎます	Tienes demasiada poca vida.	Your strength is too low.
+0E:8C71	ごきょうりょく/ありがとう/ジュースをどうぞ	Gracias por colaborar. Tenga, un zumo.	Thank you for your cooperation. Here, have some juice.
+0E:8C8D	うちのさけは うまいだろ/つくりかたが/とくべつなのさ	A que está bueno el vino de la casa. Es que lo hacemos de una manera especial.	Our drink is good, isn't it? We have a special way of making it.
+0E:8CAC	みたところ どこも/わるくないようですが	Por lo que veo, no tiene usted nada.	As far as I can see there's nothing wrong with you.
+0E:8CC4	おだいじに/なにかあったら また/どうぞ	Cuídese. Vuelva si le ocurre algo.	Take care. Do come back if anything happens.
+0E:8CDD	いらっしゃいませ/ここは ぶきやです	Bienvenidos. Esto es una tienda de armas.	Welcome. This is the weapon shop.
+0E:8CF2	いらっしゃいませ/ここは よろいやです	Bienvenidos. Esto es una tienda de armaduras.	Welcome. This is the armor shop.
+0E:8D07	いらっしゃいませ/ここは たべものやです	Bienvenidos. Esto es una tienda de comida.	Welcome. This is the food shop.
+0E:8D1E	いらっしゃいませ/ここは どうぐやです	Bienvenidos. Esto es una tienda de objetos.	Welcome. This is the tool shop.
+0E:8D35	のみすぎは からだに/どくだよ	Beber demasiado es malo para el cuerpo.	Drinking too much is bad for you.
+0E:8D49	いいことをおしえよう/うらで おもしろいことを/やっているよ	Te diré algo bueno: ahí detrás hacen cosas muy entretenidas.	Let me tell you something good: they do fun things round the back.
+0E:8D69	 かいますか/ うりますか	¿Compra o vende?	Buying or selling?
+0E:8D77	どれにしますか	¿Cuál quiere?	Which one would you like?
+0E:8D80	もういっぱいのむかね	¿Te tomas otro?	Another one?
+0E:8D8C	{nombre}はこれを/そうびできないけど/いいですか	{nombre} no puede llevar esto. ¿Lo quiere igualmente?	{name} can't equip this. Is that all right?
+0E:8DA6	{nombre}はそれいじょう/もてません	{nombre} no puede llevar más.	{name} can't carry any more.
+0E:8DB6	ありがとうございます/ほかにごようはありますか	Muchas gracias. ¿Desea algo más?	Thank you very much. Anything else?
+0E:8DD2	まいどありがとう/ございます	Gracias por su compra.	Thank you for your custom.
+0E:8DE5	せっかくだけど/それはうちでは/ひきとれません	Lo siento, pero eso aquí no se lo podemos comprar.	Sorry, but we can't take that here.
+0E:8E00	ここはいざかやだよ/いっぱい10GPだけど/やっていくかね	Esto es una taberna. El vaso son 10 GP. ¿Te quedas?	This is the tavern. A drink is 10 GP. Will you have one?
+0E:8E23	ありがとう	Gracias.	Thank you.
+0E:8E2A	ありがとう/じゃあ またな	Gracias. Hasta otra.	Thanks. See you.
+0E:8E3A	ここは うまごや/はやいうまがいるけど/かうかね/4とうで800GPだよ	Esto es un establo. Tenemos caballos rápidos. ¿Compráis? Los cuatro, 800 GP.	This is the stable. We have fast horses. Will you buy? Four of them for 800 GP.
+0E:8E64	わるいけどもううれないよ	Lo siento, ya no os puedo vender más.	Sorry, I can't sell you any more.
+0E:8E72	そうか/それはざんねん	Vaya, qué pena.	I see. What a pity.
+0E:8E7F	はやいうまだから/たいせつにな	Son caballos rápidos. Cuidadlos.	They're fast horses, so take good care of them.
+0E:8E90	ここはセーブデパートです/セーブしますか	Esto es el Departamento de Guardar. ¿Guardáis la partida?	This is the Save Department. Will you save?
+0E:8EAA	セーブしました/またどうぞ	Guardado. Hasta la próxima.	Saved. Please come again.
+0E:8EBB	きょうかいです/どんなごようですか?	Esto es una iglesia. ¿Qué desea?	This is the church. How can we help you?
+0E:8ED2	ざんげする/たましいをよびもどす	Confesarse / Llamar a un alma	Confess / Call back a soul
+0E:8EE7	いのりなさい///かみよ/あわれな こひつじを/すくいたまえ	Rezad. Oh, Dios, salva a estas pobres ovejas.	Pray. O God, save these poor lambs.
+0E:8F07	だれの?	¿La de quién?	Whose?
+0E:8F0D	900GP ごきふ/ねがいますがいいですか?	Pedimos un donativo de 900 GP. ¿Está de acuerdo?	We ask for a donation of 900 GP. Is that all right?
+0E:8F28	いのりがつうじなかった/ようです/もうしわけありません	Parece que la oración no ha llegado. Lo sentimos mucho.	It seems the prayer was not heard. We are very sorry.
+0E:8F47	ここはカジノだ/じゃんけんしてかつと/おかねが ばいになるよ/ゲームをやるかね?	Esto es un casino. Si ganas a piedra, papel o tijera, tu dinero se dobla. ¿Juegas?	This is the casino. Win at rock-paper-scissors and your money doubles. Will you play?
+0E:8F76	じゃあ またな	Pues hasta otra.	See you, then.
+0E:8F7F	いくらでやるかね/   10/   50/  100	¿Cuánto te juegas? 10 / 50 / 100	How much will you bet? 10 / 50 / 100
+0E:8F9B	グー/チョキ/パー	Piedra / Tijeras / Papel	Rock / Scissors / Paper
+0E:8FA7	おめでとう/なかなかやるじゃないか	Enhorabuena. No se te da nada mal.	Congratulations. You're pretty good.
+0E:8FBB	ざんねんだったな/これに こりずに/またくるんだな	Mala suerte. No escarmientes y vuelve.	Too bad. Don't let it put you off, come again.
+0E:8FD9	ここは きようさの/しんでんです/このしんでんを/しゅうりするために/100GPきふを/おねがいしたいのですが	Este es el templo de la destreza. ¿Nos daría 100 GP para arreglarlo?	This is the Shrine of Dexterity. Would you donate 100 GP to repair it?
+0E:9017	ここは まりょくの/しんでんです/このしんでんを/しゅうりするために/100GPきふを/おねがいしたいのですが	Este es el templo de la magia. ¿Nos daría 100 GP para arreglarlo?	This is the Shrine of Magic. Would you donate 100 GP to repair it?
+0E:9055	ここは ほうりきの/しんでんです/このしんでんを/しゅうりするために/100GPきふを/おねがいしたいのですが	Este es el templo de la fe. ¿Nos daría 100 GP para arreglarlo?	This is the Shrine of Faith. Would you donate 100 GP to repair it?
+0E:9093	ここは つよさの/しんでんです/このしんでんを/しゅうりするために/100GPきふを/おねがいしたいのですが	Este es el templo de la fuerza. ¿Nos daría 100 GP para arreglarlo?	This is the Shrine of Strength. Would you donate 100 GP to repair it?
+0E:90D0	ありがとうございます///おやさしいかたがた/もう100GP/おねがいできますか	Muchas gracias. Ya que son tan amables, ¿nos darían otros 100 GP?	Thank you very much. You kind people, could you spare another 100 GP?
+0E:90FF	それはざんねん	Es una pena.	That is a pity.
+0E:9108	おお かみよ!/いま まことのゆうしゃが/あらわれました/さあ ゆうしゃよ/このたいようのせきばんを/もっていかれるがよい	¡Oh, Dios! Por fin han aparecido los verdaderos valientes. Tomad, valientes, llevaos esta tablilla del sol.	O God! The true heroes have appeared at last. Come, heroes, take this Tablet of the Sun.
+0E:9149	おお かみよ!/いま まことのゆうしゃが/あらわれました/さあ ゆうしゃよ/このつきのせきばんを/もっていかれるがよい	¡Oh, Dios! Por fin han aparecido los verdaderos valientes. Tomad, valientes, llevaos esta tablilla de la luna.	O God! The true heroes have appeared at last. Come, heroes, take this Tablet of the Moon.
+0E:9188	おお かみよ!/いま まことのゆうしゃが/あらわれました/さあ ゆうしゃよ/このしのせきばんを/もっていかれるがよい	¡Oh, Dios! Por fin han aparecido los verdaderos valientes. Tomad, valientes, llevaos esta tablilla de la muerte.	O God! The true heroes have appeared at last. Come, heroes, take this Tablet of Death.
+0E:91C6	おお かみよ!/いま まことのゆうしゃが/あらわれました/さあ ゆうしゃよ/このあいのせきばんを/もっていかれるがよい	¡Oh, Dios! Por fin han aparecido los verdaderos valientes. Tomad, valientes, llevaos esta tablilla del amor.	O God! The true heroes have appeared at last. Come, heroes, take this Tablet of Love.
+0E:9205	{nombre}は たいようの/せきばんを てにいれた	{nombre} ha conseguido la tablilla del sol.	{name} got the Tablet of the Sun.
+0E:921B	{nombre}は つきの/せきばんを てにいれた	{nombre} ha conseguido la tablilla de la luna.	{name} got the Tablet of the Moon.
+0E:922F	{nombre}は しの/せきばんを てにいれた	{nombre} ha conseguido la tablilla de la muerte.	{name} got the Tablet of Death.
+0E:9242	{nombre}は あいの/せきばんを てにいれた	{nombre} ha conseguido la tablilla del amor.	{name} got the Tablet of Love.
+0E:9256	           うりね    かいね/ぬののふく      75GP   60GP/かわのふく     195GP  160GP/せいどうのよろい  575GP  460GP/てつのよろい   2500GP 2000GP/はがねのよろい  6130GP 4900GP/りゅうのよろい  8250GP 6600GP	(Vendemos / Compramos) Ropa de tela 75 / 60 GP; ropa de cuero 195 / 160; armadura de bronce 575 / 460; de hierro 2500 / 2000; de acero 6130 / 4900; de dragón 8250 / 6600	(We sell / We buy) Cloth 75 / 60 GP; leather 195 / 160; bronze armor 575 / 460; iron 2500 / 2000; steel 6130 / 4900; dragon 8250 / 6600
+0E:92F8	ぬののふく      75GP/かわのふく     195GP/せいどうのよろい  575GP/てつのよろい   2500GP/はがねのよろい  6130GP/りゅうのよろい  8250GP	Ropa de tela 75 GP / Ropa de cuero 195 / Armadura de bronce 575 / de hierro 2500 / de acero 6130 / de dragón 8250	Cloth 75 GP / Leather 195 / Bronze armor 575 / Iron armor 2500 / Steel armor 6130 / Dragon armor 8250
+0E:935A	ろうそく    5こ30GP/まほうのかぎ    50GP/ジプシーのたま   75GP/ときのすな     90GP/テント      100GP	Cinco velas 30 GP / Llave mágica 50 / Gema de gitana 75 / Arena del tiempo 90 / Tienda de campaña 100	Five candles 30 GP / Magic key 50 / Gypsy's gem 75 / Sand of time 90 / Tent 100
+0E:93A8	           うりね    かいね/ナイフ         5GP    4GP/こんぼう       30GP   25GP/パチンコ       60GP   50GP/いしのおの     125GP  100GP/ふきや       350GP  280GP/せいどうのつるぎ  200GP  160GP/やり        250GP  200GP	(Vendemos / Compramos) Cuchillo 5 / 4 GP; garrote 30 / 25; tirachinas 60 / 50; hacha de piedra 125 / 100; cerbatana 350 / 280; espada de bronce 200 / 160; lanza 250 / 200	(We sell / We buy) Knife 5 / 4 GP; club 30 / 25; slingshot 60 / 50; stone axe 125 / 100; blowgun 350 / 280; bronze sword 200 / 160; spear 250 / 200
+0E:9463	ナイフ         5GP/こんぼう       30GP/パチンコ       60GP/いしのおの     125GP/ふきや       350GP/せいどうのつるぎ  200GP/やり        250GP	Cuchillo 5 GP / Garrote 30 / Tirachinas 60 / Hacha de piedra 125 / Cerbatana 350 / Espada de bronce 200 / Lanza 250	Knife 5 GP / Club 30 / Slingshot 60 / Stone axe 125 / Blowgun 350 / Bronze sword 200 / Spear 250
+0E:94D7	           うりね    かいね/まさかり      400GP  320GP/ゆみや      1050GP  840GP/はがねのつるぎ   800GP  640GP/ゴーストバスター 1200GP  960GP/せんしのおの   2700GP 2160GP/ぎんのゆみ    6550GP 5240GP/たいようのつるぎ 4550GP 3640GP	(Vendemos / Compramos) Hacha 400 / 320 GP; arco 1050 / 840; espada de acero 800 / 640; Ghostbuster 1200 / 960; hacha de guerrero 2700 / 2160; arco de plata 6550 / 5240; espada del sol 4550 / 3640	(We sell / We buy) Broad axe 400 / 320 GP; bow 1050 / 840; steel sword 800 / 640; Ghostbuster 1200 / 960; warrior's axe 2700 / 2160; silver bow 6550 / 5240; sword of the sun 4550 / 3640
+0E:9594	まさかり      400GP/ゆみや      1050GP/はがねのつるぎ   800GP/ゴーストバスター 1200GP/せんしのおの   2700GP/ぎんのゆみ    6550GP/たいようのつるぎ 4550GP	Hacha 400 GP / Arco 1050 / Espada de acero 800 / Ghostbuster 1200 / Hacha de guerrero 2700 / Arco de plata 6550 / Espada del sol 4550	Broad axe 400 GP / Bow 1050 / Steel sword 800 / Ghostbuster 1200 / Warrior's axe 2700 / Silver bow 6550 / Sword of the sun 4550
+0E:960A	ひとつ1GPです/   10こ/   50こ/  100こ	Cada una, 1 GP: 10 / 50 / 100	1 GP each: 10 / 50 / 100
+0E:9629	ここはしょくあんです/どんなひとを/おのぞみですか?	Esto es la oficina de empleo. ¿Qué clase de persona busca?	This is the employment office. What sort of person are you after?
+0E:9648	のうりょくはそれぞれ/5いじょう25まで/ごうけい50です/  つよさ  00/  きようさ 00/  まほう  00/  ほうりき 00	Cada atributo, de 5 a 25 y 50 en total: fuerza 00 / destreza 00 / magia 00 / fe 00	Each ability from 5 to 25, 50 in all: strength 00 / dexterity 00 / magic 00 / faith 00
+0E:9693	なまえ {nombre}	Nombre: {nombre}	Name: {name}
+0E:9699	 せんし/ シスター/ まじゅつし/ とうぞく/ きし/ さんぞく/ しじん/ まじょ/ そうりょ/ かがくしゃ/ レンジャー	Guerrero / Hermana / Mago / Ladrón / Caballero / Bandolero / Poeta / Bruja / Monje / Científico / Explorador	Fighter / Sister / Wizard / Thief / Knight / Bandit / Poet / Witch / Priest / Scientist / Ranger
+0E:96E0	 ひと/ ようせい/ けものぞく/ こびと/ まぞく	Humano / Elfo / Hombre bestia / Enano / Demonio	Human / Elf / Beastman / Dwarf / Demon
+0E:96FE	これはヒミツだけど/いいことを/おしえてあげよう/アンブロシアのことを/きいたことがあるかい	Es un secreto, pero os contaré algo: ¿habéis oído hablar de Ambrosia?	This is a secret, but let me tell you something good: have you heard of Ambrosia?
+0E:9732	これはヒミツだけど/いいことを/おしえてあげよう/ドーンはなぞとまほうに/つつまれたまち	Es un secreto, pero os contaré algo: Dawn es un pueblo envuelto en misterio y magia.	This is a secret, but let me tell you something good: Dawn is a town wrapped in mystery and magic.
+0E:9764	これはヒミツだけど/いいことを/おしえてあげよう/2つのつきのなぞを/といてみな	Es un secreto, pero os contaré algo: resolved el misterio de las dos lunas.	This is a secret, but let me tell you something good: solve the riddle of the two moons.
+0E:9791	これはヒミツだけど/いいことを/おしえてあげよう/フォーンでへびのことを/ききだしな	Es un secreto, pero os contaré algo: preguntad por la serpiente en Fawn.	This is a secret, but let me tell you something good: ask about the snake in Fawn.
+0E:97C2	これはヒミツだけど/いいことを/おしえてあげよう/うずのさきからかえって/きたものは いない/らしいぜ	Es un secreto, pero os contaré algo: dicen que nadie ha vuelto del otro lado del remolino.	This is a secret, but let me tell you something good: they say nobody has come back from beyond the whirlpool.
+0E:97FB	これはヒミツだけど/いいことを/おしえてあげよう/しまをさがしてみな	Es un secreto, pero os contaré algo: buscad una isla.	This is a secret, but let me tell you something good: look for an island.
+0E:9822	これはヒミツだけど/いいことを/おしえてあげよう/ダキニは てきの/たいりょくを うばいさる	Es un secreto, pero os contaré algo: Dakini le quita la vida al enemigo.	This is a secret, but let me tell you something good: Dakini drains the enemy's strength.
+0E:9856	これはヒミツだけど/いいことを/おしえてあげよう/いま おれは パソコンの/ウルティマ4に/くるっている	Es un secreto, pero os contaré algo: ahora estoy viciado al Ultima IV del ordenador.	This is a secret, but let me tell you something good: right now I'm hooked on Ultima IV on the computer.
+0E:988F	これはヒミツだけど/いいことを/おしえてあげよう/ときのおうを さがしだせ/ただしき じゅんじょを/ききだせる	Es un secreto, pero os contaré algo: buscad al Rey del Tiempo. Él os dirá el orden correcto.	This is a secret, but let me tell you something good: seek out the Time Lord. He can tell you the right order.
+0E:98D0	せきばんは/しんでんにある	Las tablillas están en los templos.	The tablets are in the shrines.
+0E:98E0	しるしは/ダンジョンにある	Las marcas están en las mazmorras.	The marks are in the dungeons.
+0E:98F0	しるしは ちから ひ/へび おうの4つじゃ	Las marcas son cuatro: la fuerza, el fuego, la serpiente y el rey.	There are four marks: Force, Fire, Snake and King.
+0E:9908	デビルガードで しるしの/はなしを ききなされ	Preguntad por las marcas en Devil Guard.	Ask about the marks in Devil Guard.
+0E:9925	4つのしんでんで/いろいろなものを/てにいれるのじゃ	En los cuatro templos conseguiréis muchas cosas.	You will obtain many things at the four shrines.
+0E:9943	しるしとせきばんは/とてもだいじなもの	Las marcas y las tablillas son importantísimas.	The marks and the tablets are very important.
+0E:995A	ナムソキアは/おそろしい じゅもん	Namusokia es un conjuro terrible.	Namusokia is a fearsome spell.
+0E:996D	せきばんは たいよう/つき し あいの4つ	Las tablillas son cuatro: el sol, la luna, la muerte y el amor.	There are four tablets: Sun, Moon, Death and Love.
+0E:9984	モンターでせきばんの/はなしをきくがよい	Preguntad por las tablillas en Montor.	Ask about the tablets in Montor.
+0E:999C	へびのしるしは/ただひとつのどうくつに!	¡La marca de la serpiente está en una sola cueva!	The Mark of the Snake is in one cave only!
+0E:99B4	{nombre}よ/よくぞ もどってきた//こんかいの たびは/つらいたびだったであろう//だが そなたのけいけんは/まだ じゅうぶんとは/いえぬ/ふたたび たびにでて/さらに けいけんをつみ/よに あいにくるがよい	{nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro, pero todavía no tienes bastante experiencia. Sal otra vez, gánala y vuelve a verme.	{name}, well returned. This journey must have been a hard one, but your experience is not yet enough. Set out again, gain more, and come back to see me.
+0E:9A29	{nombre}よ/よくぞ もどってきた//こんかいの たびは/つらいたびだったであろう//そなたの はたらきは/みごとであったぞ//ほうびとして そなたを/つよくして つかわそう/これを うけるがよい	{nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro. Lo has hecho de maravilla, y como premio te haré más fuerte. Tómalo.	{name}, well returned. This journey must have been a hard one. You have done splendidly, and as a reward I shall make you stronger. Receive this.
+0E:9A93	{nombre}よ/よくぞ もどってきた//こんかいの たびは/つらいたびだったであろう//そなたは じゅうぶんに/つよくなっている//このさきは じぶんの/ちからを しんじて/たたかいぬくがよい	{nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro. Ya eres lo bastante fuerte: a partir de ahora, confía en tu propia fuerza y lucha hasta el final.	{name}, well returned. This journey must have been a hard one. You are strong enough now: from here on, trust your own strength and fight to the end.
+0E:9AFB	どこからともなく/こえが ひびいた/{nombre}よ よくきたな/そなたの いのりにこたえ/ぎんのつのぶえを/さずけよう/そなたのまえに へびが/たちふさがったとき/ふくがよい	Una voz ha sonado de no se sabe dónde: «{nombre}, bienvenido. En respuesta a tu oración, te concedo el cuerno de plata. Hazlo sonar cuando la serpiente te cierre el paso».	A voice rang out from nowhere: "{name}, welcome. In answer to your prayer, I grant you the Silver Horn. Blow it when the snake stands in your way."
+0E:9B58	{nombre}よ/よくぞ もどってきた//こんかいの たびは/つらいたびだったであろう//そなたの はたらきは/みごとであったぞ//しかし これいじょう/そなたを つよくするには/おうのしるしが ひつよう/なのじゃ おうのしるしを/てにいれたら ふたたび/よに あいにくるのじゃぞ	{nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro. Lo has hecho de maravilla, pero para hacerte más fuerte hace falta la marca del rey. Cuando la tengas, vuelve a verme.	{name}, well returned. This journey must have been a hard one. You have done splendidly, but to make you any stronger the Mark of the King is needed. Once you have it, come back to see me.
+0E:9BEE	4にんの ゆうしゃたちよ/よくぞ まいられた//いま このちのはてで/おそろしい あくま/エクソダスが/めざめようとしている/もしも エクソダスが/めざめたなら/この へいわな くにを/やみが しはいするだろう/ゆうしゃたちよ/エクソダスが かんぜんに/めざめるまえに/エクソダスを ふうじこめ/この くにの へいわを/まもってくれ/さあ たひ゛の したくを/ととのえるがよい	¡Cuatro valientes! Bienvenidos. En el confín de esta tierra, el terrible demonio Exodus está a punto de despertar. Si despierta, las tinieblas se adueñarán de este país en paz. ¡Valientes! Encerrad a Exodus antes de que despierte del todo y proteged la paz de este país. Y ahora, preparaos para el viaje.	Four heroes, well come! At the far end of this land the dreadful demon Exodus is about to awaken. Should he awaken, darkness will rule this peaceful country. Heroes, seal Exodus away before he fully awakens and keep the peace of this land. Now, make ready for the journey.
+0E:9CBC	ゆうしゃたちよ///まことの ゆうしゃたちよ/よくぞ つらい やくめを/はたしてくれた/おまえたちの はたらきで/へいわは まもられた//この くにの ものに/なりかわり こころから/れいを いうぞ/ゆうしゃたちよ///それぞれの ふるさとに/たちもどり/きゅうそくを とるがよい/そして この たびの/けいけんを わすれず/すこやかに くらすがよい	¡Valientes! Verdaderos valientes, habéis cumplido una misión muy dura, y gracias a vosotros se ha salvado la paz. En nombre de toda la gente de este país os doy las gracias de corazón. Volved cada uno a vuestra tierra y descansad. No olvidéis lo vivido en este viaje, y que tengáis salud.	Heroes! True heroes, you have carried out a hard task, and thanks to you peace has been kept. On behalf of everyone in this land I thank you from my heart. Go back to your homes and rest. Do not forget what you lived through on this journey, and live in good health.
+0E:9D75	ハートのじしゃくを/つかって//ブリティッシュじょうに/もどります	Usáis el imán de corazones y volvéis al castillo de Lord British.	You use the Heart Magnet and return to Castle British.
+0E:9D9B	{nombre}が/たからばこを あけると//そこには/ぎんのつるはしが/はいっていた	{nombre} ha abierto el cofre. ¡Dentro estaba el pico de plata!	{name} opened the chest. Inside was the Silver Pickaxe!
+0E:9DC4	{nombre}が/たからばこを あけると//そこには/おうごんのつるはしが/はいっていた	{nombre} ha abierto el cofre. ¡Dentro estaba el pico de oro!	{name} opened the chest. Inside was the Golden Pickaxe!
+0E:9DEF	{cosa}GPで/かいとりますが/いいですか?	Se lo compro por {cosa} GP. ¿Le parece bien?	I'll buy it for {thing} GP. Is that all right?
+0E:9E06	{nombre}は/なにかを ぬすまれた	A {nombre} le han robado algo.	Something was stolen from {name}.
+0E:9E14	あいこでしょ	Empate: otra vez.	It's a draw: again.
+0E:9E1C	{nombre}は/かぜを ひいてしまった	{nombre} se ha acatarrado.	{name} has caught a cold.
+0E:9E2C	パーティーが/ぜんめつしました	El grupo ha sido aniquilado.	The party was wiped out.
+0E:9E3F	{nombre}は/{cosa}EXPを/えた	{nombre} ha ganado {cosa} EXP.	{name} gained {thing} EXP.
+0E:9E4B	いくら?/   10GP/  100GP/ 1000GP	¿Cuánto? 10 GP / 100 GP / 1000 GP	How much? 10 GP / 100 GP / 1000 GP
+0E:9E68	{cosa}GPを/わたしました	Le ha dado {cosa} GP.	{thing} GP handed over.
+0E:9E74	はなす/まほう/たたかう/ステータス/どうぐ/わたす/とる/はしご	Hablar / Magia / Luchar / Estado / Objeto / Dar / Coger / Escalera	Talk / Magic / Fight / Status / Item / Give / Take / Ladder
+0E:9E99	しょくりょう/ゴールド/うま/たいれつ//いのる	Comida / Oro / Caballo / Orden / (nada) / Rezar	Food / Gold / Horse / Order / (blank) / Pray
+0E:9EB4	GOLD/{cosa}	ORO / {cosa}	GOLD / {thing}
+0E:9EBB	ちちゅう ふかく/ふうじこめられた	Ha quedado encerrado en lo más hondo de la tierra.	It was sealed deep beneath the earth.
+0E:9ECE	とつぜん/エクソダスじょうが/くずれはじめた	De repente, el castillo de Exodus ha empezado a derrumbarse.	Suddenly Castle Exodus began to crumble.
+0E:9EEB	こえが ひびいた/アンクとともに/じょうがいへ でるのだ	Ha sonado una voz: «Salid del castillo con el ankh».	A voice rang out: "Leave the castle with the ankh."
+0E:9F0E	まっくらだ/いったいどうしたのだろう/ここは どこなんだ	Qué oscuro está todo. ¿Qué ha pasado? ¿Dónde estoy?	It's pitch dark. What on earth has happened? Where am I?
+0F:A202	え?エクソダスを/たいじしに いくのか/ゆうきが あるなあ	¿Eh? ¿Que vais a acabar con Exodus? Hay que tener valor.	Eh? You're off to destroy Exodus? You've got courage.
+0F:A223	ここは いいまちだから/ずっと いればいいのに/いってしまうの	Este es un buen pueblo. Podríais quedaros para siempre… ¿Ya os vais?	This is a nice town. You could stay forever… Are you leaving?
+0F:A246	おお あなたたちでしたか/よく おあいしますな	¡Ah, si sois vosotros! Cuánto nos encontramos.	Oh, it's you! We do keep running into each other.
+0F:A25F	ふたたび/おあいするのが/たのしみですじゃ	Estoy deseando que volvamos a vernos.	I look forward to meeting you again.
+0F:A279	ぼくも/おおきく なったら/なかまに いれてね	Cuando sea mayor, dejadme ir con vosotros.	When I grow up, let me join you too.
+0F:A292	わたしのこと/わすれないでね/やくそくだよ	No os olvidéis de mí, ¿eh? Me lo prometéis.	Don't forget me, will you? It's a promise.
+0F:A2AA	そうか エクソダスを/たおしに いくのか/いきては かえれまい	¿Así que vais a derrotar a Exodus? No volveréis vivos.	So you're off to defeat Exodus? You won't come back alive.
+0F:A2CB	よい おてんきね/せんたくびよりよね	Qué buen tiempo hace. Un día perfecto para lavar la ropa.	Lovely weather. Just right for doing the washing.
+0F:A2DF	{F6}びょういんです/なかへ どうぞ	Esto es el hospital. Pasen, por favor.	This is the hospital. Please go in.
+0F:A2F4	いきかえらすのに/しっぱいすると/はいに なっちゃうのよ	Si falla la resurrección, se quedan en cenizas.	If bringing someone back to life fails, they turn to ashes.
+0F:A312	ようこそ!/ロードブリティッシュの/おしろへ	¡Bienvenidos! Este es el castillo de Lord British.	Welcome! This is Castle British.
+0F:A32B	いそげ!ゆうしゃたちよ/エクソダスは いまにも/めざめようとしている!	¡Deprisa, valientes! ¡Exodus está a punto de despertar!	Hurry, heroes! Exodus is about to awaken any moment!
+0F:A352	{F6}オレは おしろを/まもっている	Yo protejo el castillo.	I guard the castle.
+0F:A363	4つの せきばんは/4つの さいだんに/わすれるなよ	Las cuatro tablillas, en los cuatro altares. No lo olvidéis.	The four tablets go on the four altars. Don't forget.
+0F:A380	{F6}このさきへ すすむには/かくごがいるぞ	Para seguir adelante hay que estar preparado para todo.	You had better be prepared if you go any further.
+0F:A398	ようじが すんだら/すぐに たちされ	Cuando acabéis lo que habéis venido a hacer, marchaos.	When your business is done, leave at once.
+0F:A3AF	ドーンの はなしを/きいたことが あるか{F7}あそこは じつに/ふしぎな まちじゃ	¿Habéis oído hablar de Dawn?	Have you heard about Dawn?
+0F:A3C6	あそこは じつに/ふしぎな まちじゃ	Es un pueblo de lo más misterioso.	It is a truly strange town.
+0F:A3DC	にしへ8/みなみへ35 そこで/よあけを まつがよい	Ocho hacia el oeste y treinta y cinco hacia el sur. Esperad allí el amanecer.	Eight west and thirty-five south. Wait there for the dawn.
+0F:A3F9	たべものが なくなると/うえじにするかも/しれないよ	Si os quedáis sin comida, igual os morís de hambre.	If you run out of food you may starve to death.
+0F:A417	たからばこには/わながあるそうだ	Dicen que los cofres tienen trampas.	They say treasure chests have traps in them.
+0F:A42B	きみたちも おうさまに/あいに きたのかい?	¿Vosotros también habéis venido a ver al rey?	Have you come to see the King too?
+0F:A442	あなたがたは /ロトのしそんでは?{F7}うっそー! まだ/いきて いたの?	¿No seréis los descendientes de Loto? (Loto es el héroe de Dragon Quest.)	Aren't you the descendants of Loto? (Loto is the hero of Dragon Quest.)
+0F:A456	うっそー! まだ/いきて いたの?	¡No me digas! ¿Pero seguíais vivos?	No way! You're still alive?
+0F:A469	そんなわけ ないわね	No, claro, no puede ser.	No, of course you're not.
+0F:A474	{F6}かならず かえって/くるのじゃぞ	Volved sin falta, ¿eh?	Be sure to come back.
+0F:A489	けいけんを つんだら/おうさまに/あいにくるのじゃぞ	Cuando ganéis experiencia, venid a ver al rey.	Once you have gained experience, come and see the King.
+0F:A4A7	{F6}おうさまは/やさしいかたよ	El rey es muy bueno.	The King is a kind man.
+0F:A4B6	おうさまは きっと/ちからづけて/くれるはずよ	Seguro que el rey os dará ánimos.	The King will surely give you strength.
+0F:A4D0	たびの とちゅうで/つかれたら テントを/つかうといいよ	Si os cansáis por el camino, usad una tienda de campaña.	If you get tired on your travels, use a tent.
+0F:A4EF	ムーンゲートは/いじげんへの とびら/それしか しらないの	Las puertas de la luna llevan a otra dimensión. Es todo lo que sé.	Moongates are doors to another dimension. That is all I know.
+0F:A511	エクソダスを かならず/ふうじこめて きてね	Encerrad a Exodus sin falta.	Be sure to seal Exodus away.
+0F:A52B	うわさでは/どこかの まちの/どうぐやが/つるはしを/もっているらしい	Se rumorea que en la tienda de objetos de algún pueblo tienen un pico.	Rumour has it that the tool shop in some town has a pickaxe.
+0F:A554	ここは/ロイヤルシティの/まちだ	Este es el pueblo de Royal City.	This is the town of Royal City.
+0F:A566	ドーンのまちへ/いって みなされ	Id al pueblo de Dawn.	Go to the town of Dawn.
+0F:A578	{F6}エクソダス/こわい まものじゃ	Exodus. Un monstruo terrible.	Exodus. A fearful monster.
+0F:A58B	そうじゃ エクソダスは/あかい ヘビの/さきに いる	Eso es. Exodus está más allá de la serpiente roja.	That's right. Exodus is beyond the red snake.
+0F:A5A9	エクソダスがめざめると/わたしたちは どうなるの/でしょうか おお!こわい	Si despierta Exodus, ¿qué será de nosotros? ¡Ay, qué miedo!	What will become of us if Exodus wakes? Oh, how frightening!
+0F:A5D4	{F6}オレは よろいを/かいにきた	He venido a comprar una armadura.	I came to buy armor.
+0F:A5E4	だいちの よろいを/もたねば しょうりは/ないぞ	Sin la armadura de la tierra no hay victoria.	Without the Armor of Earth there can be no victory.
+0F:A600	なんでも てんのつるぎを/もたないと/かてないそうよ	Dicen que sin la espada del cielo no se puede ganar.	They say you can't win without the Sword of Heaven.
+0F:A61D	うしなわれた/アンブロシアを/さがしだすのじゃ	Hay que encontrar la Ambrosia perdida.	You must find the lost Ambrosia.
+0F:A639	このまちには/おみせが 4けんあるわ	En este pueblo hay cuatro tiendas.	There are four shops in this town.
+0F:A64D	つるを おって/いただけませんか?/だめなの けちー	¿Me ayudáis a doblar grullas de papel? ¿No? ¡Tacaños!	Would you fold some paper cranes? No? Meanies!
+0F:A66A	いつモンデインは/ほろんだんじゃ/わしゃ きいておらんぞ	¿Cuándo cayó Mondain? A mí nadie me ha dicho nada.	When did Mondain perish? Nobody told me about it.
+0F:A68B	おなかが すいたら/たべものやへ/いくと いいよ	Si tenéis hambre, id a la tienda de comida.	If you're hungry, go to the food shop.
+0F:A6A6	このまちの ほくとうに/どうくつが あるそうじゃ//しかし だれも いきて/かえったものは いない/おそろしいどうくつじゃ	Dicen que al nordeste de este pueblo hay una cueva. Pero nadie ha vuelto vivo de ella. Es una cueva espantosa.	They say there is a cave north-east of this town. But no one has ever come back alive. It is a dreadful cave.
+0F:A6EA	どうくつでは/ふしぎな かぜが/ふくという/ふしぎな かぜが/ふくと たちまち/やみが おとずれる	Cuentan que en las cuevas sopla un viento extraño, y que cuando sopla llega la oscuridad.	They say a strange wind blows in the caves. When it blows, darkness falls at once.
+0F:A726	どうくつには/とてもつよい まものが/すんでいるそうじゃ	Dicen que en las cuevas viven monstruos muy fuertes.	They say very strong monsters live in the caves.
+0F:A747	どうくつには/いずみが あるときく	He oído que en las cuevas hay fuentes.	I hear there are fountains in the caves.
+0F:A75C	あたし マッキー/うわさの/プッツンギャルよ	Soy Mackie, la famosa gal chiflada.	I'm Mackie, the famous crazy gal.
+0F:A775	ニコニコッ/ロイヤルポストへ/ようこそ	Ji, ji. Bienvenidos a la Royal Post.	Smile, smile. Welcome to the Royal Post.
+0F:A78A	エクソダスを/たおしに いくのか//それには まず/おうのしるしを/てにいれることだ	¿Vais a derrotar a Exodus? Pues lo primero es conseguir la marca del rey.	You're off to defeat Exodus? Then first you must get the Mark of the King.
+0F:A7B8	うわさでは どこかに/もうひとり おうさまが/いるということじゃ	Se rumorea que en algún sitio hay otro rey.	Rumour has it there is another king somewhere.
+0F:A7DD	このくにも むかしは/へいわなくに だったのに//まものが よみがえって/おそろしい くにに/なってしまった	Antes este era un país en paz. Pero los monstruos han vuelto y ahora da miedo.	This land was once peaceful. But monsters have revived and it has become a frightening place.
+0F:A817	ユーの まちは/もりに かこまれた/とても よいまちよ	Yew está rodeado de bosque. Es un pueblo muy bonito.	Yew is a town surrounded by forest. It's a lovely town.
+0F:A833	ユーのまちは もりのなか/はじめての ひとには/わかりにくいかもね	Yew está en medio del bosque. La primera vez igual cuesta encontrarlo.	Yew is in the middle of a forest. It may be hard to find the first time.
+0F:A856	ようこそ/ひかりのひろばへ	Bienvenidos a la plaza de la luz.	Welcome to the Plaza of Light.
+0F:A865	このまちの なんせいの/やまのなかにも まちが/あるとの うわさよ	Se rumorea que en las montañas del sudoeste hay otro pueblo.	Rumour has it there is another town in the mountains to the south-west.
+0F:A888	{F6}おなかが すいた	Tengo hambre.	I'm hungry.
+0F:A893	わたしが ゴトウです/ウルティマの おんがくを/つくったんだよ	Soy Goto. La música de Ultima la he hecho yo.	I'm Goto. I made the music for Ultima.
+0F:A8B8	ボク ひだかのりこ/だいすきなんだ//いまから おはなを/もって あいに/いくんだ	Me encanta Noriko Hidaka. Ahora voy a verla, a llevarle flores.	I love Noriko Hidaka. I'm off to see her now with some flowers.
+0F:A8E7	わしゃ みみが/とおいのじゃ/すまんのう	Es que estoy un poco sordo. Perdonad.	I'm hard of hearing, you see. Sorry.
+0F:A8FE	むだづかい せずに/つよい ぶきを/かうのじゃぞ	No malgastéis el dinero: comprad armas buenas.	Don't waste your money. Buy strong weapons.
+0F:A91D	このまちの にしに/ムーンのまちが ある/いってみると いいぜ	Al oeste de este pueblo está Moon. Vale la pena ir.	West of this town is the town of Moon. You should go and see.
+0F:A93F	きょうかいに いると/こころが やすまるの/あなたは どう	En la iglesia se me tranquiliza el alma. ¿Y a vosotros?	My heart is at peace when I'm in church. How about you?
+0F:A95F	ぬすむことは/とることと おなじよ/でも きをつけないと	Robar es lo mismo que coger. Pero hay que tener cuidado.	Stealing is the same as taking. But you have to be careful.
+0F:A97E	びょうきが なおったら/ひだかのりこに はなを/もって あいにいくんだ	Cuando me cure iré a ver a Noriko Hidaka y le llevaré flores.	When I'm well again I'm going to take flowers to Noriko Hidaka.
+0F:A9A6	{F0}いのりなさい/いのりは かみの/こえを よびおこす	Rezad. La oración despierta la voz de Dios.	Pray. Prayer calls forth the voice of God.
+0F:A9C2	{F6}つよい ぶき ばかりに/たよらずに ちからを/つけなされ	No confiéis solo en las armas: haceos fuertes vosotros.	Don't rely only on strong weapons. Build up your own strength.
+0F:A9E3	せきばんを さいだんに/そなえることじゃ	Hay que ofrecer las tablillas en los altares.	You must offer the tablets on the altars.
+0F:A9FB	モンターイーストへ/ようこそ	Bienvenidos a Montor East.	Welcome to Montor East.
+0F:AA0A	{F6}エクソダスじょうでは/てんのつるぎしか/やくに たたない	En el castillo de Exodus solo sirve la espada del cielo.	In Castle Exodus only the Sword of Heaven is of any use.
+0F:AA2C	どこかで てんのつるぎを/てに いれることだ	Tenéis que conseguir la espada del cielo, esté donde esté.	You must get hold of the Sword of Heaven, wherever it is.
+0F:AA47	4つの しるしは/なんじらを すくう//おそれることは ない/ゆうきを もつことじゃ	Las cuatro marcas os salvarán. No hay nada que temer. Tened valor.	The four marks will save you. There is nothing to fear. Have courage.
+0F:AA74	うみの まんなかに/かざんとうが/このよも おわりだ	¡Una isla volcánica en mitad del mar! Este mundo se acaba.	A volcanic island in the middle of the sea! The end of the world is near.
+0F:AA92	ここは/モンターイーストじゃ	Esto es Montor East.	This is Montor East.
+0F:AAA2	モンターイーストと/モンターウエストは/ふたごの まちなの	Montor East y Montor West son pueblos gemelos.	Montor East and Montor West are twin towns.
+0F:AAC1	うわさでは エクソダスを/たおすために ゆうしゃが/たびだったらしいわ/えっ あなたたちがその/ゆうしゃの かたがた?/ぶれいをおゆるしください	Se rumorea que unos valientes han salido de viaje para derrotar a Exodus. ¿Eh? ¿Que sois vosotros? Perdonad mis modales.	Rumour has it that some heroes have set out to defeat Exodus. What? You are those heroes? Do forgive my rudeness.
+0F:AB13	わたしは えいじ/うわさの こわい/びょうきなの	Soy Eiji, esa enfermedad tan terrible de la que se habla. (Juego de palabras: «Eiji», nombre de chico, suena como «eizu», sida.)	I'm Eiji, the frightening disease everyone is talking about. (A pun: "Eiji", a boy's name, sounds like "eizu", AIDS.)
+0F:AB2E	モンターウエストの/まちに いったかい?{F7}いいまち だろう	¿Habéis ido al pueblo de Montor West?	Have you been to Montor West?
+0F:AB43	いいまち だろう	Es bonito, ¿verdad?	It's a nice town, isn't it?
+0F:AB4D	ろうやの おとこに/よろしくな	Recuerdos al hombre de la cárcel.	Give my regards to the man in the jail.
+0F:AB5D	はい はい/よい てんき じゃね	Sí, sí. Qué buen tiempo hace.	Yes, yes. Lovely weather, isn't it?
+0F:AB6F	ふねが ほしくば/うばいとれ	Si queréis un barco, quitádselo a otro.	If you want a ship, take one by force.
+0F:AB81	ときのすな には/ときを とめる/ちからが ある	La arena del tiempo tiene el poder de parar el tiempo.	The Sand of Time has the power to stop time.
+0F:AB9B	あそぼ あそぼ	Vamos a jugar, vamos a jugar.	Let's play, let's play.
+0F:ABA5	{F6}わたしも いっしょに/いきたいのだが	Me gustaría ir con vosotros.	I'd like to go with you.
+0F:ABBB	おしえよう/しるしは おまえたちを/たすけてくれるぞ	Os lo diré: las marcas os ayudarán.	Let me tell you: the marks will help you.
+0F:ABD7	たいようのつるぎを/もてば たいようの/ちからが わいてくる/そして どんなまものでも/たおせるだろう	Si tenéis la espada del sol, la fuerza del sol brotará en vosotros y podréis con cualquier monstruo.	Hold the Sword of the Sun and the sun's power will well up in you. Then you can beat any monster.
+0F:AC11	ここは/モンターウエストの/まちです	Este es el pueblo de Montor West.	This is the town of Montor West.
+0F:AC25	あなたの ことは/すきだけど/ともだちで いましょ	Me gustas, pero seamos amigos.	I do like you, but let's just be friends.
+0F:AC43	ウイー! ヒック/ファミコン なんか/やってないで/はやく ねるんだぞー/あした ねむいぞー	¡Uy! ¡Hip! ¡Dejaos ya de Famicom y a dormir, que mañana no habrá quien os levante!	Whee! Hic! Stop playing the Famicom and get to bed early, or you'll be sleepy tomorrow!
+0F:AC76	じいさんが しんじまった/じいさんが しんじまった	El abuelo se ha muerto. El abuelo se ha muerto.	Grandpa has died. Grandpa has died.
+0F:AC96	{F6}エクソダスたいじで/いそがしいだろうが/かんごくにも いけよ	Ya sé que estáis ocupados con lo de Exodus, pero pasaos por la prisión.	You must be busy going after Exodus, but do visit the prison.
+0F:ACBD	ざいにんが ひみつを/しっているらしい	Parece que un preso sabe un secreto.	It seems a prisoner knows a secret.
+0F:ACD3	あら こちら/ステキな かたね	Vaya, qué gente tan guapa.	Oh my, what charming people.
+0F:ACE3	あんたたち けしょう/こいんじゃない	A vosotros os hace falta maquillaje.	You lot could do with some make-up.
+0F:ACF7	コラ! コラ!/かえれ! かえれ!	¡Eh! ¡Eh! ¡Fuera! ¡Fuera!	Hey! Hey! Go home! Go home!
+0F:AD09	このよが おわるまえに/あたしを ここから/だしてよ!	¡Sacadme de aquí antes de que se acabe el mundo!	Get me out of here before the world ends!
+0F:AD27	{F6}オレとしたことが/つかまるとは なさけない	Que hayan cogido a alguien como yo… Qué vergüenza.	To think someone like me got caught. How pathetic.
+0F:AD3F	おしえてやろう/しんでんで いのると/よいことが おきるぞ	Os diré una cosa: si rezáis en los templos, pasará algo bueno.	I'll tell you something: pray at the shrines and something good will happen.
+0F:AD61	となりまちの/ぶきやの オヤジは/まぬけだぜ/オレは ぬすむのに/しっぱい したけどな	El de la tienda de armas del pueblo de al lado es tonto. Aunque a mí el robo me salió mal.	The old man at the weapon shop in the next town is a fool. Mind you, I failed to rob him.
+0F:AD93	わたしが だれだか?/わかりますか{F7}それは オドロキ!/ぼくが リチャード/ギャリォットだよ	¿Sabéis quién soy yo?	Do you know who I am?
+0F:ADA8	それは オドロキ!/ぼくが リチャード/ギャリォットだよ	¡Sorpresa! Soy Richard Garriott.	What a surprise! I'm Richard Garriott.
+0F:ADCB	ウルティマをつくったのは/ボク なのさ	El que ha hecho Ultima soy yo.	I'm the one who made Ultima.
+0F:ADE0	やくよけのふだを/みに つけると//もちものを とられにくく/なるそうじゃ	Con un amuleto protector es más difícil que os roben.	They say that if you wear a charm against evil, you're less likely to be robbed.
+0F:AE08	ジプシーのたまを/もっていると べんりだよ	Llevar una gema de gitana es muy útil.	It's handy to have a Gypsy's Gem.
+0F:AE22	たたりじゃ/ミナクスの たたりじゃ	¡Es una maldición! ¡La maldición de Minax!	It's a curse! The curse of Minax!
+0F:AE36	{F6}おまえら なにものだ	¿Vosotros quiénes sois?	Who are you people?
+0F:AE43	おうさまに しるしを/みせろ おうさまが/たすけてくれるだろう	Enseñad las marcas al rey. El rey os ayudará.	Show the marks to the King. The King will help you.
+0F:AE65	りゅうのよろいは/りゅうのうろこで/できている/どんな まものの/こうげきをも/ふせいでくれる	La armadura de dragón está hecha de escamas de dragón. Aguanta los ataques de cualquier monstruo.	Dragon armor is made of dragon scales. It withstands the attacks of any monster.
+0F:AE9A	ここは ムーンのまち/このへんでは/いちばん にぎやかよ	Este es el pueblo de Moon. Es el más animado de por aquí.	This is the town of Moon. It's the liveliest one around here.
+0F:AEBA	わたしは/うずの むこうに/いったことがある/とても こわいところ/だった	Yo he estado al otro lado del remolino. Era un sitio aterrador.	I have been beyond the whirlpool. It was a terrifying place.
+0F:AEE3	{F6}かみの ごかごが/ありますように	Que Dios os proteja.	May God protect you.
+0F:AEF8	まことの しんでんを/さがしなさい	Buscad el verdadero templo.	Look for the true shrine.
+0F:AF0C	つよい よろいのことを/しっているかの?{F7}ならば はやく てに/いれることじゃ	¿Sabéis lo de la armadura poderosa?	Do you know about the mighty armor?
+0F:AF21	ならば はやく てに/いれることじゃ	Pues conseguidla cuanto antes.	Then get hold of it quickly.
+0F:AF36	どこかに/だいちのよろいが/あると いうことじゃ	Dicen que en algún sitio está la armadura de la tierra.	They say the Armor of Earth is somewhere out there.
+0F:AF53	エクソダスって/つよいんだってね/ほんとに たいじできるの	Exodus es muy fuerte, ¿no? ¿De verdad podréis con él?	Exodus is strong, isn't he? Can you really beat him?
+0F:AF75	きみより ぼくのほうが/ウルティマを/よく しっているよ	Yo sé más de Ultima que vosotros.	I know more about Ultima than you do.
+0F:AF94	ソーサリアには つきの/みちかけで ひらく/ふしぎな とびらがある	En Sosaria hay unas puertas misteriosas que se abren con las fases de la luna.	In Sosaria there are strange doors that open with the phases of the moon.
+0F:AFBA	げりと びねつで/げっそりと/やせたんです	Con la diarrea y la fiebre me he quedado en los huesos.	What with diarrhoea and fever I've become awfully thin.
+0F:AFD5	うちの こどもったら/ちっとも べんきょう/しないのよ	Mis hijos no estudian nada.	My children never study at all.
+0F:AFF3	{F6}あたし まりこ/いま ダイエットしてるの	Soy Mariko. Estoy a dieta.	I'm Mariko. I'm on a diet.
+0F:B00A	うれぴー 7キロも/へったのよ	¡Qué alegría! ¡Siete kilos menos!	Yay! I've lost seven kilos!
+0F:B01B	{F6}おまえら なにものだ	¿Vosotros quiénes sois?	Who are you people?
+0F:B028	わすれるな/やけた てつで てに/しるしを つけるのだ	No lo olvidéis: hay que poner la marca en la mano con hierro candente.	Don't forget: you brand the mark on your hand with red-hot iron.
+0F:B046	デスガルチのまちには/もう いきましたか?{F7}あのまちの ばんにんは/ずるいでしょ	¿Habéis ido ya al pueblo de Death Gulch?	Have you been to Death Gulch yet?
+0F:B05E	あのまちの ばんにんは/ずるいでしょ	El guardia de ese pueblo es un caradura, ¿verdad?	The guard in that town is sly, isn't he?
+0F:B074	デスガルチには/ひみつの いりぐちが/あるのよ	En Death Gulch hay una entrada secreta.	Death Gulch has a secret entrance.
+0F:B090	{F6}ドーン? きいたことも/ないですじゃ	¿Dawn? No me suena de nada.	Dawn? Never heard of it.
+0F:B0A7	ないしょじゃが ドーンは/もりのなかに あらわれる/ふしぎな まちじゃ	No se lo digáis a nadie: Dawn es un pueblo misterioso que aparece dentro del bosque.	Keep it to yourselves, but Dawn is a strange town that appears in the forest.
+0F:B0D0	ねえ しってる?/ひのしるしが あれば//あつい ばしょでも/あるけるのよ	¿Sabéis una cosa? Con la marca del fuego se puede andar por sitios que queman.	You know what? With the Mark of Fire you can walk on hot ground.
+0F:B0FA	ここは グレイのまちだ/まちの へいわを/みだすなよ	Este es el pueblo de Grey. No alteréis la paz.	This is the town of Grey. Do not disturb the peace here.
+0F:B118	さけこそ じんせいだ/よっぱらっていて/なにが わるい	El alcohol es la vida. ¿Qué tiene de malo estar borracho?	Drink is what life's about. What's wrong with being drunk?
+0F:B138	あちこちの おんなのこに/こえを かけているん/でしょ?	Vais por ahí ligando con todas las chicas, ¿verdad?	You're chatting up girls all over the place, aren't you?
+0F:B156	たびのとちゅうで/つかれたら テントを/つかうといいよ/そこのおみせで/うっているよ	Si os cansáis por el camino, usad una tienda de campaña. Las venden en esa tienda.	If you get tired on your travels, use a tent. They sell them at that shop.
+0F:B184	だいちのよろいを/しっているかい?{F7}それは あくまからの/まもりがみ	¿Conocéis la armadura de la tierra?	Do you know about the Armor of Earth?
+0F:B197	それは あくまからの/まもりがみ	Es la que protege del demonio.	It is the guardian against the demon.
+0F:B1A9	てがかりは/ドーンにあるよ	La pista está en Dawn.	The clue is in Dawn.
+0F:B1B9	おしろから きたのなら/おうさまの はなしを/きかせてくださらんか!	Si venís del castillo, contadme algo del rey.	If you've come from the castle, do tell me about the King.
+0F:B1DD	ばあちゃんは/まだ ごはんを/たべて いない	La abuela todavía no ha comido.	Granny hasn't had her meal yet.
+0F:B1F8	うちの ばあさんを/みなかったかの?{F7}どこに いたかの?	¿Habéis visto a mi mujer?	Have you seen my old woman?
+0F:B20C	どこに いたかの?	¿Dónde estaba?	Where was she?
+0F:B217	めしも くわんで/どこへ いったんじゃ	Sin comer ni nada… ¿Adónde se habrá ido?	Off without eating anything… Where has she got to?
+0F:B22E	ワタシ キャサリン/ワタシ コトバ/ヨク ワカラナイ	Yo Catherine. Yo no entender bien idioma.	Me Catherine. Me not understand language well.
+0F:B24A	うみの かなたにも/まちが あるらしいの/ねえ つれてってよ	Dicen que al otro lado del mar también hay pueblos. Llevadme, anda.	They say there are towns beyond the sea too. Hey, take me with you.
+0F:B26A	ぼくの おとうさんも/エクソダスたいじに/いったきりなんだ	Mi padre también se fue a por Exodus y no ha vuelto.	My dad went off to fight Exodus too, and never came back.
+0F:B28C	ろうそくは たくさん/もっていたほうが/こまらないぞ	Más vale llevar muchas velas, así no pasaréis apuros.	Carry plenty of candles and you won't get into trouble.
+0F:B2A9	どうくつの/いずみの みずを/のんでは ならんぞ	No bebáis de las fuentes de las cuevas.	Do not drink from the fountains in the caves.
+0F:B2C7	どうくつで/つかれたときは いずみの/みずを のむが よい	Si os cansáis en una cueva, bebed de una fuente.	When you're tired in a cave, drink from a fountain.
+0F:B2EA	あたしよ あたし/やだー さっき/あったじゃない	Soy yo, mujer. ¡Qué fuerte! Pero si nos hemos visto antes.	It's me, it's me! Come on, we met just a moment ago.
+0F:B305	ムーンゲートは/たちまち とおくへ/はこんで くれる	Las puertas de la luna te llevan lejísimos en un instante.	Moongates carry you far away in an instant.
+0F:B322	デビルガードへ ようこそ/おつかれのことでしょう	Bienvenidos a Devil Guard. Estaréis cansados.	Welcome to Devil Guard. You must be tired.
+0F:B340	ヘビは しるしをみると/おどろくそうだ	Dicen que la serpiente se asusta al ver la marca.	They say the snake takes fright when it sees the mark.
+0F:B357	{F6}いっしょに さけでも/のまないか	¿Tomamos algo juntos?	How about a drink together?
+0F:B36A	どこかに/ほのおのどうくつが/あるらしいよ	Dicen que en algún sitio hay una cueva de llamas.	They say there's a cave of flames somewhere.
+0F:B383	{F6}みずがめを かいに/きたのじゃ	He venido a comprar una tinaja.	I came to buy a water jar.
+0F:B397	しるしを てにいれたい/のなら どうくつへ/いくがよい	Si queréis las marcas, id a las cuevas.	If you want the marks, go to the caves.
+0F:B3B5	このまちの いいつたえ/では ヘビは ふえのねに/よわいそうじゃ	Según la tradición de este pueblo, a la serpiente la puede el sonido de una flauta.	According to this town's legends, the snake is weak against the sound of a flute.
+0F:B3D9	{F6}ち ち ちかんよー	¡S-s-socorro, un sobón!	G-g-get off me, you pervert!
+0F:B3E4	また あんたたちなの/ひとを よぶわよ	¿Otra vez vosotros? Voy a llamar a alguien.	You again? I'll call for help.
+0F:B3F9	さいきん/じしんが おおいけど/なにか あったんですか	Últimamente hay muchos terremotos. ¿Ha pasado algo?	There have been a lot of earthquakes lately. Has something happened?
+0F:B419	このまちへ こられたの/なら ムーンゲートの/ことは おわかりじゃな	Si habéis llegado hasta este pueblo, ya sabréis lo que son las puertas de la luna.	If you made it to this town, you must understand about the moongates.
+0F:B43E	{F6}わるい カゼが/はやっているらしいわ	Parece que hay un catarro muy malo.	There seems to be a bad cold going around.
+0F:B454	{F1}ばんにん には/ハナグスリ/それが いちばんよ	A los guardias, un detallito en la mano. Es lo mejor.	For guards, a little grease on the palm. That works best.
+0F:B471	2つの つきのみちかけで/ムーンゲートは/あらわれる	Las puertas de la luna salen con las fases de las dos lunas.	Moongates appear with the phases of the two moons.
+0F:B48E	ここは やまあいのまち/デスガルチ	Este es Death Gulch, un pueblo entre montañas.	This is Death Gulch, a town in the mountains.
+0F:B4A2	{F6}おまえら ここを/とうさんぞ	Eh, vosotros: por aquí no se pasa.	You there. I won't let you through here.
+0F:B4B3	まさか てぶらじゃ/ないだろうな	No vendréis con las manos vacías, ¿verdad?	Surely you haven't come empty-handed?
+0F:B4C7	このまちの ばんにんは/ずるいのよ/きをつけたほうが いいわ	El guardia de este pueblo es un caradura. Tened cuidado.	The guard in this town is sly. You'd better be careful.
+0F:B4E9	{F6}てぶらじゃ なにも/おしえて やらんぞ	Con las manos vacías no os digo nada.	If you're empty-handed I won't tell you a thing.
+0F:B501	エクソダスは/4つの せきばんで/ふうじこめろ	Encerrad a Exodus con las cuatro tablillas.	Seal Exodus with the four tablets.
+0F:B51D	ほんをよめ ほんをよめ/ほんを よまなきゃいかん	¡Leed libros, leed libros! ¡Hay que leer!	Read books, read books! You really must read.
+0F:B536	わたしの かいた/ししゅうを/かってください	Compradme un libro de poemas que he escrito yo.	Please buy a book of poems I wrote.
+0F:B54E	お おまえたち/フライテーの きしゃじゃ/ないだろうな{F7}ぼ ぼうりょくは/いけないよ	¿N-no seréis periodistas de «Fraitē»? (Suena a «Friday», una revista de escándalos.)	Y-you're not reporters from "Furaitē", are you? (It sounds like "Friday", a scandal magazine.)
+0F:B56C	ぼ ぼうりょくは/いけないよ	¡S-sin violencia, por favor!	N-no violence, please!
+0F:B57D	それじゃ まさか/フォースカのきしゃか?	¿Entonces sois de «Fōsuka»? (Suena a «Focus», otra revista igual.)	Then don't tell me… you're from "Fōsuka"? (It sounds like "Focus", another such magazine.)
+0F:B593	でんせつでは このまちの/すぐちかくに つきのどう/くつが あるとのことだ	Según la leyenda, muy cerca de este pueblo está la cueva de la luna.	Legend has it that the Cave of the Moon is very close to this town.
+0F:B5BF	わたし のりこ/ようちえんに/かよっているの	Soy Noriko. Voy a la guardería.	I'm Noriko. I go to kindergarten.
+0F:B5D6	ここの パンは/おいしいのよね/あなたも かいにきたの	El pan de aquí está muy rico. ¿Tú también has venido a comprar?	The bread here is delicious. Did you come to buy some too?
+0F:B5F3	どこかに/ぎんのつるはしが/あるという	Dicen que en algún sitio hay un pico de plata.	They say there is a Silver Pickaxe somewhere.
+0F:B60A	いま ポテトが/おとくですよ	Ahora mismo las patatas están de oferta.	Fries are on special offer right now.
+0F:B61C	ここを とおるには/しるしが ひつようよ	Para pasar por aquí hace falta una marca.	You need a mark to get through here.
+0F:B632	このさきは きけんな/ようがんちたいだ//いのちが おしければ/ちかづかぬ ことだ	A partir de aquí hay lava, es muy peligroso. Si apreciáis la vida, no os acerquéis.	Beyond here is a dangerous lava field. If you value your lives, don't go near it.
+0F:B662	ドーンは しんげつが/かさなると あらわれる/そうじゃ	Dicen que Dawn aparece cuando coinciden las dos lunas nuevas.	They say Dawn appears when the two new moons coincide.
+0F:B682	つよい よろいを/てにいれるには/どうぐが ひつようだ	Para conseguir la armadura poderosa hace falta una herramienta.	You need a tool to get the mighty armor.
+0F:B6A2	エクソダスを/たおすには//アンブロシアへ/いかねばならぬ	Para derrotar a Exodus hay que ir a Ambrosia.	To defeat Exodus you must go to Ambrosia.
+0F:B6C3	フォーンへ ようこそ/おつかれだったでしょう	Bienvenidos a Fawn. Habréis venido cansados.	Welcome to Fawn. It must have been a tiring trip.
+0F:B6DC	つよい つるぎを/おさがしですか?{F7}それなら ひろいうみの/どこかに あるという/はなしです	¿Buscáis una espada poderosa?	Are you looking for a mighty sword?
+0F:B6F1	それなら ひろいうみの/どこかに あるという/はなしです	Pues dicen que está en alguna parte del ancho mar.	In that case, they say it's somewhere in the wide sea.
+0F:B710	ざんねんながら/つよい よろいのことは/なにも しらないのです	Lo siento, pero de la armadura poderosa no sé nada.	I'm sorry, but I know nothing about the mighty armor.
+0F:B733	ひみつだけど ここには/カジノも あるんだよ	Es un secreto, pero aquí también hay casino.	It's a secret, but there's a casino here too.
+0F:B74E	クソッ きょうも/また おかねを/すってしまった	Maldita sea. Hoy también he perdido el dinero.	Damn. I've lost my money again today.
+0F:B767	{F6}いま きょうかいへ/いくところよ	Ahora voy a la iglesia.	I'm just on my way to church.
+0F:B779	かみさまに いのることは/たいせつよ	Rezar a Dios es muy importante.	It is important to pray to God.
+0F:B78C	{F6}ひかりのひろばには/もう いったの?	¿Habéis ido ya a la plaza de la luz?	Have you been to the Plaza of Light yet?
+0F:B7A1	ひかりのひろばで/いのると いいことが/あるのよ	Si rezáis en la plaza de la luz, pasa algo bueno.	Pray in the Plaza of Light and something good happens.
+0F:B7BD	あかい ヘビには/ヘビの しるしが/ゆうこうだ	Contra la serpiente roja sirve la marca de la serpiente.	The Mark of the Snake works against the red snake.
+0F:B7D9	そろそろ ファミコン/やめて ねなさい	Ya va siendo hora de dejar la Famicom e irse a dormir.	It's about time to stop playing the Famicom and go to bed.
+0F:B7ED	うみのなかに/ひばしらが.../このよの おわりじゃ	¡Columnas de fuego en el mar! Es el fin del mundo.	Pillars of fire in the sea… The end of the world.
+0F:B80B	もうすぐ エクソダスが/おそってくるというのは/ほんとうなのでしょうか	¿Es verdad que Exodus va a atacarnos muy pronto?	Is it true that Exodus will attack us soon?
+0F:B833	{F6}つるはしの ことなど/きいたことも ない	De los picos no sé nada.	I've never heard anything about pickaxes.
+0F:B84A	ひみつだが/ぎんのつるはしは/しのどうくつに ある	Es un secreto, pero el pico de plata está en la cueva de la muerte.	It's a secret, but the Silver Pickaxe is in the Cave of Death.
+0F:B868	ここの たべものは/まったりとして/こくがあるのよ	La comida de aquí es suave y con mucho cuerpo.	The food here is mellow, with a rich body.
+0F:B884	いそがねば/エクソダスが/めざめてしまうぞ	Hay que darse prisa o Exodus despertará.	If you don't hurry, Exodus will awaken.
+0F:B8A0	ここは ドーン/よあけのまちだ	Esto es Dawn, el pueblo del amanecer.	This is Dawn, the town of daybreak.
+0F:B8B2	アンブロシアは/うずの むこうに あるわ//かぎを たくさん/もっていくことね	Ambrosia está al otro lado del remolino. Llevad muchas llaves.	Ambrosia is beyond the whirlpool. Take plenty of keys with you.
+0F:B8DD	おれは たんこうふ/おうごんのつるはしを/さがしている	Soy minero. Estoy buscando el pico de oro.	I'm a miner. I'm looking for the Golden Pickaxe.
+0F:B8FB	おまえさんがた ここに/いるがよい エクソダスも/ここには やってこまい	Podéis quedaros aquí. Hasta aquí no llegará ni Exodus.	You can stay here. Not even Exodus will come this far.
+0F:B923	てんのつるぎは/つちのなか/こころして さがせよ	La espada del cielo está bajo tierra. Buscadla con cuidado.	The Sword of Heaven is in the ground. Search with care.
+0F:B93E	{F6}ここほれ ワンワン/なーんちゃって	¡Cavad aquí, guau, guau! Era broma.	Dig here, woof woof! Just kidding.
+0F:B951	わたしにも/かってちょうだい	Compradme uno a mí también.	Buy me one too, please.
+0F:B961	てんのつるぎを/さがして あちこち/ほってみたのだが/さがし つかれて/しまったよ	He cavado en un montón de sitios buscando la espada del cielo y ya estoy harto.	I've dug here, there and everywhere for the Sword of Heaven, and I'm worn out.
+0F:B990	ぼくが おとなになる/までには ウルティマを/おえてね	Acabaos Ultima antes de que me haga mayor.	Finish Ultima before I grow up, will you?
+0F:B9AF	ぎんのつのぶえは ヘビを/ねむらせるちからをもって/いるんだよ	El cuerno de plata tiene el poder de dormir a la serpiente.	The Silver Horn has the power to put the snake to sleep.
+0F:B9D3	それにしても/あきもとやすしは/インゼイなりきんだ	Por cierto, Yasushi Akimoto se está haciendo rico con los derechos de autor.	By the way, Yasushi Akimoto is rolling in royalties.
+0F:B9EF	ヒッ ヒッ ヒッ/もうすぐ よあけじゃ/はやく たちさるがよいぞ	Je, je, je. Pronto amanecerá. Marchaos cuanto antes.	Heh heh heh. It will be dawn soon. You had better leave quickly.
+0F:BA14	ふねを てにいれるには/かいぞくを やっつけて/ふねを うばうといいぜ	Para conseguir un barco, venced a los piratas y quitádselo.	To get a ship, beat some pirates and take theirs.
+0F:BA3B	つよい ぶきを/てにいれるには/どうぐが ひつようだ	Para conseguir un arma poderosa hace falta una herramienta.	You need a tool to get the mighty weapon.
+0F:BA5B	あら おっしゃれー/その ふく/どこで かったの?	¡Ay, qué monas! ¿Dónde os habéis comprado esa ropa?	Oh, how stylish! Where did you buy those clothes?
+0F:BA77	おうごんのつるはしが/なければ//だいちのよろいは/みつかるまい	Sin el pico de oro no encontraréis la armadura de la tierra.	Without the Golden Pickaxe you won't find the Armor of Earth.
+0F:BABF	ここは アンブロシア/ですじゃ	Esto es Ambrosia.	This is Ambrosia.
+0F:BAD2	せかいの すみずみ/ちのそこ もりのおく//うみのはての しままでも/たびするのだ	Recorred cada rincón del mundo: bajo la tierra, dentro de los bosques y hasta las islas del confín del mar.	Travel to every corner of the world: beneath the earth, deep in the forests, and even the islands at the edge of the sea.
+0F:BB00	サラマンドで/し から よみがえる	Con Saramando se vuelve de la muerte.	Saramando brings back the dead.
+0F:BB15	はいになったら/リインカで/ふっかつさせよ	Si os quedáis en cenizas, resucitad con Rīnka.	If you turn to ashes, use Rīnka to come back.
+0F:BB2C	ヒヒーン	¡Hiiiii!	Neigh!
+0F:BB31	まだ あかん	Todavía no.	Not yet, not yet.
+0F:BB39	しごのせかいなのか/しかし そのとき/きみを よぶこえがした	¿Será esto el otro mundo? Entonces ha sonado una voz que te llamaba:	Is this the world after death? But just then a voice called to you:
+0F:BB5B	{nombre}よ	¡{nombre}!	{name}!
+0F:BB5E	そして きみは めざめた	Y te has despertado.	And then you awoke.
+0F:BB6C	いらっしゃいませ	Bienvenidos.	Welcome.
+0F:BB75	{nombre}の たましいが/ふっかつしました	El alma de {nombre} ha vuelto.	{name}'s soul has been restored.
+0F:BB88	もう だいじょうぶですよ	Ya está usted bien.	You're all right now.
+0F:BB99	しゅじゅつは/せいこうです	La operación ha sido un éxito.	The operation was a success.
+0F:BBA9	ざんねんですが/そうびしているので/ひきとれません	Lo siento, pero lo lleva puesto y no se lo puedo comprar.	I'm afraid you have it equipped, so I can't take it.
+0F:BBC8	ふねは うずに/まきこまれた	El barco se ha hundido en el remolino.	The ship was swallowed by the whirlpool.
+0F:BBD8	どれぐらいのときが/たったのだろうか	¿Cuánto tiempo habrá pasado?	How much time has gone by?
+0F:BBEF	きがつくと/みしらぬ かいがんに/たおれていた	Al volver en ti, estabas tirado en una costa desconocida.	When you came to, you were lying on an unknown shore.
+0F:BC09	ざんねんですが/それは うちでは/とりあつかっておりません	Lo siento, pero con eso no trabajamos aquí.	I'm afraid we don't deal in that here.
+0F:BC2B	{cifra}が/あらわれた	Han aparecido: {cifra}.	{number} appeared.
+0F:BC35	わたしました	Entregado.	Handed over.
+0F:BC3C	わたせません	No se puede dar.	It can't be handed over.
+0F:BC43	つかえません	No se puede usar.	It can't be used.
+0F:BC4A	しっぱいした	Ha fallado.	It failed.
+0F:BC52	みつかった	Os han descubierto.	You were seen.
+0F:BC58	ぎんのつのぶえを ふくと/あかきへびは//うみのそこへと/しずんでいった	Al sonar el cuerno de plata, la serpiente roja se ha hundido en el fondo del mar.	When the Silver Horn sounded, the red snake sank to the bottom of the sea.
+0F:BC82	どなたが/おしはらいになりますか	¿Quién paga?	Who is paying?
+0F:BC95	ふと きがつくと/{nombre}のてに/アンクが にぎられていた	De pronto, {nombre} tenía un ankh en la mano.	Suddenly {name} found an ankh in their hand.
+0F:BCB3		(vacío)	(empty)
+0F:BD7A	オーク	Orco	Orc
+0F:BD7E	ゴブリン	Goblin	Goblin
+0F:BD85	スケルトン	Esqueleto	Skeleton
+0F:BD8B	グール	Ghoul	Ghoul
+0F:BD90	ジャイアント	Gigante	Giant
+0F:BD98	ゴーレム	Gólem	Golem
+0F:BD9E	タイタン	Titán	Titan
+0F:BDA3	すり	Carterista	Pickpocket
+0F:BDA6	ブリギャンド	Bandolero	Brigand
+0F:BDB0	ピンチャー	Pincher	Pincher
+0F:BDB7	ブレイドル	Bradle	Bradle
+0F:BDBF	スナッチ	Snatch	Snatch
+0F:BDC4	ガーゴイル	Gárgola	Gargoyle
+0F:BDCC	マーネイス	Manes	Manes
+0F:BDD2	デーモン	Demonio	Daemon
+0F:BDD8	グリフィン	Grifo	Griffin
+0F:BDDF	ワイバーン	Wyvern	Wyvern
+0F:BDE6	ドラゴン	Dragón	Dragon
+0F:BDED	デビル	Diablo	Devil
+0F:BDF3	バルロン	Balron	Balron
+0F:BDF9	シーサーパント	Serpiente marina	Sea serpent
+0F:BE02	マン オ ウォー	Man-o-war	Man-o-war
+0F:BE0B	かいぞく	Piratas	Pirates
+0F:BE11	おうさま	El rey	The King
+0F:BE16	しんぷ	Sacerdote	Priest
+0F:BE1B	へいし	Soldado	Soldier
+0F:BE1F	しょうにん	Mercader	Merchant
+0F:BE25	しょうにん	Mercader	Merchant
+0F:BE2B	フロア	Suelo	Floor
+0F:BE2F	しょうにん	Mercader	Merchant
+0F:BE35	しょうにん	Mercader	Merchant
+0F:BE3B	うらないし	Adivino	Fortune teller
+0F:BE41	おとこ	Hombre	Man
+0F:BE45	しょうねん	Niño	Boy
+0F:BE4B	ピエロ	Payaso	Clown
+0F:BE50	おんな	Mujer	Woman
+0F:BE54	しょうじょ	Niña	Girl
+0F:BE5B	しゅえい	Guardia	Guard
+0F:BE60	ろうば	Anciana	Old woman
+0F:BE65	ろうじん	Anciano	Old man
+0F:BE6B	バーテン	Camarero	Bartender
+0F:BE71	バーテン	Camarero	Bartender
+0F:BE77	うま	Caballo	Horse
+0F:BE7A	いしゃ	Médico	Doctor
+0F:BE7E	しゃどう	Sombra (しゃどう: suena a «shadow»; es una suposición)	Shadow (しゃどう: it sounds like "shadow"; an assumption)
+0F:BE84	しゃどう	Sombra (しゃどう: suena a «shadow»; es una suposición)	Shadow (しゃどう: it sounds like "shadow"; an assumption)
+0F:BE8A	しゃどう	Sombra (しゃどう: suena a «shadow»; es una suposición)	Shadow (しゃどう: it sounds like "shadow"; an assumption)
+0F:BE90	しゃどう	Sombra (しゃどう: suena a «shadow»; es una suposición)	Shadow (しゃどう: it sounds like "shadow"; an assumption)
+0F:BE96	しゃどう	Sombra (しゃどう: suena a «shadow»; es una suposición)	Shadow (しゃどう: it sounds like "shadow"; an assumption)
+0F:BE9C	しゃどう	Sombra (しゃどう: suena a «shadow»; es una suposición)	Shadow (しゃどう: it sounds like "shadow"; an assumption)
+0F:BEA2	しゃどう	Sombra (しゃどう: suena a «shadow»; es una suposición)	Shadow (しゃどう: it sounds like "shadow"; an assumption)
+0F:BEA8	しゃどう	Sombra (しゃどう: suena a «shadow»; es una suposición)	Shadow (しゃどう: it sounds like "shadow"; an assumption)
+0F:BEAE	ひだかのりこ	Noriko Hidaka	Noriko Hidaka
+0F:BEB6	うず	Remolino	Whirlpool
+19:A01C	   ORIGINAL VERSION//© ORIGIN SYSTEMS INC.	ORIGINAL VERSION / © ORIGIN SYSTEMS INC.	ORIGINAL VERSION / © ORIGIN SYSTEMS INC.
+19:A047	   MSX2 VERSION//© PONY CANYON INC.	MSX2 VERSION / © PONY CANYON INC.	MSX2 VERSION / © PONY CANYON INC.
+19:A06B	    PRODUCED/       BY/NEWTOPIA PLANNING	PRODUCED BY NEWTOPIA PLANNING	PRODUCED BY NEWTOPIA PLANNING
+19:A246	いらっしゃいませ	Bienvenidos	Welcome
+19:A335	キャラクターをつくる みる/ゲームをつづける	Crear y ver personajes / Seguir la partida	Create and view characters / Continue the game
+19:A3E8	おわり	Fin	End
+19:A4BB	とうろくキャラクターリスト	Lista de personajes	Registered characters
+19:A4F4	キャラクターをけす	Borrar personajes	Delete characters
+19:A589	パーティをへんせいする	Formar el grupo	Form the party
+19:A81D	キャラクターをみる/キャラクターをつくる/キャラクターをけす/パーティーをへんせいする/まえのがめんにもどる	Ver personajes / Crear personajes / Borrar personajes / Formar el grupo / Volver a la pantalla anterior	View characters / Create characters / Delete characters / Form the party / Back to the previous screen
+19:A894	キャラクターをつくる/イージーモードでキャラクターをえらぶ/まえのがめんにもどる	Crear un personaje / Elegir personajes en modo fácil / Volver a la pantalla anterior	Create a character / Choose characters in easy mode / Back to the previous screen
+19:A92B	キャラクターのなまえとうろく	Escribe el nombre del personaje	Enter the character's name
+19:A96C	キャラクターさくせい	Creación de personaje	Character creation
+19:A977	しゅぞく/ひと/ようせい/けものぞく/こびとぞく/まぞく	Raza: Humano / Elfo / Hombre bestia / Enano / Demonio	Race: Human / Elf / Beastman / Dwarf / Demon
+19:A999	   しょくぎょう  /せんし    しじん/シスター   まじょ/まじゅつし  そうりょ/とうぞく   かがくしゃ/きし     レンジャー/さんぞく	Oficio: Guerrero / Hermana / Mago / Ladrón / Caballero / Bandolero / Poeta / Bruja / Monje / Científico / Explorador	Profession: Fighter / Sister / Wizard / Thief / Knight / Bandit / Poet / Witch / Priest / Scientist / Ranger
+19:A9EE	のうりょく  つよさ きようさ まりょく ほうりき/  50   00   00   00   00	Atributos: fuerza, destreza, magia, fe / 50 00 00 00 00	Abilities: strength, dexterity, magic, faith / 50 00 00 00 00
+19:AA21	これて゛つくりますよ はい いいえ	¿Lo creo así? Sí / No	Create it like this? Yes / No
+19:ACD8	イージーモードでキャラクターをえらぶ	Elige personajes en modo fácil	Choose characters in easy mode
+19:ACEF	しょくぎょう/しゅぞく/のうりょく/ つよさ/ きようさ/ まりょく/ ほうりき	Oficio / Raza / Atributos: fuerza, destreza, magia, fe	Profession / Race / Abilities: strength, dexterity, magic, faith
+19:B097	なまえ とうろく/なまえ けす	Registrar un nombre / Borrar un nombre	Register a name / Delete a name
+19:B260	あなたの なまえを とうろくしてください	Registra tu nombre	Please register your name
+19:B2D0	けしますか /はい いいえ	¿Lo borro? Sí / No	Delete it? Yes / No
+19:B458	ーーーーー/あ い う え お は ひ ふ へ ほ/か き く け こ ま み む め も/さ し す せ そ や   ゆ   よ/た ち つ て と ら り る れ ろ/な に ぬ ね の わ   を   ん/っ ゃ ゅ ょ ゛ ゜ もどる おわり	El silabario: … ゛ ゜ Atrás / Fin	The syllabary: … ゛ ゜ Back / End
+1A:B30D	つよさ/きようさ/まりょく/ほうりき/MMP/MHP/EXP/GOLD	Fuerza / Destreza / Magia / Fe / MMP (magia máxima) / MHP (vida máxima) / EXP / GOLD	Strength / Dexterity / Magic / Faith / MMP / MHP / EXP / GOLD
+1A:B4E2	ぶき	Arma	Weapon
+1A:B4E6	よろい	Armadura	Armor
+1A:B4EA	アンブロシアのはな	Flor de Ambrosia	Flower of Ambrosia

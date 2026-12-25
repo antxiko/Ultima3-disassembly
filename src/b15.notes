@@ -1,0 +1,51 @@
+B 0xA000 ===== BANCO 15, en 0xA000: los enemigos de la pelea =====
+D 0xA000 0xA030 t_enemigos  Donde empieza cada monstruo, del 0 al 16h, y el golpe (17h)
+F 0xA000 2
+D 0xA030 0xA0F0 dib_enemigo_00  Orco: dos pasos, 64 de dibujo y 32 de color
+F 0xA030 32
+D 0xA0F0 0xA1B0 dib_enemigo_01  Goblin: dos pasos, 64 de dibujo y 32 de color
+F 0xA0F0 32
+D 0xA1B0 0xA270 dib_enemigo_02  Esqueleto: dos pasos, 64 de dibujo y 32 de color
+F 0xA1B0 32
+D 0xA270 0xA330 dib_enemigo_03  Ghoul: dos pasos, 64 de dibujo y 32 de color
+F 0xA270 32
+D 0xA330 0xA3F0 dib_enemigo_04  Gigante: dos pasos, 64 de dibujo y 32 de color
+F 0xA330 32
+D 0xA3F0 0xA4B0 dib_enemigo_05  Gólem: dos pasos, 64 de dibujo y 32 de color
+F 0xA3F0 32
+D 0xA4B0 0xA570 dib_enemigo_06  Titán: dos pasos, 64 de dibujo y 32 de color
+F 0xA4B0 32
+D 0xA570 0xA630 dib_enemigo_07  Carterista: dos pasos, 64 de dibujo y 32 de color
+F 0xA570 32
+D 0xA630 0xA6F0 dib_enemigo_08  Bandolero: dos pasos, 64 de dibujo y 32 de color
+F 0xA630 32
+D 0xA6F0 0xA7B0 dib_enemigo_0a  Bradle: dos pasos, 64 de dibujo y 32 de color
+F 0xA6F0 32
+D 0xA7B0 0xA870 dib_enemigo_0b  Snatch: dos pasos, 64 de dibujo y 32 de color
+F 0xA7B0 32
+D 0xA870 0xA930 dib_enemigo_0c  Gárgola: dos pasos, 64 de dibujo y 32 de color
+F 0xA870 32
+D 0xA930 0xA9F0 dib_enemigo_0d  Manes: dos pasos, 64 de dibujo y 32 de color
+F 0xA930 32
+D 0xA9F0 0xACF0 dib_enemigo_0f  Grifo: dos pasos de 32 x 32, 256 de dibujo y 128 de color
+F 0xA9F0 32
+D 0xACF0 0xAFF0 dib_enemigo_10  Wyvern: dos pasos de 32 x 32, 256 de dibujo y 128 de color
+F 0xACF0 32
+D 0xAFF0 0xB2F0 dib_enemigo_11  Dragón: dos pasos de 32 x 32, 256 de dibujo y 128 de color
+F 0xAFF0 32
+D 0xB2F0 0xB5F0 dib_enemigo_12  Diablo: dos pasos de 32 x 32, 256 de dibujo y 128 de color
+F 0xB2F0 32
+D 0xB5F0 0xB8F0 dib_enemigo_13  Balron: dos pasos de 32 x 32, 256 de dibujo y 128 de color
+F 0xB5F0 32
+D 0xB8F0 0xB9B0 dib_enemigo_14  Serpiente marina: dos pasos, 64 de dibujo y 32 de color
+F 0xB8F0 32
+D 0xB9B0 0xBA70 dib_enemigo_16  Piratas: dos pasos, 64 de dibujo y 32 de color
+F 0xB9B0 32
+D 0xBA70 0xBB90 dib_enemigo_17  El golpe y el tiro: tres dibujos
+F 0xBA70 32
+D 0xBB90 0xBC50 dib_enemigo_15  Man-o-war: dos pasos, 64 de dibujo y 32 de color
+F 0xBB90 32
+D 0xBC50 0xBD10 dib_enemigo_0e  Demonio: dos pasos, 64 de dibujo y 32 de color
+F 0xBC50 32
+D 0xBD10 0xC000 hueco_15  Restos y ceros
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,399 @@
+B 0xA000 ===== BANCO 1B: entrar y salir de los sitios, la voz tras la muerte, la carga del principio y los creditos =====
+D 0xA000 0xA012 t_rutinas_1B  Las rutinas que se llaman desde fuera: salir, entrar, el iman, viajar, la muerte, los creditos y la carga
+F 0xA000 2
+D 0xA012 0xA033 t_linea_vacia  32 espacios
+L 0xA033 creditos  Los creditos, subiendo
+C 0xA03B sin temblor
+C 0xA047 limpia la pagina 3
+C 0xA058 SCREEN 5, en azul
+C 0xA063 la musica 2
+L 0xA070 creditos_punto  Un punto mas arriba cada seis cuadros
+C 0xA079 cada 16, una linea nueva
+C 0xA08F borra la fila que entra
+C 0xA09E el primer byte es la columna
+L 0xA0AC creditos_salta  Busca el final de la linea
+C 0xA0B9 F3h: no hay mas
+L 0xA0BE creditos_quieto  Se queda aqui para siempre
+L 0xA0C1 creditos_espera  Seis cuadros
+C 0xA0D1 R#23
+L 0xA0D9 letras_creditos  La letra de los creditos, en SCREEN 5: A a Z y 0 a 9 son otras
+L 0xA0DB letras_creditos_otra  De la A a la Z
+L 0xA0FE letras_creditos_cifras  Y las cifras
+L 0xA100 letras_creditos_cifra  Una
+L 0xA121 pinta_letra_creditos  Pasa la letra A a puntos, en la fila C y la columna E de la pagina 3
+C 0xA14D una cifra
+C 0xA16B una mayuscula
+L 0xA168 letra_creditos_mayuscula  De la A a la Z
+L 0xA183 letra_creditos_normal  Las demas, la corriente
+L 0xA18F letra_creditos_filas  Ocho filas
+L 0xA191 letra_creditos_fila  Una
+L 0xA1CC sale_de  Se sale del sitio en que se esta
+C 0xA1CF del mundo: a Ambrosia
+C 0xA1D3 de Ambrosia: al mundo
+L 0xA1ED sale_a_ambrosia  A Ambrosia, en X = 32, Y = 50, y sin barco
+L 0xA225 sale_a_mundo  Al mundo
+L 0xA22A sale_a_mundo_ya  Donde se dejo
+L 0xA245 sale_a_ambrosia_ya  Lo mismo en Ambrosia, desde un templo
+L 0xA261 usa_iman_viaje  El iman de corazones: al lado del castillo de Lord British
+L 0xA277 iman_sin_barco  Desde Ambrosia se pierde el barco
+L 0xA27F iman_barco  Si no, el barco va a X = 47, Y = 17
+L 0xA289 iman_ya  X = 45, Y = 19
+L 0xA2A1 otro_sitio  A una casilla de hierba del mundo, al azar
+L 0xA2C3 tras_la_muerte  La voz en la oscuridad, y despiertan en el castillo de Lord British
+C 0xA2EE DAh: han muerto todos
+C 0xA2FF E5h: que ha pasado?
+C 0xA304 E6h: el otro mundo?
+C 0xA30C E7h: una voz le llama
+C 0xA314 E8h: despierta
+C 0xA323 el lugar 5
+C 0xA339 la vida, por si estuvieran vivos
+C 0xA361 solo el primero vuelve a la vida
+C 0xA36A cien de comida
+L 0xA371 entra_en  Entra en el sitio que se pisa: guarda donde se esta
+L 0xA393 entra_en_ambrosia  En Ambrosia
+L 0xA3B2 entra_en_clase  Que clase de sitio es
+L 0xA3CF entra_en_pueblo  Pueblo o castillo: por la X
+L 0xA3E1 entra_en_templo  Templo: por la X
+L 0xA3FC entra_en_calabozo  Calabozo: por la Y
+L 0xA414 entra_en_ya  Por la entrada
+D 0xA41B 0xA435 t_pueblos  Los doce pueblos y castillos: su X en el mundo y su numero
+F 0xA41B 2
+L 0xA435 que_pueblo  El de la X = A
+L 0xA43C que_pueblo_otro  Otro
+D 0xA454 0xA45E t_templos  Los cuatro templos: su X en Ambrosia y su numero
+F 0xA454 2
+L 0xA45E que_templo  El de la X = A
+L 0xA465 que_templo_otro  Otro
+D 0xA47D 0xA485 t_calabozos  La Y de los siete calabozos
+L 0xA485 que_calabozo  El de la Y = E, desde el 14h
+L 0xA488 que_calabozo_otro  Otro
+D 0xA49F 0xA4A9 t_entradas  Las cinco entradas: arriba, abajo, izquierda...
+F 0xA49F 2
+L 0xA4A9 pon_entrada  Pone al grupo en la entrada del lugar A
+L 0xA4BE carga_todo  Al arrancar: SCREEN 4, y a la VRAM el recuadro de las lunas, los retratos, los planos y la letra
+C 0xA4F3 y otra vez SCREEN 4
+C 0xA503 los nombres, por orden
+D 0xA540 0xA6C0 t_recuadro  Los doce sprites del recuadro de las lunas
+F 0xA540 16
+L 0xA6C0 carga_recuadro  A las dos tablas de dibujos
+L 0xA6E6 letras_5  Toda la letra, en SCREEN 5
+L 0xA6E7 letras_5_otra  Una
+L 0xA708 pinta_letra_5  Pasa la letra A a puntos, en la pagina 3
+L 0xA742 letra_5_fila  Una fila
+D 0xA77D 0xAC38 t_creditos  Los creditos: la columna y el texto de cada linea; F3h al final
+D 0xAC38 0xAC98 t_cifras_creditos  Las cifras y dos letras mas, de los creditos
+F 0xAC38 8
+D 0xAC98 0xAD68 t_letra_creditos  Las mayusculas de los creditos
+F 0xAC98 8
+D 0xAD68 0xC000 hueco_1B  Ceros hasta el final del banco
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xa034 b01 pon_colores: De golpe
+C 0xa038 0xE2C4 tiembla la tierra
+C 0xa042 vdp_registro: A al registro E del VDP
+C 0xa04d llena_vram: DE bytes de la VRAM desde HL con C
+C 0xa050 b01 a_screen_5: Pasa a SCREEN 5
+C 0xa05b rellena: El VDP rellena
+C 0xa060 b01 espera_cuadros: Espera A cuadros
+C 0xa065 0xC000 musica que se pide
+C 0xa06d 0xEB4C puntero a los creditos
+C 0xa071 0xE2B8 cuadros pasados
+C 0xa080 entre 2
+C 0xa081 entre 4
+C 0xa082 entre 8
+C 0xa092 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa096 0xEB4C puntero a los creditos
+C 0xa09b 0xEB4C puntero a los creditos
+C 0xa0a2 0xEB4E la fila que entra
+C 0xa0a8 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa0ac 0xEB4C puntero a los creditos
+C 0xa0b1 0xEB4C puntero a los creditos
+C 0xa0b4 era FFh?
+C 0xa0b5 creditos_espera: Seis cuadros
+C 0xa0bb creditos_salta: Busca el final de la linea
+C 0xa0be creditos_quieto: Se queda aqui para siempre
+C 0xa0c1 0xE2B8 cuadros pasados
+C 0xa0c4 compara con 6
+C 0xa0c6 creditos_espera: Seis cuadros
+C 0xa0ca recupera un solo byte
+C 0xa0d6 creditos_punto: Un punto mas arriba cada seis cuadros
+C 0xa0dd letras_creditos_cifras: Y las cifras
+C 0xa0ed en 16 bits
+C 0xa0f5 pinta_letra_creditos: Pasa la letra A a puntos, en la fila C y la columna E de la pagina 3
+C 0xa0fb letras_creditos_otra: De la A a la Z
+C 0xa110 en 16 bits
+C 0xa118 pinta_letra_creditos: Pasa la letra A a puntos, en la fila C y la columna E de la pagina 3
+C 0xa11e letras_creditos_cifra: Una
+C 0xa123 HL = BC
+C 0xa127 x2
+C 0xa128 x4
+C 0xa12a en 16 bits
+C 0xa12f x2
+C 0xa130 x4
+C 0xa135 b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa13b vdp_registro: A al registro E del VDP
+C 0xa141 los seis bits bajos: de 0 a 63
+C 0xa145 HL = BC
+C 0xa147 0xEB51 destino en la VRAM
+C 0xa152 letra_creditos_mayuscula: De la A a la Z
+C 0xa159 el indice, en 16 bits
+C 0xa15b x2
+C 0xa15c x4
+C 0xa15d x8
+C 0xa162 0xEB4F puntero al dibujo
+C 0xa165 letra_creditos_filas: Ocho filas
+C 0xa16d letra_creditos_normal: Las demas, la corriente
+C 0xa174 el indice, en 16 bits
+C 0xa176 x2
+C 0xa177 x4
+C 0xa178 x8
+C 0xa17d 0xEB4F puntero al dibujo
+C 0xa180 letra_creditos_filas: Ocho filas
+C 0xa185 x2
+C 0xa186 x4
+C 0xa187 x8
+C 0xa188 tabla t_letra
+C 0xa18b la entrada que toca
+C 0xa18c 0xEB4F puntero al dibujo
+C 0xa191 0xEB4F puntero al dibujo
+C 0xa197 0xEB4F puntero al dibujo
+C 0xa19a un sitio de la pila
+C 0xa19f un sitio de la pila
+C 0xa1a4 letra_a_puntos: Pasa una fila de una letra
+C 0xa1a7 0xEB51 destino en la VRAM
+C 0xa1aa DE = HL
+C 0xa1af un sitio de la pila
+C 0xa1b3 a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xa1bb 0xEB51 destino en la VRAM
+C 0xa1bf era 1?
+C 0xa1c0 letra_creditos_fila: Una
+C 0xa1c6 vdp_registro: A al registro E del VDP
+C 0xa1cc 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa1d0 sale_a_ambrosia: A Ambrosia, en X = 32, Y = 50, y sin barco
+C 0xa1d5 sale_a_mundo: Al mundo
+C 0xa1da sale_a_mundo_ya: Donde se dejo
+C 0xa1df sale_a_mundo_ya: Donde se dejo
+C 0xa1e4 sale_a_mundo_ya: Donde se dejo
+C 0xa1e9 sale_a_ambrosia_ya: Lo mismo en Ambrosia, desde un templo
+C 0xa1ef 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa1f4 0xE113 lugar
+C 0xa1f9 0xE111 X en que se dejo Ambrosia
+C 0xa1fc 0xE10D X
+C 0xa201 0xE112 Y en que se dejo Ambrosia
+C 0xa204 0xE10E Y
+C 0xa207 0xE22F X del grupo, en puntos
+C 0xa20c b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa210 0xE10F X en que se dejo Sosaria
+C 0xa213 0xE231 Y del grupo, en puntos
+C 0xa218 b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa21c 0xE110 Y en que se dejo Sosaria
+C 0xa221 0xE115 X del barco (FFh, no hay)
+C 0xa227 0xE115 X del barco (FFh, no hay)
+C 0xa22b 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa230 0xE113 lugar
+C 0xa233 0xE10F X en que se dejo Sosaria
+C 0xa236 0xE10D X
+C 0xa239 0xE110 Y en que se dejo Sosaria
+C 0xa23c 0xE10E Y
+C 0xa241 0xE26D acaba de salir de un sitio
+C 0xa247 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa24c 0xE113 lugar
+C 0xa24f 0xE111 X en que se dejo Ambrosia
+C 0xa252 0xE10D X
+C 0xa255 0xE112 Y en que se dejo Ambrosia
+C 0xa258 0xE10E Y
+C 0xa25d 0xE26D acaba de salir de un sitio
+C 0xa261 0xE115 X del barco (FFh, no hay)
+C 0xa264 era FFh?
+C 0xa265 iman_ya: X = 45, Y = 19
+C 0xa268 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa26b era 1?
+C 0xa26c iman_sin_barco: Desde Ambrosia se pierde el barco
+C 0xa26f 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa272 compara con 5
+C 0xa274 iman_barco: Si no, el barco va a X = 47, Y = 17
+C 0xa279 0xE115 X del barco (FFh, no hay)
+C 0xa27c iman_ya: X = 45, Y = 19
+C 0xa281 0xE115 X del barco (FFh, no hay)
+C 0xa286 0xE116 Y del barco
+C 0xa28a 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa28f 0xE113 lugar
+C 0xa294 0xE10D X
+C 0xa299 0xE10E Y
+C 0xa29d 0xE26D acaba de salir de un sitio
+C 0xa2a3 b02 dado: Un numero al azar de 0 a A
+C 0xa2a6 0xE10E Y
+C 0xa2ad b02 dado: Un numero al azar de 0 a A
+C 0xa2b0 0xE10D X
+C 0xa2b4 b01 casilla: Que hay en la casilla X = A, Y = E del mapa
+C 0xa2b7 los seis bits bajos: de 0 a 63
+C 0xa2bb otro_sitio: A una casilla de hierba del mundo, al azar
+C 0xa2bf 0xE26D acaba de salir de un sitio
+C 0xa2c3 musica 13: silencio
+C 0xa2c5 0xC000 musica que se pide
+C 0xa2c9 b01 pon_colores: De golpe
+C 0xa2cc pagina_0: La de jugar
+C 0xa2cf esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xa2d3 pon_letras: Pone el juego de letras del sitio A, si no estaba
+C 0xa2de llena_vram: DE bytes de la VRAM desde HL con C
+C 0xa2e1 a_pagina_2: Copia lo que se ve a la pagina 2, letra a letra, para escribir encima
+C 0xa2e6 b01 enciende: Los colores, poco a poco
+C 0xa2eb mensaje DA: El grupo ha sido aniquilado.
+C 0xa2f1 0xE12A personaje 1
+C 0xa2f4 0xE91A a que nombre apunta F3h
+C 0xa2f9 mensaje E5: Qué oscuro está todo. ¿Qué ha pasado? ¿Dónde estoy?
+C 0xa2fc mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0xa301 mensaje E6: ¿Será esto el otro mundo? Entonces ha sonado una voz que te llamaba:
+C 0xa309 mensaje E7: ¡{nombre}!
+C 0xa311 mensaje E8: Y te has despertado.
+C 0xa318 b01 enciende: Los colores, poco a poco
+C 0xa31b pagina_0: La de jugar
+C 0xa320 0xE113 lugar
+C 0xa325 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa32a 0xE10D X
+C 0xa32f 0xE10E Y
+C 0xa334 0xE10F X en que se dejo Sosaria
+C 0xa33f 0xE12A personaje 1
+C 0xa342 b01 quita_vida: Quita DE a la vida de HL
+C 0xa348 0xE16B personaje 2
+C 0xa34b b01 quita_vida: Quita DE a la vida de HL
+C 0xa351 0xE1AC personaje 3
+C 0xa354 b01 quita_vida: Quita DE a la vida de HL
+C 0xa35a 0xE1ED personaje 4
+C 0xa35d b01 quita_vida: Quita DE a la vida de HL
+C 0xa364 0xE163 vida maxima
+C 0xa367 0xE15A vida
+C 0xa36d 0xE158 comida
+C 0xa371 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa374 es cero?
+C 0xa375 entra_en_ambrosia: En Ambrosia
+C 0xa378 0xE22F X del grupo, en puntos
+C 0xa37d b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa381 0xE10F X en que se dejo Sosaria
+C 0xa384 0xE231 Y del grupo, en puntos
+C 0xa389 b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa38d 0xE110 Y en que se dejo Sosaria
+C 0xa390 entra_en_clase: Que clase de sitio es
+C 0xa393 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa396 era 1?
+C 0xa397 entra_en_clase: Que clase de sitio es
+C 0xa39a 0xE22F X del grupo, en puntos
+C 0xa39f b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa3a3 0xE111 X en que se dejo Ambrosia
+C 0xa3a6 0xE231 Y del grupo, en puntos
+C 0xa3ab b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa3af 0xE112 Y en que se dejo Ambrosia
+C 0xa3b2 0xE26E clase del sitio al que se entra
+C 0xa3b5 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa3b8 compara con 2
+C 0xa3ba entra_en_pueblo: Pueblo o castillo
+C 0xa3bf entra_en_pueblo: Pueblo o castillo
+C 0xa3c4 entra_en_templo: Templo
+C 0xa3c9 entra_en_calabozo: Calabozo
+C 0xa3cc entra_en_ya: Por la entrada
+C 0xa3cf 0xE22F X del grupo, en puntos
+C 0xa3d4 b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa3d8 que_pueblo: El de la X = A
+C 0xa3db 0xE113 lugar
+C 0xa3de entra_en_ya: Por la entrada
+C 0xa3e1 0xE231 Y del grupo, en puntos
+C 0xa3e6 b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa3ea 0xE22F X del grupo, en puntos
+C 0xa3ef b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa3f3 que_templo: El de la X = A
+C 0xa3f6 0xE113 lugar
+C 0xa3f9 entra_en_ya: Por la entrada
+C 0xa3fc 0xE231 Y del grupo, en puntos
+C 0xa401 b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa405 0xE22F X del grupo, en puntos
+C 0xa40a b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa40e que_calabozo: El de la Y = E, desde el 14h
+C 0xa411 0xE113 lugar
+C 0xa414 0xE113 lugar
+C 0xa417 pon_entrada: Pone al grupo en la entrada del lugar A
+C 0xa439 0xEB53 puntero a la tabla
+C 0xa43c 0xEB53 puntero a la tabla
+C 0xa441 0xEB53 puntero a la tabla
+C 0xa446 FFh: no hay, o se acaba
+C 0xa44b que_pueblo_otro: Otro
+C 0xa44e 0xEB53 puntero a la tabla
+C 0xa462 0xEB55 puntero a la tabla
+C 0xa465 0xEB55 puntero a la tabla
+C 0xa46a 0xEB55 puntero a la tabla
+C 0xa46f FFh: no hay, o se acaba
+C 0xa474 que_templo_otro: Otro
+C 0xa477 0xEB55 puntero a la tabla
+C 0xa48a FFh: no hay, o se acaba
+C 0xa48f que_calabozo_otro: Otro
+C 0xa495 resta de dos parejas
+C 0xa497 la parte baja
+C 0xa499 la alta, con lo que se lleve
+C 0xa4a9 b01 entrada_de: Por donde se entra en el lugar A
+C 0xa4ad el indice, en 16 bits
+C 0xa4af x2: dos bytes por entrada
+C 0xa4b5 0xE10D X
+C 0xa4ba 0xE10E Y
+C 0xa4be apaga_pantalla: R#1 sin el bit 6
+C 0xa4c4 vdp_registro: A al registro E del VDP
+C 0xa4c9 tabla cabecera
+C 0xa4cf llena_vram: DE bytes de la VRAM desde HL con C
+C 0xa4d8 colores_graficos: Colores de letra, fondo y borde
+C 0xa4dd pantalla_2: SCREEN 2 limpia
+C 0xa4e2 cambia_pantalla: CHGMOD
+C 0xa4e9 vdp_registro: A al registro E del VDP
+C 0xa4f0 vdp_registro: A al registro E del VDP
+C 0xa4fa vdp_registro: A al registro E del VDP
+C 0xa500 numera_tercio: Escribe 0, 1, 2... 255 en la VRAM desde HL
+C 0xa506 numera_tercio: Escribe 0, 1, 2... 255 en la VRAM desde HL
+C 0xa50c numera_tercio: Escribe 0, 1, 2... 255 en la VRAM desde HL
+C 0xa512 vdp_registro: A al registro E del VDP
+C 0xa515 carga_recuadro: A las dos tablas de dibujos
+C 0xa518 b02 carga_retratos: Al arrancar
+C 0xa51b b01 carga_planos: Al arrancar
+C 0xa51e letras_5: Toda la letra, en SCREEN 5
+C 0xa521 esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xa526 0xE273 3, SCREEN 4; 4, SCREEN 5
+C 0xa52a 0xE274 pagina que se ve
+C 0xa52e 0xE263 puntos sueltos arriba y abajo
+C 0xa531 0xE262 puntos sueltos a los lados
+C 0xa534 ajusta_pantalla: Corre la imagen los puntos sueltos del desplazamiento, con R#18 y R#23
+C 0xa539 0xE275 juego de letras puesto
+C 0xa53c enciende_pantalla: R#1 con el bit 6
+C 0xa6c4 vdp_registro: A al registro E del VDP
+C 0xa6d0 a_vram: BC bytes de HL a la VRAM en DE
+C 0xa6dc a_vram: BC bytes de HL a la VRAM en DE
+C 0xa6e2 vdp_registro: A al registro E del VDP
+C 0xa6e7 FFh: no hay, o se acaba
+C 0xa6f7 en 16 bits
+C 0xa6ff pinta_letra_5: Pasa la letra A a puntos, en la pagina 3
+C 0xa705 letras_5_otra: Una
+C 0xa70a HL = BC
+C 0xa70e x2
+C 0xa70f x4
+C 0xa711 en 16 bits
+C 0xa716 x2
+C 0xa717 x4
+C 0xa71c b01 parte_2n_16: HL entre 2 elevado a B
+C 0xa722 vdp_registro: A al registro E del VDP
+C 0xa728 los seis bits bajos: de 0 a 63
+C 0xa72c HL = BC
+C 0xa72e 0xEB59 destino en la VRAM
+C 0xa734 el indice, en 16 bits
+C 0xa736 x2
+C 0xa737 x4
+C 0xa738 x8
+C 0xa739 tabla t_letra
+C 0xa73c la entrada que toca
+C 0xa73d 0xEB57 puntero al dibujo
+C 0xa742 0xEB57 puntero al dibujo
+C 0xa748 0xEB57 puntero al dibujo
+C 0xa74b un sitio de la pila
+C 0xa750 un sitio de la pila
+C 0xa755 letra_a_puntos: Pasa una fila de una letra
+C 0xa758 0xEB59 destino en la VRAM
+C 0xa75b DE = HL
+C 0xa760 un sitio de la pila
+C 0xa764 a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xa76c 0xEB59 destino en la VRAM
+C 0xa770 era 1?
+C 0xa771 letra_5_fila: Una fila
+C 0xa777 vdp_registro: A al registro E del VDP

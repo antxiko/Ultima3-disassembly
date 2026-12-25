@@ -1,0 +1,54 @@
+B 0xA000 ===== BANCO 14, en 0xA000: los calabozos 5 a 7 =====
+D 0xA000 0xA100 calabozo_5_piso_1  Calabozo 5: los necios, piso 1: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA000 16
+D 0xA100 0xA200 calabozo_5_piso_2  Calabozo 5: los necios, piso 2: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA100 16
+D 0xA200 0xA300 calabozo_5_piso_3  Calabozo 5: los necios, piso 3: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA200 16
+D 0xA300 0xA400 calabozo_5_piso_4  Calabozo 5: los necios, piso 4: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA300 16
+D 0xA400 0xA500 calabozo_5_piso_5  Calabozo 5: los necios, piso 5: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA400 16
+D 0xA500 0xA600 calabozo_5_piso_6  Calabozo 5: los necios, piso 6: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA500 16
+D 0xA600 0xA700 calabozo_5_piso_7  Calabozo 5: los necios, piso 7: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA600 16
+D 0xA700 0xA800 calabozo_5_piso_8  Calabozo 5: los necios, piso 8: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA700 16
+D 0xA800 0xA900 calabozo_6_piso_1  Calabozo 6: lo que se ensena, piso 1: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA800 16
+D 0xA900 0xAA00 calabozo_6_piso_2  Calabozo 6: lo que se ensena, piso 2: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA900 16
+D 0xAA00 0xAB00 calabozo_6_piso_3  Calabozo 6: lo que se ensena, piso 3: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAA00 16
+D 0xAB00 0xAC00 calabozo_6_piso_4  Calabozo 6: lo que se ensena, piso 4: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAB00 16
+D 0xAC00 0xAD00 calabozo_6_piso_5  Calabozo 6: lo que se ensena, piso 5: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAC00 16
+D 0xAD00 0xAE00 calabozo_6_piso_6  Calabozo 6: lo que se ensena, piso 6: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAD00 16
+D 0xAE00 0xAF00 calabozo_6_piso_7  Calabozo 6: lo que se ensena, piso 7: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAE00 16
+D 0xAF00 0xB000 calabozo_6_piso_8  Calabozo 6: lo que se ensena, piso 8: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAF00 16
+D 0xB000 0xB100 calabozo_7_piso_1  Calabozo 7: el tiempo, piso 1: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB000 16
+D 0xB100 0xB200 calabozo_7_piso_2  Calabozo 7: el tiempo, piso 2: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB100 16
+D 0xB200 0xB300 calabozo_7_piso_3  Calabozo 7: el tiempo, piso 3: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB200 16
+D 0xB300 0xB400 calabozo_7_piso_4  Calabozo 7: el tiempo, piso 4: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB300 16
+D 0xB400 0xB500 calabozo_7_piso_5  Calabozo 7: el tiempo, piso 5: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB400 16
+D 0xB500 0xB600 calabozo_7_piso_6  Calabozo 7: el tiempo, piso 6: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB500 16
+D 0xB600 0xB700 calabozo_7_piso_7  Calabozo 7: el tiempo, piso 7: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB600 16
+D 0xB700 0xB800 calabozo_7_piso_8  Calabozo 7: el tiempo, piso 8: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB700 16
+D 0xB800 0xB857 famicom_calabozos  Restos de la version de Famicom: el final de su arranque y sus vectores, detras del ultimo mapa
+F 0xB800 16
+D 0xB857 0xB880 famicom_calabozos_2  Y un trozo de mapa repetido
+F 0xB857 16
+D 0xB880 0xC000 hueco_14  Ceros

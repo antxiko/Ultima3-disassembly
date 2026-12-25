@@ -1,0 +1,581 @@
+B 0x4000 ===== BANCO 0: siempre en 0x4000. Arranque, BIOS, VDP, llamadas entre bancos, dibujos, letras y mensajes =====
+D 0x4000 0x4010 cabecera  Cabecera del cartucho: "AB", INIT = 0x4010 y lo demas a cero
+L 0x4010 init  Lo primero que corre: sin interrupciones, la pila en 0xF380
+C 0x4014 y no vuelve
+L 0x4017 init_sigue  Prepara el cartucho y entra en el juego (b03:A332)
+C 0x401A el banco 3 ya esta en 0xA000
+L 0x401D prepara  Pone el cartucho en 0x8000, el gancho de la interrupcion y los bancos 1, 2 y 3
+C 0x401E que ranura hay en cada pagina
+C 0x4021 la de la pagina 1: donde esta el cartucho
+C 0x402B su byte de EXPTBL
+C 0x402C bit 7: ranura ampliada
+C 0x4030 la subranura esta cuatro bytes mas alla
+C 0x4035 los bits 2 y 3, los de la pagina 1
+C 0x4038 ranura y subranura
+C 0x4039 la guarda
+C 0x403D el cartucho, tambien en 0x8000
+C 0x4040 pagina 2
+C 0x4043 y apuntado
+C 0x404B `rst 30h`: llamada entre ranuras
+C 0x4050 la ranura
+C 0x4052 a donde: 4184
+C 0x4059 y `ret`
+C 0x405D banco 1 en 0x6000
+C 0x4062 2 en 0x8000
+C 0x4066 3 en 0xA000
+L 0x4039 prepara_ranura  Ya sabe su ranura
+L 0x406C respiro  Espera a que el VDP este listo
+L 0x406F colores_graficos  Colores de letra, fondo y borde (A, E, C) y SCREEN 2
+L 0x4086 colores_8  Lo mismo para la SCREEN 8. No la llama nadie
+L 0x409A pantalla_2  SCREEN 2 limpia
+C 0x409D SCRMOD = 2
+L 0x40B5 lee_vram  Un byte de la VRAM (HL) en A. No la llama nadie
+L 0x40C3 pon_vram  Escribe E en la VRAM, en HL
+C 0x40C8 bit 6: escribir
+L 0x40D4 llena_vram  DE bytes de la VRAM desde HL con C
+C 0x40D9 bit 6: escribir
+L 0x40E0 llena_vram_byte  Uno mas
+L 0x40EB a_vram_lenta  Copia BC bytes de HL a la VRAM en DE, uno a uno. No la llama nadie
+L 0x40F7 a_vram_lenta_byte  Uno mas
+L 0x4103 de_vram_lenta  Copia BC bytes de la VRAM en HL a DE, uno a uno. No la llama nadie
+L 0x410D de_vram_lenta_byte  Uno mas
+L 0x4119 rumbo  El rumbo (0 a 8) del primero que se mueva: mando 2, mando 1 o cursores
+C 0x4119 mando 2
+C 0x411F se mueve: ese vale
+C 0x4120 mando 1
+C 0x4127 los cursores
+L 0x412D rumbo_bucle  Lo mismo en un bucle. No la llama nadie
+L 0x412F rumbo_bucle_uno  Un mando
+L 0x413B boton_1  El primer boton: mando 2, mando 1 o la barra
+C 0x413B mando 2
+C 0x4141 apretado
+C 0x4142 mando 1
+C 0x4149 la barra
+L 0x414F boton_1_bucle  Lo mismo en un bucle. No la llama nadie
+L 0x4151 boton_1_bucle_uno  Un boton
+L 0x415D calla  GICINI: el PSG, a cero
+L 0x4160 escribe_psg  WRTPSG: E en el registro A
+L 0x4163 lee_psg  RDPSG. No la llama nadie
+L 0x4166 lee_mando_psg  Escribe E en el registro A y lee el registro C: asi se elige puerto en el 15 y se lee en el 14
+C 0x4168 el puerto
+C 0x416D lo que hay en el registro
+L 0x4173 mira_teclas  SNSMAT: la fila A del teclado
+L 0x4176 ultima_tecla  Vacia la cola del teclado y devuelve la ultima. No la llama nadie
+L 0x4177 ultima_tecla_otra  Mientras quede alguna
+L 0x4182 vacia_1  Un `ret`
+L 0x4183 vacia_2  Otro `ret`
+L 0x4184 gancho  El gancho H.TIMI entra aqui, 60 veces por segundo
+L 0x4187 interrupciones_si  EI. No la llama nadie
+L 0x4189 interrupciones_no  DI. No la llama nadie
+L 0x418B pon_color_1  El color A de la paleta: E (rojo y azul) y C (verde). No la llama nadie
+C 0x418E R#16: que color
+L 0x419A vdp_registro  A al registro E del VDP
+L 0x41A4 cambia_pantalla  CHGMOD: SCREEN A
+L 0x41A8 azar  Un byte al azar: la semilla mas el registro R
+C 0x41A8 la semilla
+C 0x41AC el registro de refresco
+L 0x41B7 ranura_otra  Pone otra ranura en 0x8000. No la llama nadie
+L 0x41C5 ranura_cartucho  Vuelve a poner el cartucho en 0x8000. No la llama nadie
+L 0x41D5 ranura_8000  ENASLT sobre 0x8000. No la llama nadie
+L 0x41DB lee_ranura  RDSLT. No la llama nadie
+L 0x41DF escribe_ranura  WRSLT. No la llama nadie
+L 0x41E4 pon_dos_sprites  Dos sprites seguidos en la tabla de atributos (HL): el mismo sitio (E la Y, D la X), dibujos C y C + 4
+C 0x41F2 la Y
+C 0x41F4 respiro para el VDP
+C 0x41F6 la X
+C 0x41F8 respiro
+C 0x41FA el dibujo
+C 0x41FC respiro
+C 0x41FE un cero
+C 0x4200 respiro
+C 0x4202 el segundo, encima del primero: otra vez la Y
+C 0x4204 respiro
+C 0x4206 la X
+C 0x4209 el dibujo siguiente
+L 0x420F pon_un_sprite  Uno solo. No la llama nadie
+L 0x4229 atributos  Los atributos de una figura: HL la lista de piezas (dx, dy, dibujo), B la X, C la Y y E932 el primer dibujo
+C 0x4238 x de la pieza; FFh acaba
+L 0x4238 atributos_pieza  Otra pieza
+C 0x423E con signo
+L 0x4245 atributos_atras  Hacia la izquierda
+C 0x424C se ha salido: fuera de la pantalla
+L 0x424A atributos_x  Si se sale por un lado
+L 0x4256 atributos_dentro  Dentro
+C 0x4259 la Y: la guarda, para el segundo sprite
+L 0x425F atributos_resto  La X, el dibujo y un cero; y otra vez lo mismo con el dibujo siguiente, para el segundo color
+L 0x4285 atributos_fin  Ya estan todas
+L 0x4287 atributos_espejo  Lo mismo del reves. No la llama nadie
+L 0x4296 atributos_espejo_pieza  Una pieza
+L 0x42A5 atributos_espejo_atras  Hacia el otro lado
+L 0x42A8 atributos_espejo_x  Si se sale
+L 0x42B4 atributos_espejo_dentro  Dentro
+L 0x42BD atributos_espejo_resto  Lo demas
+L 0x42E3 atributos_simple  Con un sprite por pieza. No la llama nadie
+L 0x4326 atributos_simple_espejo  Con un sprite por pieza, del reves. No la llama nadie
+L 0x4367 lee_nombres  Tres veces C bytes de la VRAM en HL a la RAM en DE (con C = 0, los 768 nombres de la pantalla)
+C 0x4374 C = 0: 256 bytes cada vez
+L 0x437C escribe_nombres  Y al reves, de HL a la VRAM en DE
+L 0x4392 a_vram_corto  C bytes de HL a la VRAM en DE (C = 0: 256)
+L 0x43A4 a_vram  BC bytes de HL a la VRAM en DE
+C 0x43B0 la cuenta de paginas, en A
+C 0x43B4 no hay resto
+L 0x43BC a_vram_paginas  Las paginas de 256 enteras
+L 0x43C1 a_vram_fin  Ya estan
+L 0x43C3 llena_vram_b  DE bytes con B. No la llama nadie
+L 0x43D9 de_vram_corto  C bytes de la VRAM en HL a DE
+L 0x43EA de_vram  BC bytes de la VRAM en HL a DE
+C 0x43FA no hay resto
+L 0x4401 de_vram_paginas  Las paginas enteras
+L 0x4408 pon_casilla  Cuatro letras seguidas desde E en la tabla de nombres, en HL: una casilla de 16 x 16
+C 0x4413 arriba a la izquierda
+C 0x4418 y a la derecha
+C 0x441E 32 mas alla: la fila de abajo
+C 0x442B abajo
+L 0x4434 pon_paleta  C colores desde el E, sacados de HL
+C 0x4438 R#16: el primero
+C 0x443C dos bytes por color
+L 0x4446 pon_color  El color A de la paleta: E (rojo y azul) y D (verde)
+L 0x4457 bit_de  1 desplazado C veces. No la llama nadie
+L 0x4461 descomprime_vram  BC bytes comprimidos en HL a la VRAM en DE
+C 0x4474 la cuenta
+C 0x4477 bit 7: repetido
+C 0x447B mas tres
+L 0x4470 descomprime_racha  Otra racha
+C 0x4482 siempre el mismo
+L 0x4488 descomprime_suelto  Tal cual
+L 0x4493 numera_tercio  Escribe 0, 1, 2... 255 en la VRAM desde HL
+L 0x44A7 bdos  Llama a 0x0005: en un cartucho no hay nada ahi. Biblioteca de C a la que no llama nadie
+L 0x44AE copia  LDIR
+L 0x44B1 copia_atras  LDDR. No la llama nadie
+L 0x44B4 salta_lineas  HL avanza hasta detras del E-esimo byte igual a C: asi se busca la linea E de un texto
+C 0x44B6 E = 0: la primera
+C 0x44BB la siguiente marca
+L 0x44C1 busca_byte  HL avanza hasta detras del primer byte E
+L 0x44C8 borra_ram  DE bytes desde HL con C
+C 0x44CF el primero, y los demas copiados del anterior
+L 0x44D5 llama_banco  Llama a la rutina E de la tabla del banco A, que pone en 0xA000. BC le llega en HL
+C 0x44D5 el banco, en 0xA000
+C 0x44D9 el que habia
+C 0x44DF apuntado el nuevo
+C 0x44E3 volvera a 44F3
+C 0x44E7 dos bytes por entrada
+C 0x44EA la tabla esta en 0xA000
+C 0x44EC la direccion
+C 0x44EF a ella
+C 0x44F0 lo que le pasan
+L 0x44F3 vuelve_banco  Vuelve a poner el banco que habia, y devuelve A
+L 0x44FF llama_banco_0B  Lo mismo para el banco 0B, que en este cartucho son datos. No la llama nadie
+L 0x4515 llama_banco_12  Llama a la rutina A de la tabla del banco 12, puesto un momento en 0x6000
+C 0x4516 volvera a 452A
+C 0x451B la tabla esta en 0x6000
+C 0x451C el banco de la musica
+L 0x452A vuelve_banco_1  Vuelve a poner el banco 1 en 0x6000
+L 0x4531 toca  La rutina 0 del banco 12: un paso de la musica
+C 0x4533 marca que se esta dentro
+C 0x4539 volvera a 4545
+C 0x453D la primera de la tabla
+L 0x4545 toca_vuelve  Vuelve el banco 1, y quita la marca
+L 0x454F columna_vram  Escribe E en 32 sitios de la VRAM, de ocho en ocho. No la llama nadie
+L 0x4569 copia_retrato  El VDP copia (HMMM) 48 x 48 puntos: L la X y H la pagina de donde sale; E, D, B, C a donde
+C 0x456B a que acabe la anterior
+C 0x4570 R#32
+C 0x457F X e Y de origen
+C 0x458B X de destino
+C 0x458F Y de destino
+C 0x4590 pagina 2: la que se ve
+C 0x4595 48 puntos
+C 0x4599 y 48 lineas
+C 0x459F la orden HMMM
+L 0x45A5 copia_mapa  Lo mismo con 128 x 128 puntos: el mapa de ver con la gema
+C 0x45D1 128 puntos
+C 0x45DB la orden HMMM
+L 0x45E1 rellena  El VDP rellena (HMMV) el rectangulo de L, H a E, D con C, en la pagina 2
+C 0x45ED R#36
+C 0x45F6 la X
+C 0x45FA la Y
+C 0x45FC pagina 2
+C 0x45FF el ancho
+C 0x4602 y el alto
+C 0x460F el color
+C 0x4614 la orden HMMV
+L 0x461A espera_vdp  Espera a que el VDP acabe la orden
+C 0x461F bit 0 del S#2: ocupado
+C 0x4625 y vuelve a poner el S#0
+L 0x4629 lee_estado  Lee el registro de estado A del VDP
+C 0x462F R#15
+L 0x4637 espera_vdp_sola  La misma espera, suelta. No la llama nadie
+L 0x463D letra_a_puntos  Pasa una fila de una letra (A) a cuatro bytes de SCREEN 5 en DE: C la tinta sobre 0
+C 0x4649 la tinta en los dos puntos
+C 0x464C cuatro parejas
+C 0x464F el punto de la izquierda
+C 0x4653 y el de la derecha
+C 0x4656 los dos
+L 0x465A letra_izquierda  Solo el de la izquierda
+L 0x465E letra_no_izquierda  El de la izquierda no
+C 0x4662 solo el de la derecha
+L 0x4666 letra_ninguno  Ninguno
+L 0x466C pon_letra_5  Copia (HMMM) la letra A, 8 x 8, a la X = E, Y = C de la SCREEN 5
+C 0x4677 R#32
+C 0x4682 32 letras por fila: la X
+C 0x4690 la fila
+C 0x4693 desde la linea 128 de la pagina 3
+C 0x46AA ocho puntos por lado
+C 0x46B5 la orden HMMM
+L 0x46BB interrupcion  Lo de cada cuadro: pantalla nueva, temblor, musica, relojes y cambio de sprites
+C 0x46BB hay pantalla preparada
+C 0x46C2 la saca a la VRAM
+L 0x46CC int_temblor  Si no la hay
+C 0x46CC tiembla la tierra
+L 0x46D6 int_musica  La musica
+C 0x46D9 si no se ha quedado a medias
+L 0x46E0 int_relojes  Los relojes: suben todos uno
+C 0x4704 cada 22 cuadros
+C 0x4711 (R#6) la otra mitad de los dibujos: los personajes mueven los pies
+C 0x4713 y (R#11)
+C 0x471B la otra tabla de atributos: asi se ven 64 sprites en dos veces
+L 0x4711 int_ajuste  Cambia de tabla de sprites en cada cuadro
+L 0x471F prepara_juego  La musica, los relojes y el PSG
+C 0x4724 el banco 3
+C 0x4731 sin el clic de las teclas
+C 0x4742 dibujos de sprite en 0x7000
+L 0x474B prepara_sonido  La rutina 3 del banco 12 y el PSG
+C 0x4756 (registro 7) tres canales de tono
+L 0x475E calla_todo  Calla el PSG. No la llama nadie
+L 0x4765 espera_paso  Espera a que pasen los cuadros de un paso (E9B8), y pone el reloj a cero
+L 0x4774 boton_2_a  El segundo boton del mando A: 0 la tecla GRAPH, 1 y 2 los mandos
+C 0x4778 la fila 6 del teclado
+C 0x477D bit 2: GRAPH
+L 0x4785 boton_2_no  No
+L 0x4787 boton_2_puerto  Los puertos: el bit 5 del registro 14
+C 0x478E el puerto 1 o el 2
+C 0x4793 los registros 15 y 14
+L 0x47A0 boton_2_no_puerto  No
+L 0x47A2 boton_2  El segundo boton de cualquiera: GRAPH o el boton 2 de los mandos
+L 0x47BC boton_2_si  Si
+L 0x47BF boton_2_nadie  Ninguno
+L 0x47C1 portada  Monta la portada: SCREEN 5, la imagen de los bancos 10 y 11 y su paleta
+C 0x47C4 a oscuras
+C 0x47C8 la imagen, en 0x8000
+C 0x47CD y 0xA000
+C 0x47D4 la pagina 2 de la VRAM
+C 0x47D9 0x3D50 bytes comprimidos
+C 0x47E8 la paleta 6
+C 0x47ED el banco 2 otra vez
+C 0x47F2 y el que hubiera
+C 0x47F8 se enciende poco a poco
+L 0x4801 colores_grupo  Los colores de los cuatro del grupo
+L 0x4802 colores_grupo_uno  Otro
+C 0x4812 su oficio
+L 0x481B color_marcado  Los sprites del que elige, en blanco: C 2Fh en sus 32 lineas
+D 0x483F 0x4868 t_color_gente  Que juego de colores lleva cada uno: los once oficios, los 19 personajes y los monstruos pequenos
+D 0x4868 0x486D t_color_1  Color de cada linea del sprite primero, por juego
+D 0x486D 0x4872 t_color_2  Color de cada linea del segundo sprite (el bit 6 los suma), por juego
+L 0x4872 color_figura  Pone los colores de una figura de 16 x 16: A el hueco, E quien es, C si es del grupo
+C 0x488C el del primer sprite
+C 0x48AE la primera pareja de sprites
+C 0x48B4 el del segundo
+C 0x48CC en la otra tabla
+C 0x48D0 los del grupo van al final
+L 0x48E6 color_figura_grupo  Los del grupo
+L 0x48F9 color_figura_otra  En la otra tabla
+L 0x4917 carga_gente  Trae a la RAM la gente del lugar A: 34 fichas de cuatro bytes
+C 0x4918 el banco 0A
+C 0x4924 su lista
+C 0x4925 34 fichas
+L 0x4938 color_personaje  Los colores de alguien del mapa: el hueco A y quien es E
+C 0x493A detras de los once oficios
+C 0x493E detras de los cuatro del grupo
+L 0x4946 dibujo_personaje  Lleva a la VRAM el dibujo de alguien del mapa: A el hueco, E quien es, C hacia donde mira
+C 0x494A los de 13h en adelante estan en otro banco
+L 0x494D dibujo_personaje_17  Los monstruos, en el banco 17
+C 0x4957 el 9 de ese banco mide el doble
+L 0x4963 dibujo_personaje_09  La gente, en el banco 9
+C 0x4969 el 5 de ese banco mide el doble
+L 0x4975 dibujo_personaje_pon  Los dos pasos, 64 bytes cada uno
+C 0x498C a 0x7800
+C 0x49A6 su direccion en la tabla del banco
+C 0x49B0 128 bytes por rumbo
+C 0x49BB el primer paso
+C 0x49C4 a 0x7000
+C 0x49D2 y el segundo
+L 0x49E8 para_tiempo  El tiempo se para A cuadros del juego
+C 0x49F0 una copia de los nombres de la pantalla
+C 0x4A0A en la que se ve
+C 0x4A16 el sonido 4
+C 0x4A1C mensaje 32: el tiempo se ha parado
+L 0x4A20 carga_exodus  Los dibujos de los cuatro altares de Exodus, y el del ankh
+L 0x4A22 carga_exodus_otro  De los huecos 4 a 7
+C 0x4A2E el quinto es el ankh
+L 0x4A36 carga_exodus_igual  Los demas
+L 0x4A37 carga_exodus_pon  A la VRAM
+L 0x4A46 dibujo_con_colores  Un dibujo que lleva sus colores detras: A el hueco, E el dibujo, C la postura
+C 0x4A7C 96 bytes por postura
+C 0x4A88 64 de dibujo y 32 de color
+C 0x4AAA el segundo paso, 96 mas alla
+C 0x4ACB los colores
+C 0x4AEB y en la otra tabla, los mismos: el segundo paso no usa los suyos
+L 0x4AF7 dibujo_combate  Lleva a la VRAM el dibujo de un enemigo de la pelea
+C 0x4B00 es de los grandes
+L 0x4B0A dibujo_combate_chico  De los pequenos
+C 0x4B0B los de 1Eh en adelante son los personajes del mapa
+L 0x4B28 dibujo_combate_15  Los pequenos, en el banco 15, con sus colores
+L 0x4BD8 dibujo_combate_grande  Uno de 32 x 32: cuatro sprites dobles, 384 bytes por postura
+C 0x4BF1 a 0x7900
+C 0x4C14 256 de dibujo y 128 de color
+C 0x4C22 a 0x7100
+C 0x4C4A los colores
+C 0x4C5A en la otra tabla, del reves, para que tapen los del grupo
+L 0x4CF7 pon_enemigo  Un enemigo de la pelea en la pantalla: A el hueco, E la X, C la Y
+C 0x4D00 es de los grandes
+C 0x4D0F 32 dibujos por enemigo
+L 0x4D13 pon_enemigo_chico  De los pequenos
+D 0x4D1A 0x4D27 t_grande  Las cuatro piezas de una figura de 32 x 32 (dx, dy, dibujo)
+D 0x4D27 0x4D34 t_grande_reves  Las mismas, en el orden contrario
+L 0x4D34 pon_grande  Pone una figura de 32 x 32 en las dos tablas de atributos
+C 0x4D50 las piezas
+C 0x4D5D en la otra tabla, del reves
+L 0x4D70 pon_personaje  Uno del mapa en las dos tablas de atributos: A el hueco, E la X, C la Y
+C 0x4D77 detras de los cuatro del grupo
+L 0x4DC8 dibuja_grupo  El dibujo de los cuatro del grupo, si han cambiado de postura
+C 0x4DCB en la pelea, a pie
+C 0x4DD3 embarcados
+L 0x4DDA grupo_a_caballo  En tierra
+C 0x4DDD a caballo
+L 0x4E02 grupo_a_pie  A pie
+D 0x4E23 0x4E2C t_postura_pie  Que dibujo toca segun el rumbo, a pie
+L 0x4E2C dibuja_uno_pie  El de uno de los cuatro
+C 0x4E43 el mismo que hay puesto
+C 0x4E4D su oficio
+D 0x4E55 0x4E5E t_postura  Que dibujo toca segun el rumbo, a caballo o en barco
+L 0x4E5E dibuja_barco  El barco
+C 0x4E6E el banco 9
+C 0x4E88 96 bytes por postura
+C 0x4EA8 los colores
+L 0x4ED3 dibuja_uno_caballo  Uno de los cuatro, a caballo
+C 0x4EF3 el oficio 0Bh son los caballos
+L 0x4EF9 dibujo_oficio  Lleva a la VRAM el dibujo de un oficio: A el hueco, E el oficio, C la postura
+C 0x4EFA el banco 8
+C 0x4F40 704 bytes por oficio
+C 0x4F4B el segundo paso
+L 0x4F72 pon_del_grupo  Uno del grupo en las dos tablas de atributos: A el hueco, E la X, C la Y
+L 0x4FC3 ajusta_pantalla  Corre la imagen los puntos sueltos del desplazamiento, con R#18 y R#23
+C 0x4FC8 a los lados, hasta 15 puntos
+C 0x4FCD arriba y abajo
+L 0x4FD6 tiembla  Un cuadro del terremoto: R#18 al azar
+C 0x4FDB -3 a 4 en cada direccion
+L 0x4FE3 deja_de_temblar  R#18 a cero
+L 0x4FEA pagina  Se ve la pagina A de la VRAM: nombres, dibujos y colores
+C 0x4FF8 los dibujos
+C 0x5001 los colores
+C 0x500A y su parte alta
+C 0x5014 los nombres
+L 0x501A pagina_0  La de jugar
+L 0x501F pagina_2  La de los mensajes
+L 0x5025 a_pagina_2  Copia lo que se ve a la pagina 2, letra a letra, para escribir encima
+C 0x502D los nombres que se ven
+C 0x5039 empieza en la segunda mitad de los 768
+C 0x504B tres tercios
+L 0x5046 a_pagina_2_tercio  Un tercio
+C 0x504E 128 parejas de letras
+L 0x504E a_pagina_2_pareja  Dos letras
+C 0x5065 el dibujo de esa letra
+C 0x507E y su color
+C 0x50E0 a la pagina 2
+L 0x50FF a_pagina_2_fin  Y se ensena
+L 0x510A vista_a_pagina_2  Lo mismo para la vista del calabozo, de 16 x 16 letras
+L 0x511D vista_fila  Una fila
+L 0x5120 vista_letra  Una letra
+L 0x519E ventana_grupo  Abre (A = 1) o cierra la ventana con el estado de los cuatro
+C 0x51A1 cierra
+C 0x51A7 guarda los nombres de debajo
+C 0x51AF 18 filas de 12 columnas, abajo a la izquierda
+C 0x51BB filas
+L 0x51C3 ventana_fila  Una fila
+L 0x51CF ventana_letra  Una letra
+L 0x51E8 ventana_pon  La fila, a la VRAM
+L 0x5201 ventana_datos  Y los datos
+L 0x5207 ventana_cierra  Vuelven los nombres de debajo
+L 0x5212 ventana_fin  Suelta la pila
+L 0x5219 pon_lunas  El recuadro de las dos lunas del mundo: seis sprites por capa, arriba a la izquierda
+C 0x5231 y sus colores
+L 0x5231 lunas_color  Uno
+L 0x524B lunas_par  Los pares
+L 0x524E lunas_color_pon  El color de sus 16 lineas
+L 0x5290 quita_lunas  Los doce, fuera de la pantalla
+L 0x52AB pon_recuadro  Seis sprites de 16 x 16 seguidos: 48 x 32 puntos
+C 0x52B8 32 puntos a la derecha, y lo que este corrida la pantalla
+C 0x52BE arriba del todo
+L 0x5352 esconde_sprites  E sprites desde el A, a la linea 211: fuera
+L 0x5355 esconde_sprites_uno  Otro
+L 0x5370 espera_nada  Esconde los sprites y quita el aviso de pantalla nueva
+L 0x5378 apaga_pantalla  R#1 sin el bit 6: en negro
+L 0x5380 enciende_pantalla  R#1 con el bit 6
+L 0x5388 borra_letras  Los dibujos y los colores de las letras, a cero
+L 0x539F borra_letras_lenta  Lo mismo, byte a byte. No la llama nadie
+L 0x53B6 borra_pagina  Rellena de negro la SCREEN 5
+L 0x53C7 esconde_todos  Los 32 sprites, fuera, en las dos tablas
+L 0x53C8 esconde_todos_uno  Otro
+L 0x53F2 esconde_uno  Uno: Y = D3h y X = 0
+L 0x5421 tapa_ventana  Esconde los sprites que caen debajo de una ventana: HL su sitio y DE su tamano, en letras
+C 0x5428 los atributos
+C 0x543D de letras a puntos
+L 0x5451 tapa_uno  Un sprite
+C 0x5475 a la derecha de la ventana
+C 0x548A por la altura
+C 0x54A6 debajo: fuera
+L 0x54AC tapa_no  No le toca
+L 0x54B5 ventana  Dibuja una ventana: H y L la fila y la columna; D y E el alto y el ancho, en letras
+C 0x54C0 la guarda, para poder repintarla
+C 0x54E8 en SCREEN 5 se dibuja de otra manera
+L 0x54F3 ventana_4  En SCREEN 4: el marco se escribe en el dibujo de las letras
+C 0x552C las filas
+C 0x5545 blanco sobre negro
+C 0x555F el borde de la izquierda
+C 0x5573 y el de la derecha
+L 0x5525 ventana_4_fila  Otra fila
+L 0x5579 ventana_4_marco  El borde de arriba y el de abajo
+C 0x55CE lo que queda del borde
+L 0x55CE ventana_4_borde  Otra letra del borde
+L 0x5600 ventana_5  En SCREEN 5: rellena y escribe el marco con letras (7Eh a 85h)
+C 0x5658 el fondo
+C 0x5663 el borde de arriba: 7Fh
+C 0x5670 la esquina
+C 0x5681 la otra esquina
+C 0x56A6 el de abajo: 84h
+C 0x56FC los lados: 81h y 82h
+L 0x5709 ventana_5_lado  Una fila de los lados
+L 0x5744 ventana_5_fin  Suelta la pila
+L 0x574A espera_boton  Espera a que se suelte todo y se apriete un boton o el mando
+L 0x575F espera_boton_otra  Hasta que se apriete algo
+L 0x5771 letrero_calabozo  El letrero de la pared: uno por piso de cada calabozo
+C 0x577A el banco 0C
+C 0x5786 el piso
+C 0x578F 8 por calabozo, desde el primero (14h)
+L 0x57B1 mensaje_y_espera  El mensaje E, y espera C cuadros
+L 0x57BE dice  El mensaje E de la tabla A en la ventana de abajo (0, lo que dice el juego; 1, la gente)
+L 0x57C4 di_ventana  Abre la ventana y lo escribe: C 0 con letras seguidas
+C 0x57CF 16 x 8 letras, en la fila 6 y la columna 14
+C 0x57D9 volvera a 57FA
+C 0x57E6 con la espera entre pantallas
+L 0x57EC di_normal  Sin ella
+L 0x57EF di_salta  A la que toque
+L 0x57FA di_vuelve  Suelta la pila
+L 0x57FC di_en  Lo mismo en la ventana que digan HL y DE
+L 0x581F di_en_espera  Lo mismo, con espera. No la llama nadie
+L 0x5842 escribe_mensaje  El mensaje E en la ventana, hasta el final
+L 0x5861 escribe_mensaje_espera  Y pasando pantalla cuando se llena
+L 0x5880 escribe_linea  Solo la linea C del mensaje E
+L 0x5896 escribe_trozo  Lo que haya entre dos marcas del mensaje E: lo busca en las tablas de los bancos 0E y 0F
+C 0x58A0 los textos: 0F en 0xA000
+C 0x58A5 y 0E en 0x8000
+C 0x58B6 cual de las dos tablas
+L 0x58AC trozo_busca  Con ese numero
+L 0x58BF trozo_juego  La de 0x8000: lo que dice el juego
+L 0x58C2 trozo_direccion  Su direccion
+C 0x58D3 la linea que se pide
+C 0x58D7 F6h: esta frase es solo para la primera vez
+C 0x58EA ya se ha hablado con el
+C 0x58F0 dice la siguiente
+L 0x58EA trozo_misma  Compara lo alto
+L 0x58F8 trozo_escribe  Lo escribe
+C 0x5927 el banco 2 otra vez
+L 0x5934 di_raza  El nombre de la raza C
+L 0x593F di_oficio  El del oficio C
+L 0x594A di_arma  El del arma C
+L 0x5955 di_armadura  El de la armadura C
+L 0x5960 di_objeto  El del objeto C
+L 0x596B di_senal  El de la marca C
+L 0x5976 di_carta  El de la tablilla C
+L 0x5981 di_de_lista  El nombre C de la lista HL, en la fila y columna que digan A y E
+L 0x59A5 nombre_monstruo  Deja en E928 el nombre del monstruo A, para los mensajes
+C 0x59A6 el banco 0F
+C 0x59B5 su direccion
+C 0x59B9 diez letras
+C 0x59C8 es la cifra F4h de los mensajes
+L 0x59CC prepara_pantalla  Prepara los nombres de la pantalla siguiente: nueva entera, o corrida una fila o columna
+C 0x59CD nueva entera
+C 0x59DA de que lado se ha corrido
+L 0x59EE prepara_abajo  Hacia el otro
+L 0x59F1 prepara_corre  Los nombres, corridos en la RAM
+C 0x5A08 y la fila o columna que entra
+L 0x5A0B prepara_entera  Toda
+L 0x5A11 prepara_sprites  Los sprites tambien se corren
+C 0x5A29 aviso para la interrupcion
+L 0x5A2C prepara_espera  Hasta que la saque
+L 0x5A34 saca_pantalla  La interrupcion lleva a la VRAM lo preparado: ajuste, sprites y nombres
+L 0x5A46 vuelve_mapa  Vuelve a pintar el sitio donde se esta; A dice si se enciende poco a poco
+C 0x5A4D en un calabozo, la vista
+L 0x5A5B vuelve_mapa_fuera  Fuera
+C 0x5A73 en el mundo, las lunas
+L 0x5A79 vuelve_mapa_sin_lunas  Sin ellas
+L 0x5A7C vuelve_mapa_colores  Los colores
+L 0x5A89 vuelve_mapa_ya  De golpe
+L 0x5A8F saca_sprites  Las dos tablas de atributos, a la VRAM
+L 0x5AB3 trae_sprites  Y de la VRAM a la RAM
+L 0x5AD7 corre_sprites  Corre C sprites A puntos a los lados y E arriba o abajo
+L 0x5AE5 corre_sprites_y  La Y de uno
+C 0x5AF2 los escondidos no se tocan
+L 0x5AFF corre_sprites_x  Las X
+L 0x5B02 corre_sprites_x_uno  Una
+L 0x5B13 mueve_lunas  Las lunas, a su sitio
+L 0x5B2A escribe  El texto HL, desde la fila E y la columna C, hasta FFh; el color va en la pila
+L 0x5B49 escribe_texto  Escribe un texto: FD baja, F3 a F5 meten un nombre, F7 pregunta
+C 0x5B50 donde empieza
+L 0x5B5E escribe_letra  Otra letra
+C 0x5B66 FFh: el final
+C 0x5B6E la marca de final que ha pedido quien llama
+C 0x5B76 F7h: devuelve esa marca
+L 0x5B7E escribe_no_pregunta  No es una pregunta
+C 0x5B7E FDh: linea nueva
+C 0x5B8D las lineas que caben
+L 0x5BA0 escribe_llena  La ventana esta llena
+C 0x5BA6 espera un boton o un rato
+L 0x5BB1 escribe_boton  Un boton, con el cursor abajo a la derecha
+L 0x5BCA escribe_vacia  Vacia la ventana y sigue arriba
+L 0x5BE5 escribe_mete  F3h, F4h y F5h: el texto al que apunta E91A, E91C o E91E
+L 0x5BFD escribe_mete_letra  Letra a letra
+L 0x5C11 escribe_normal  Una letra corriente
+L 0x5C1C escribe_fin  Se acabo
+L 0x5C1E pon_cursor  Donde va la letra siguiente: A la columna y E la fila
+L 0x5C59 pon_letra  Una letra en la pantalla: A cual y E el color
+C 0x5C5F en SCREEN 5, copiada
+L 0x5C6B pon_letra_4  En SCREEN 4
+C 0x5C6E FDh: dos filas mas abajo
+L 0x5C8C pon_letra_acento  FBh y FCh: el dakuten y el handakuten, encima de la letra anterior
+L 0x5C96 pon_letra_encima  Una fila mas arriba y una columna antes
+L 0x5CD7 pon_letra_corriente  Las demas
+C 0x5CD7 de F0h en adelante no hay letra
+C 0x5CE5 el dibujo, en 689A
+C 0x5CF3 el color
+C 0x5D0B y su numero, en los nombres
+L 0x5D20 pon_letra_5p  En SCREEN 5
+L 0x5D34 letra_5_acento  Los acentos
+L 0x5D3E letra_5_encima  Encima de la anterior
+L 0x5D52 letra_5_corriente  Las demas
+L 0x5D6B escribe_numero  El numero HL con E cifras, en la columna C y la fila de la pila
+L 0x5D9C a_cifras  Pasa HL a E cifras en DE
+L 0x5DAC a_cifras_cuenta  Cuantas tiene
+L 0x5DC1 a_cifras_caben  Mas de las que caben
+L 0x5DCA a_cifras_pon  Rellena con ceros (38h)
+L 0x5DDF a_cifras_otra  Cifra a cifra, desde la ultima
+C 0x5DF1 38h es el 0
+L 0x5E14 trae_escena_inicio  Las 192 casillas de la escena de empezar
+L 0x5E2C trae_escena_marca  Las 256 letras de la vista de una marca
+L 0x5E44 trae_escena_fuente  Las de una fuente
+L 0x5E5C trae_escena_tiempo  Las del Rey del Tiempo
+L 0x5E74 trae_campo  El campo de batalla A: 9 x 12 casillas
+C 0x5E90 108 bytes cada uno
+L 0x5E9D mueve_letras  Cada 30 cuadros cambia el dibujo de las letras que se mueven: agua, fuego, puertas
+C 0x5EA7 el banco 0A
+L 0x5EBE mueve_letras_0  El primer cuadro
+L 0x5EC1 mueve_letras_pon  Los tres tercios de los dibujos
+C 0x5EFA y siguen las demas
+L 0x5F2F mueve_letras_largo  Con el primer cuadro hay que saltar mas
+L 0x5F32 mueve_letras_color  Y los tres de los colores
+D 0x5F9B 0x5FA6 t_letras  Que juego de letras lleva cada clase de sitio
+L 0x5FA6 pon_letras  Pone el juego de letras del sitio A, si no estaba
+L 0x5FBF pon_letras_otro  Los que solo cambian una parte
+L 0x5FC4 pon_letras_0  El principal, entero: dibujos y colores en los tres tercios
+C 0x5FCF cuanto miden los dibujos
+C 0x5FD7 y los colores
+D 0x5FFE 0x6000 cruza_banco_0  Principio de `ld (EA39),hl`, que acaba en b01:6000

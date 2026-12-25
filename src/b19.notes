@@ -1,0 +1,1379 @@
+B 0xA000 ===== BANCO 19: la portada, las partidas guardadas y la creacion de personajes =====
+D 0xA000 0xA004 t_rutinas_19  Las dos rutinas que se llaman desde fuera: el principio y una que no hace nada
+F 0xA000 2
+L 0xA004 empieza  Letreros, portada, eleccion de partida, personajes y la escena de salida
+C 0xA00A la musica 9
+C 0xA00F la partida elegida
+D 0xA01C 0xA094 t_letreros  Los tres letreros del principio: Origin, Pony Canyon y Newtopia Planning
+D 0xA094 0xA09A t_letreros_donde  Sus direcciones
+F 0xA094 2
+L 0xA09A letreros  Los ensena uno detras de otro, 90 cuadros cada uno
+L 0xA0A2 letreros_otro  Uno
+C 0xA0A5 blanco sobre negro
+C 0xA0DB un segundo y medio
+L 0xA0B3 letreros_2  La columna del segundo
+L 0xA0BE letreros_3  La del tercero
+L 0xA0C1 letreros_pon  Lo escribe en la fila 9
+L 0xA0EA portada_y_sram  La portada, hasta que se apriete el boton; y prepara la SRAM si no lleva la firma
+C 0xA0ED la musica 1
+C 0xA10A las tres partidas, vacias
+L 0xA0F2 portada_espera  Espera el boton
+L 0xA11B escena_salida  Los cuatro andan hacia el castillo, y se van con el mensaje D1
+C 0xA128 el juego de letras y las casillas
+L 0xA141 escena_fila  Una fila de casillas
+L 0xA148 escena_casilla  Una casilla
+L 0xA176 escena_casilla_fin  La siguiente
+L 0xA17E escena_andan  Entran de uno en uno
+L 0xA18A escena_uno  Uno
+C 0xA1A3 su oficio
+L 0xA1C3 escena_paso  32 pasos
+L 0xA1DF escena_despacio  Uno de cada dos cuadros
+L 0xA1E2 escena_suma  Cuanto lleva
+L 0xA1EE escena_deprisa  Cada cuadro
+L 0xA1F3 escena_sitio  Donde esta
+L 0xA206 escena_derecha  Hacia la derecha
+L 0xA207 escena_pon  A la pantalla
+L 0xA218 escena_sigue  El siguiente
+L 0xA220 escena_mensaje  "Los cuatro valientes..."
+L 0xA237 escena_suelta  Que suelte el boton
+L 0xA23E escena_espera  Y que lo apriete
+D 0xA246 0xA24F t_bienvenida  "いらっしゃいませ" (bienvenidos)
+L 0xA24F da_paso_a_partida  Partida nueva: la escena; si no, la bienvenida
+C 0xA253 ya no es nueva
+L 0xA269 bienvenida  La bienvenida, un segundo
+L 0xA28D salida_fin  Vuelve a SCREEN 4
+L 0xA298 prepara_partida  Los colores de los once oficios, y el menu si no hay grupo
+L 0xA299 prepara_colores  Uno
+L 0xA2AA prepara_menu  Seguir, o personajes
+L 0xA2AC prepara_menu_otra  Seguir la partida?
+L 0xA2B4 menu_personajes  Ver, crear, borrar, formar el grupo o volver
+L 0xA2C2 personajes_0  0: ver
+L 0xA2CC personajes_1  1: crear
+L 0xA2DB personajes_2  2: borrar
+L 0xA2E6 personajes_3  3: formar el grupo
+L 0xA2ED prepara_menu_vuelve  4: atras
+L 0xA2F7 prepara_sigue  A jugar
+L 0xA302 carga_grupo  Trae los cuatro personajes de la SRAM
+L 0xA30C carga_grupo_uno  Uno
+D 0xA335 0xA34E t_menu_seguir  "Crear y ver personajes / Seguir la partida"
+L 0xA34E pregunta_seguir  1 si se sigue
+L 0xA351 pregunta_seguir_otra  La ventana y los once oficios andando
+L 0xA37E pregunta_seguir_menu  El menu
+L 0xA3A1 pregunta_seguir_si  Hacen falta cuatro
+D 0xA3AC 0xA3CA t_numeros_1  Los numeros del 01 al 10
+D 0xA3CA 0xA3E8 t_numeros_2  Del 11 al 20
+D 0xA3E8 0xA3EC t_fin  "おわり" (fin)
+L 0xA3EC lista_personajes  La lista de los veinte; E = 1, con "fin"
+C 0xA412 el titulo
+L 0xA405 lista_personajes_titulo  Los numeros
+L 0xA430 lista_personaje  Uno
+C 0xA463 los diez primeros a la izquierda
+C 0xA47F su nombre
+C 0xA487 su estado, raza y oficio
+L 0xA46E lista_derecha  A la derecha
+L 0xA471 lista_nombre  Lo escribe
+L 0xA4A4 lista_letras_derecha  A la derecha
+L 0xA4A7 lista_letras  Las escribe
+L 0xA4B0 lista_personaje_sigue  El siguiente
+L 0xA4B7 lista_personajes_fin  Suelta la pila
+D 0xA4BB 0xA4C9 t_titulo_lista  "Lista de personajes"
+L 0xA4C9 ver_personajes  Ver la lista
+L 0xA4D4 ver_personajes_suelta  Que suelte los botones
+L 0xA4E2 ver_personajes_espera  Hasta que apriete
+L 0xA4F0 ver_personajes_fin  Fuera
+D 0xA4F4 0xA4FE t_titulo_borra  "Borrar personajes"
+L 0xA4FE borrar_personajes  Borrar
+L 0xA504 borrar_otro  Cual
+L 0xA51B borrar_pregunta  Seguro?
+C 0xA575 fuera de la SRAM, y del grupo
+L 0xA57F borrar_sigue  Otro
+L 0xA585 borrar_fin  Ya
+D 0xA589 0xA596 t_titulo_grupo  "Formar el grupo"
+L 0xA596 formar_grupo  Forma el grupo, si hay cuatro personajes
+L 0xA5A0 formar_grupo_si  Los elige
+L 0xA5BF cuantos_en_grupo  Cuantos hay en el grupo
+L 0xA5C2 cuantos_otro  Uno
+L 0xA5D5 cuantos_sigue  Vacio
+L 0xA5DA cuantos_fin  Tantos
+L 0xA5DC mete_en_grupo  Mete a A, si cabe y no estaba: 1
+L 0xA5E3 mete_mira  Si ya estaba
+L 0xA5F9 mete_mira_sigue  Otro
+L 0xA5FD mete_hueco  Un hueco
+L 0xA5FF mete_hueco_otro  Otro
+L 0xA61F mete_hueco_sigue  Ocupado
+L 0xA623 mete_no  No cabe
+L 0xA625 vacia_grupo  Los cuatro huecos, libres
+L 0xA631 saca_de_grupo  Saca a A: 1 si estaba
+L 0xA634 saca_otro  Uno
+L 0xA654 saca_sigue  No es
+L 0xA658 saca_no  No estaba
+L 0xA65A marca_grupo  Un cursor al lado de cada uno de los del grupo
+L 0xA65D marca_grupo_uno  Uno
+L 0xA68D marca_izquierda  A la izquierda
+L 0xA690 marca_pon  Lo pone
+L 0xA696 marca_sigue  El siguiente
+L 0xA69B marca_grupo_fin  Ya
+L 0xA69D elige_personaje  Elige de la lista: A = 0 uno, A = 1 marca hasta cuatro
+L 0xA6A1 elige_personaje_suelta  Que suelte los botones
+L 0xA6B9 elige_personaje_mira  La fila 10 es "fin"
+L 0xA6D7 elige_personaje_fin  FFh: fin
+L 0xA6DC elige_personaje_sube  De "fin" a la lista
+L 0xA6ED elige_personaje_9  A la ultima
+L 0xA6F5 elige_personaje_boton  Un boton?
+L 0xA70D elige_personaje_cual  Cual es
+C 0xA724 no hay nadie ahi
+L 0xA73B elige_personaje_mete  Al grupo
+L 0xA74E elige_personaje_saca  Fuera del grupo, con el segundo boton
+L 0xA787 elige_personaje_mueve  El mando
+L 0xA7AB elige_personaje_no_fin  No va a "fin"
+L 0xA7BB elige_personaje_baja  Abajo
+L 0xA7CF elige_personaje_izq  A la izquierda
+L 0xA7DE elige_personaje_arriba  Arriba
+L 0xA7ED elige_personaje_cursor  El cursor
+L 0xA806 elige_personaje_lista  En la lista
+L 0xA809 elige_personaje_pon  Lo pone
+L 0xA81B elige_personaje_sale  Suelta la pila
+D 0xA81D 0xA857 t_menu_personajes  Las cinco opciones: ver, crear, borrar, formar el grupo y volver
+L 0xA857 pregunta_personajes  El menu de las cinco
+D 0xA894 0xA8C3 t_menu_crear  Las tres maneras: crear, elegir uno hecho y volver
+L 0xA8C3 crear_personajes  Crear
+L 0xA906 crear_cual  A mano o de los hechos
+C 0xA916 con 17 o mas no caben cuatro
+L 0xA91C crear_a_mano  A mano, si queda sitio
+D 0xA92B 0xA93A t_pide_nombre  "Escribe el nombre del personaje"
+L 0xA93A pide_nombre  Su retrato y el nombre
+C 0xA950 el retrato
+D 0xA96C 0xA977 t_titulo_crear  "Creacion de personaje"
+D 0xA977 0xA999 t_menu_raza  Las cinco razas
+D 0xA999 0xA9EE t_menu_oficio  Los once oficios
+D 0xA9EE 0xAA21 t_menu_atributos  Los cuatro atributos y los 50 puntos
+D 0xAA21 0xAA33 t_asi  "Lo creo asi?"
+L 0xAA33 crear_uno  Raza, oficio, atributos y nombre
+L 0xAA37 crear_uno_empieza  Desde cero
+C 0xAA8A la raza
+C 0xAAC4 el oficio
+C 0xAAE0 los atributos
+C 0xAAFC se queda asi
+C 0xAB06 la magia
+C 0xAB10 el nombre
+C 0xAB17 y a la SRAM
+L 0xAB1B reparte_puntos  50 puntos entre los cuatro, de cinco en cinco y hasta 25
+L 0xAB20 reparte_suelta  Que suelte el boton
+L 0xAB48 reparte_vuelta  Una vuelta
+C 0xAB53 el boton solo vale con los 50 puestos
+C 0xAB64 los cuatro, a la ficha
+L 0xAB6B reparte_mando  El mando
+L 0xAB86 reparte_izquierda  A la izquierda
+L 0xAB99 reparte_arriba  Arriba: cinco mas
+L 0xABF8 reparte_abajo  Abajo: cinco menos
+L 0xAC4C reparte_cursor  El cursor
+L 0xAC5D reparte_fin  Suelta la pila
+D 0xAC60 0xACB8 t_nombres_faciles  Las razas y los oficios, sueltos
+D 0xACB8 0xACCE t_oficios_faciles  Donde esta cada oficio
+F 0xACB8 2
+D 0xACCE 0xACD8 t_razas_faciles  Y cada raza
+F 0xACCE 2
+D 0xACD8 0xACEF t_titulo_facil  "Elige personaje, modo facil"
+D 0xACEF 0xAD1A t_rotulos_facil  Los rotulos: oficio, raza y atributos
+L 0xAD1A crear_facil  Cuatro personajes de los once hechos, de dos en dos
+L 0xAD36 facil_otro  Otro
+L 0xAD65 facil_dos  Dos en pantalla
+L 0xAD7C facil_vuelta  Detras del ultimo, el primero
+L 0xAD8D facil_elige  Cual de los dos; pasar pagina ensena otros
+L 0xADCD facil_apunta  Los cuatro elegidos
+L 0xADCE facil_apunta_uno  Uno
+L 0xADEA facil_fin  Suelta la pila
+D 0xADF2 0xAE3F t_hechos  Los once hechos, siete bytes: dos letras, raza, fuerza, destreza, inteligencia y sabiduria
+F 0xADF2 7
+D 0xAE3F 0xAE44 t_letra_raza  La letra de cada raza: H, E, D, B y F
+D 0xAE44 0xAE49 t_letra_estado  La de cada estado: G, P, C, D y A
+L 0xAE49 letras_personaje  Las cuatro letras: estado, raza y oficio
+L 0xAE9C crea_hecho  Crea el oficio A de los hechos, y lo mete en el grupo
+C 0xAEC8 su raza
+C 0xAED6 y sus atributos
+L 0xAEF7 pinta_hecho  Uno de los once: retrato y numeros
+L 0xAF07 pinta_hecho_izq  A la izquierda
+L 0xAF0A pinta_hecho_retrato  El retrato
+C 0xAF3B el oficio
+C 0xAF4D la raza
+C 0xAF6E la fuerza
+C 0xAF9F la destreza
+C 0xAFC1 la inteligencia
+C 0xAFE9 la sabiduria
+L 0xAF26 pinta_hecho_col_izq  Su columna
+L 0xAF29 pinta_hecho_oficio  Lo escribe
+L 0xAF89 pinta_hecho_num_izq  La columna de los numeros
+L 0xAF8C pinta_hecho_num  Los escribe
+D 0xB008 0xB013 t_fila_oficios  La X de cada uno de los once oficios andando
+L 0xB013 pon_oficios  Los once, andando en tres filas
+L 0xB014 pon_oficios_uno  Uno
+L 0xB040 elige_partida  Cual de las tres partidas, y sus ordenes: poner nombre y borrar
+L 0xB065 partida_borra  Borrar
+L 0xB07C partida_nombra  Nombrar
+C 0xB082 y otra vez al menu
+L 0xB085 partida_juega  Esa: sus 41 bytes
+D 0xB097 0xB0A7 t_partidas  "Registrar nombre / Borrar nombre"
+L 0xB0A7 menu_partidas  Las tres partidas, con un caballero delante de cada una
+C 0xB0BE los tres
+C 0xB110 las dos ordenes
+L 0xB119 menu_partidas_suelta  Que suelte el boton
+L 0xB12A menu_partidas_mira  Una vuelta
+C 0xB13E las tres primeras son partidas
+L 0xB14F menu_partidas_llena  Que tenga nombre
+L 0xB15D menu_partidas_ordenes  Las ordenes
+C 0xB167 si queda alguna vacia
+L 0xB17C menu_partidas_3  3: registrar
+L 0xB17F menu_partidas_borra  Si hay alguna
+L 0xB199 menu_partidas_4  4: borrar
+L 0xB19C menu_partidas_no  El segundo boton lo deja
+L 0xB1AD menu_partidas_mando  El mando
+L 0xB1CA menu_partidas_tope  Cuantas opciones hay
+L 0xB1CD menu_partidas_baja  Abajo
+L 0xB1DE menu_partidas_sube  Arriba
+L 0xB1F3 menu_partidas_cursor  El cursor
+D 0xB1FC 0xB201 t_filas_partidas  La fila de cada opcion
+L 0xB201 cursor_partidas  Lo pone
+L 0xB20F nombres_partidas  Los tres nombres
+D 0xB260 0xB276 t_pide_tu_nombre  "Registra tu nombre"
+L 0xB276 nombra_partida  Pide el nombre y prepara la partida
+D 0xB294 0xB2A2 t_borra_linea  Espacios
+L 0xB2A2 borra_partida  Pregunta y la vacia
+L 0xB2CE borra_partida_no  No
+D 0xB2D0 0xB2DE t_seguro  "Lo borro? si / no"
+L 0xB2DE pregunta_si_no  Escribe la pregunta y elige: 1, si
+L 0xB30E elige_si_no  Si o no
+L 0xB31C elige_si_no_1  Con el cursor en el segundo
+L 0xB31F elige_si_no_ya  El menu
+L 0xB343 elige_si_no_0  No
+L 0xB345 personaje_nuevo  La ficha de un personaje nuevo: 100 de comida, 150 de vida, 100 de dinero, nivel 1, daga y ropa
+C 0xB359 la comida
+C 0xB365 la vida maxima
+C 0xB36E la vida
+C 0xB379 el dinero
+C 0xB382 el nivel
+C 0xB385 una armadura 1
+C 0xB389 sin armadura siempre se puede
+C 0xB38F una daga
+C 0xB395 sin arma, tambien
+C 0xB39B lleva la armadura 1
+C 0xB3A1 y el arma 1
+L 0xB3A4 apunta_personaje  Lo guarda en el primer hueco libre
+L 0xB3B4 apunta_personaje_si  Hay sitio
+L 0xB3BE hueco_personaje  El primero libre, o FFh
+L 0xB3C3 hueco_personaje_otro  Otro
+L 0xB3D7 hueco_personaje_sigue  Ocupado
+L 0xB3DB hueco_personaje_no  Ninguno
+L 0xB3DE cuantos_personajes  Cuantos tiene la partida
+L 0xB3E2 cuantos_personajes_otro  Otro
+L 0xB3FB cuantos_personajes_fin  Tantos
+L 0xB3FF partida_vacia  Prepara la partida A vacia: en Sosaria, al lado del castillo, y sin barco
+C 0xB41E el lugar: el mundo
+C 0xB428 X = 45, Y = 19
+C 0xB43B y saliendo, por el castillo
+C 0xB443 sin barco
+C 0xB44F a la SRAM, y sin personajes
+D 0xB458 0xB4D7 t_silabario  El silabario que se ve al escribir un nombre
+D 0xB4D7 0xB513 t_silabas  La letra de cada casilla: 6 filas de 10; A4h borra y FFh acaba
+F 0xB4D7 10
+L 0xB513 escribe_nombre  Escribe un nombre de hasta cinco letras, eligiendolas
+C 0xB539 cinco rayas
+L 0xB550 nombre_suelta  Que suelte el boton
+L 0xB557 nombre_mira  Una vuelta
+C 0xB573 la letra que se senala
+C 0xB57D el fin
+C 0xB580 no se acepta vacio
+L 0xB584 nombre_acaba  Lo que falta, con FFh
+L 0xB59B nombre_fin  Ya
+L 0xB59F nombre_borra  La vuelta atras
+L 0xB5BE nombre_letra  Una letra, si quedan huecos
+L 0xB5D8 nombre_pinta  Lo escribe
+L 0xB5E9 nombre_mando  El mando
+C 0xB5F0 a la derecha
+L 0xB60E nombre_derecha  Salta los huecos
+L 0xB630 nombre_izquierda  A la izquierda
+L 0xB663 nombre_arriba  Arriba
+L 0xB698 nombre_abajo  Abajo
+L 0xB6D4 nombre_abajo_dos  Dos filas, si hay un hueco
+L 0xB6D8 nombre_cursor  El cursor
+L 0xB6EB nada  La rutina 1 de la tabla: devuelve 0. Se la llama en cada vuelta de espera
+L 0xB6ED cura_a_todos  DE de vida a los cuatro. No la llama nadie
+L 0xB70E magia_a_todos  A de magia a los cuatro. No la llama nadie
+D 0xB72F 0xC000 hueco_19  Ceros hasta el final del banco
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xa004 letreros: Los ensena uno detras de otro, 90 cuadros cada uno
+C 0xa007 portada_y_sram: La portada, hasta que se apriete el boton
+C 0xa00c 0xC000 musica que se pide
+C 0xa012 0xE256 partida en curso (0 a 2)
+C 0xa015 prepara_partida: Los colores de los once oficios, y el menu si no hay grupo
+C 0xa018 da_paso_a_partida: Partida nueva
+C 0xa09a b01 a_screen_5: Pasa a SCREEN 5
+C 0xa09e b01 pon_colores: De golpe
+C 0xa0aa letreros_2: La columna del segundo
+C 0xa0b0 letreros_pon: Lo escribe en la fila 9
+C 0xa0b5 letreros_3: La del tercero
+C 0xa0bb letreros_pon: Lo escribe en la fila 9
+C 0xa0c3 el indice, en 16 bits
+C 0xa0c5 x2: dos bytes por entrada
+C 0xa0ca la palabra a la que apunta
+C 0xa0cd en HL
+C 0xa0d0 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa0d6 b01 enciende: Los colores, poco a poco
+C 0xa0df b01 enciende: Los colores, poco a poco
+C 0xa0e2 borra_pagina: Rellena de negro la SCREEN 5
+C 0xa0e7 letreros_otro: Uno
+C 0xa0ea portada: Monta la portada
+C 0xa0ef 0xC000 musica que se pide
+C 0xa0f2 b02 boton: El primer boton
+C 0xa0f5 que ha dicho?
+C 0xa0f6 portada_espera: Espera el boton
+C 0xa0fa b01 enciende: Los colores, poco a poco
+C 0xa0fd borra_pagina: Rellena de negro la SCREEN 5
+C 0xa101 b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0xa104 b01 hay_sram: Mira si la SRAM lleva la firma
+C 0xa107 que ha dicho?
+C 0xa10f partida_vacia: Prepara la partida A vacia
+C 0xa114 partida_vacia: Prepara la partida A vacia
+C 0xa117 b01 firma_sram: Escribe la firma en la SRAM
+C 0xa11b b01 a_screen_4: Vuelve a SCREEN 4
+C 0xa11e pagina_0: La de jugar
+C 0xa123 pon_letras: Pone el juego de letras del sitio A, si no estaba
+C 0xa12b trae_escena_inicio: Las 192 casillas de la escena de empezar
+C 0xa131 0xE25E Y de lo que se ve, en puntos
+C 0xa134 0xE25C X de lo que se ve, en puntos
+C 0xa137 0xC100 el mapa: 64 x 64, por columnas
+C 0xa13a 0xEACF puntero a las casillas
+C 0xa13e 0xEACE la fila
+C 0xa141 compara con 12
+C 0xa143 escena_andan: Entran de uno en uno
+C 0xa14a escena_casilla_fin: La siguiente
+C 0xa14d 0xEACD lo que lleva andado
+C 0xa151 0xEACF puntero a las casillas
+C 0xa156 0xEACF puntero a las casillas
+C 0xa15a 0xEACE la fila
+C 0xa15d x2
+C 0xa15e x4
+C 0xa15f x8
+C 0xa164 0xEACD lo que lleva andado
+C 0xa167 x2
+C 0xa168 x4
+C 0xa169 x8
+C 0xa16c el indice, en 16 bits
+C 0xa16e b01 pon_casilla_en: Pone la casilla C en el punto X = HL, Y = DE de la pantalla
+C 0xa173 escena_casilla: Una casilla
+C 0xa178 0xEACE la fila
+C 0xa17b escena_fila: Una fila de casillas
+C 0xa17e a_pagina_2: Copia lo que se ve a la pagina 2, letra a letra, para escribir encima
+C 0xa183 b01 enciende: Los colores, poco a poco
+C 0xa187 0xEACC cual de los cuatro
+C 0xa18a compara con 4
+C 0xa18c escena_mensaje: "Los cuatro valientes..."
+C 0xa190 el indice, en 16 bits
+C 0xa194 x2
+C 0xa195 x4
+C 0xa196 x8
+C 0xa197 x16
+C 0xa198 x32
+C 0xa199 x64
+C 0xa19a x65: la ficha de un personaje
+C 0xa19b 0xE131 oficio
+C 0xa19e el que toca
+C 0xa1a8 el indice, en 16 bits
+C 0xa1ac x2
+C 0xa1ad x4
+C 0xa1ae x8
+C 0xa1af x16
+C 0xa1b0 x32
+C 0xa1b1 x64
+C 0xa1b2 x65: la ficha de un personaje
+C 0xa1b3 0xE131 oficio
+C 0xa1b6 el que toca
+C 0xa1bb color_figura: Pone los colores de una figura de 16 x 16
+C 0xa1bf 0xEACD lo que lleva andado
+C 0xa1c6 escena_sigue: El siguiente
+C 0xa1c9 0xEACC cual de los cuatro
+C 0xa1cc 0xEACC cual de los cuatro
+C 0xa1d2 escena_deprisa: Cada cuadro
+C 0xa1d8 escena_despacio: Uno de cada dos cuadros
+C 0xa1dc escena_suma: Cuanto lleva
+C 0xa1e2 0xEACD lo que lleva andado
+C 0xa1e8 0xEACD lo que lleva andado
+C 0xa1eb escena_sitio: Donde esta
+C 0xa1f0 0xEACD lo que lleva andado
+C 0xa1f8 0xEACC cual de los cuatro
+C 0xa1fe escena_derecha: Hacia la derecha
+C 0xa203 escena_pon: A la pantalla
+C 0xa20b pon_del_grupo: Uno del grupo en las dos tablas de atributos
+C 0xa210 b01 espera_cuadros: Espera A cuadros
+C 0xa215 escena_paso: 32 pasos
+C 0xa21a 0xEACC cual de los cuatro
+C 0xa21d escena_uno: Uno
+C 0xa226 ventana: Dibuja una ventana
+C 0xa233 escribe_mensaje_espera: Y pasando pantalla cuando se llena
+C 0xa237 b02 boton: El primer boton
+C 0xa23a que ha dicho?
+C 0xa23b escena_suelta: Que suelte el boton
+C 0xa23e b02 boton: El primer boton
+C 0xa241 que ha dicho?
+C 0xa242 escena_espera: Y que lo apriete
+C 0xa24f 0xE117 partida recien hecha
+C 0xa252 es cero?
+C 0xa256 escena_salida: Los cuatro andan hacia el castillo, y se van con el mensaje D1
+C 0xa25a 0xE117 partida recien hecha
+C 0xa25d 0xE101 la partida: el nombre
+C 0xa260 0xE256 partida en curso (0 a 2)
+C 0xa263 b01 guarda_partida: Y al reves, a la SRAM
+C 0xa266 salida_fin: Vuelve a SCREEN 4
+C 0xa269 borra_pagina: Rellena de negro la SCREEN 5
+C 0xa272 ventana: Dibuja una ventana
+C 0xa27f escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa285 b01 enciende: Los colores, poco a poco
+C 0xa28a b01 espera_cuadros: Espera A cuadros
+C 0xa28e b01 enciende: Los colores, poco a poco
+C 0xa291 b01 a_screen_4: Vuelve a SCREEN 4
+C 0xa294 pagina_0: La de jugar
+C 0xa29b prepara_menu: Seguir, o personajes
+C 0xa2a2 color_figura: Pone los colores de una figura de 16 x 16
+C 0xa2a7 prepara_colores: Uno
+C 0xa2ad pregunta_seguir: 1 si se sigue
+C 0xa2b0 que ha dicho?
+C 0xa2b1 prepara_sigue: A jugar
+C 0xa2b4 pregunta_personajes: El menu de las cinco
+C 0xa2b7 0xEAD1 la opcion
+C 0xa2ba compara con 4
+C 0xa2bc personajes_0: 0
+C 0xa2bf prepara_menu_vuelve: 4
+C 0xa2c3 personajes_1: 1
+C 0xa2c6 ver_personajes: Ver la lista
+C 0xa2c9 menu_personajes: Ver, crear, borrar, formar el grupo o volver
+C 0xa2ce personajes_2: 2
+C 0xa2d1 crear_personajes: Crear
+C 0xa2d4 que ha dicho?
+C 0xa2d5 menu_personajes: Ver, crear, borrar, formar el grupo o volver
+C 0xa2d8 prepara_menu_vuelve: 4
+C 0xa2dd personajes_3: 3
+C 0xa2e0 borrar_personajes: Borrar
+C 0xa2e3 menu_personajes: Ver, crear, borrar, formar el grupo o volver
+C 0xa2e6 formar_grupo: Forma el grupo, si hay cuatro personajes
+C 0xa2e9 que ha dicho?
+C 0xa2ea menu_personajes: Ver, crear, borrar, formar el grupo o volver
+C 0xa2ef 0xEAD1 la opcion
+C 0xa2f2 compara con 4
+C 0xa2f4 prepara_menu_otra: Seguir la partida?
+C 0xa2f7 carga_grupo: Trae los cuatro personajes de la SRAM
+C 0xa2fb b01 enciende: Los colores, poco a poco
+C 0xa2fe esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xa302 0xE101 la partida: el nombre
+C 0xa305 0xE256 partida en curso (0 a 2)
+C 0xa308 b01 guarda_partida: Y al reves, a la SRAM
+C 0xa310 el indice, en 16 bits
+C 0xa312 0xE107 que personaje es cada uno del grupo
+C 0xa315 el que toca
+C 0xa319 el indice, en 16 bits
+C 0xa31d x2
+C 0xa31e x4
+C 0xa31f x8
+C 0xa320 x16
+C 0xa321 x32
+C 0xa322 x64
+C 0xa323 x65: la ficha de un personaje
+C 0xa324 0xE12A personaje 1
+C 0xa327 el que toca
+C 0xa328 BC = HL
+C 0xa32a 0xE256 partida en curso (0 a 2)
+C 0xa32d b01 lee_personaje: Los 65 bytes del personaje E de la partida A, a BC
+C 0xa332 carga_grupo_uno: Uno
+C 0xa34e 0xEAD2 con los oficios andando
+C 0xa357 ventana: Dibuja una ventana
+C 0xa364 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa368 0xEAD2 con los oficios andando
+C 0xa36b es cero?
+C 0xa36d pregunta_seguir_menu: El menu
+C 0xa370 pon_oficios: Los once, andando en tres filas
+C 0xa375 b01 enciende: Los colores, poco a poco
+C 0xa37b 0xEAD2 con los oficios andando
+C 0xa394 b01 menu: Un menu con cursor
+C 0xa397 suelta lo que se le ha pasado por la pila
+C 0xa39c pregunta_seguir_si: Hacen falta cuatro
+C 0xa39f devuelve 0
+C 0xa3a1 cuantos_en_grupo: Cuantos hay en el grupo
+C 0xa3a4 compara con 4
+C 0xa3a6 pregunta_seguir_otra: La ventana y los once oficios andando
+C 0xa3a9 devuelve 1
+C 0xa3ef 0xEAD3 el titulo
+C 0xa3f2 es cero?
+C 0xa3f4 lista_personajes_titulo: Los numeros
+C 0xa401 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa408 0xEAD3 el titulo
+C 0xa40f escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa41d escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa42b escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa432 lista_personajes_fin: Suelta la pila
+C 0xa437 0xE256 partida en curso (0 a 2)
+C 0xa43a b01 hay_personaje: Si el personaje E de la partida A existe
+C 0xa441 lista_personaje_sigue: El siguiente
+C 0xa444 0xE12A personaje 1
+C 0xa447 0xE256 partida en curso (0 a 2)
+C 0xa44a 0xEAD5 el personaje
+C 0xa44e b01 lee_personaje: Los 65 bytes del personaje E de la partida A, a BC
+C 0xa454 0xEAD5 el personaje
+C 0xa45a b01 divide_8: A entre B
+C 0xa465 lista_derecha: A la derecha
+C 0xa46b lista_nombre: Lo escribe
+C 0xa472 0xE12A personaje 1
+C 0xa475 0xEAD5 el personaje
+C 0xa478 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa47c un sitio de la pila
+C 0xa481 0xE12A personaje 1
+C 0xa484 letras_personaje: Las cuatro letras
+C 0xa48a 0xEAD5 el personaje
+C 0xa490 b01 divide_8: A entre B
+C 0xa49b lista_letras_derecha: A la derecha
+C 0xa4a1 lista_letras: Las escribe
+C 0xa4a8 un sitio de la pila
+C 0xa4ac escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa4b1 recupera un solo byte
+C 0xa4b4 lista_personaje: Uno
+C 0xa4c9 esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xa4d1 lista_personajes: La lista de los veinte
+C 0xa4d4 b02 boton: El primer boton
+C 0xa4d7 que ha dicho?
+C 0xa4d8 ver_personajes_suelta: Que suelte los botones
+C 0xa4db b02 boton_no: El segundo boton
+C 0xa4de que ha dicho?
+C 0xa4df ver_personajes_suelta: Que suelte los botones
+C 0xa4e2 b02 boton: El primer boton
+C 0xa4e5 que ha dicho?
+C 0xa4e6 ver_personajes_fin: Fuera
+C 0xa4e9 b02 boton_no: El segundo boton
+C 0xa4ec que ha dicho?
+C 0xa4ed ver_personajes_espera: Hasta que apriete
+C 0xa4f0 borra_pagina: Rellena de negro la SCREEN 5
+C 0xa501 esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xa509 lista_personajes: La lista de los veinte
+C 0xa50d elige_personaje: Elige de la lista
+C 0xa510 compara con 255
+C 0xa512 borrar_pregunta: Seguro?
+C 0xa515 borra_pagina: Rellena de negro la SCREEN 5
+C 0xa518 borrar_fin: Ya
+C 0xa522 ventana: Dibuja una ventana
+C 0xa527 0xE12A personaje 1
+C 0xa52a 0xE256 partida en curso (0 a 2)
+C 0xa52e b01 lee_personaje: Los 65 bytes del personaje E de la partida A, a BC
+C 0xa538 0xE12A personaje 1
+C 0xa53b escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa53f un sitio de la pila
+C 0xa544 0xE12A personaje 1
+C 0xa547 letras_personaje: Las cuatro letras
+C 0xa54a un sitio de la pila
+C 0xa557 un sitio de la pila
+C 0xa55b escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa569 pregunta_si_no: Escribe la pregunta y elige
+C 0xa56f borrar_sigue: Otro
+C 0xa572 0xE256 partida en curso (0 a 2)
+C 0xa576 b01 borra_personaje: Borra el personaje E de la partida A
+C 0xa57a recupera un solo byte
+C 0xa57c saca_de_grupo: Saca a A
+C 0xa57f borra_pagina: Rellena de negro la SCREEN 5
+C 0xa582 borrar_otro: Cual
+C 0xa596 cuantos_personajes: Cuantos tiene la partida
+C 0xa599 compara con 4
+C 0xa59b formar_grupo_si: Los elige
+C 0xa59e devuelve 0
+C 0xa5a0 esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xa5a3 b01 a_screen_4: Vuelve a SCREEN 4
+C 0xa5a6 pagina_0: La de jugar
+C 0xa5ae lista_personajes: La lista de los veinte
+C 0xa5b1 marca_grupo: Un cursor al lado de cada uno de los del grupo
+C 0xa5b6 elige_personaje: Elige de la lista
+C 0xa5b9 b01 a_screen_5: Pasa a SCREEN 5
+C 0xa5bc devuelve 1
+C 0xa5c4 cuantos_fin: Tantos
+C 0xa5c8 el indice, en 16 bits
+C 0xa5ca 0xE107 que personaje es cada uno del grupo
+C 0xa5cd el que toca
+C 0xa5cf es FFh, el final?
+C 0xa5d0 era FFh?
+C 0xa5d1 cuantos_sigue: Vacio
+C 0xa5d7 cuantos_otro: Uno
+C 0xa5de 0xEAD6 el personaje
+C 0xa5e6 mete_hueco: Un hueco
+C 0xa5eb el indice, en 16 bits
+C 0xa5ed 0xE107 que personaje es cada uno del grupo
+C 0xa5f0 el que toca
+C 0xa5f4 mete_mira_sigue: Otro
+C 0xa5f7 devuelve 0
+C 0xa5fa mete_mira: Si ya estaba
+C 0xa602 mete_no: No cabe
+C 0xa606 el indice, en 16 bits
+C 0xa608 0xE107 que personaje es cada uno del grupo
+C 0xa60b el que toca
+C 0xa60c es FFh, el final?
+C 0xa60d era FFh?
+C 0xa60e mete_hueco_sigue: Ocupado
+C 0xa612 el indice, en 16 bits
+C 0xa614 0xE107 que personaje es cada uno del grupo
+C 0xa617 el que toca
+C 0xa618 0xEAD6 el personaje
+C 0xa61c devuelve 1
+C 0xa620 mete_hueco_otro: Otro
+C 0xa623 devuelve 0
+C 0xa62a 0xE107 que personaje es cada uno del grupo
+C 0xa62d borra_ram: DE bytes desde HL con C
+C 0xa637 saca_no: No estaba
+C 0xa63c el indice, en 16 bits
+C 0xa63e 0xE107 que personaje es cada uno del grupo
+C 0xa641 el que toca
+C 0xa645 saca_sigue: No es
+C 0xa649 el indice, en 16 bits
+C 0xa64b 0xE107 que personaje es cada uno del grupo
+C 0xa64e el que toca
+C 0xa651 devuelve 1
+C 0xa655 saca_otro: Uno
+C 0xa658 devuelve 0
+C 0xa65f marca_grupo_fin: Ya
+C 0xa663 el indice, en 16 bits
+C 0xa665 0xE107 que personaje es cada uno del grupo
+C 0xa668 el que toca
+C 0xa66b FFh: no hay, o se acaba
+C 0xa66d marca_sigue: El siguiente
+C 0xa672 b01 cursor_nuevo: El cursor aun no esta puesto
+C 0xa679 b01 divide_8: A entre B
+C 0xa684 marca_izquierda: A la izquierda
+C 0xa68a marca_pon: Lo pone
+C 0xa691 b01 pon_cursor_menu: El cursor que gira, en la columna A y la fila E
+C 0xa698 marca_grupo_uno: Uno
+C 0xa69e 0xEAD7 0 elige uno, 1 marca varios
+C 0xa6a1 b02 boton: El primer boton
+C 0xa6a4 que ha dicho?
+C 0xa6a5 elige_personaje_suelta: Que suelte los botones
+C 0xa6a8 b02 boton_no: El segundo boton
+C 0xa6ab que ha dicho?
+C 0xa6ac elige_personaje_suelta: Que suelte los botones
+C 0xa6af b01 cursor_nuevo: El cursor aun no esta puesto
+C 0xa6b3 0xEADB fila
+C 0xa6b6 0xEADA columna
+C 0xa6b9 0xEADB fila
+C 0xa6bc compara con 10
+C 0xa6be elige_personaje_boton: Un boton?
+C 0xa6c1 b02 boton: El primer boton
+C 0xa6c4 que ha dicho?
+C 0xa6c5 elige_personaje_sube: De "fin" a la lista
+C 0xa6c8 0xEAD7 0 elige uno, 1 marca varios
+C 0xa6cb es cero?
+C 0xa6cc elige_personaje_fin: FFh
+C 0xa6cf cuantos_en_grupo: Cuantos hay en el grupo
+C 0xa6d2 compara con 4
+C 0xa6d4 elige_personaje_cursor: El cursor
+C 0xa6d9 elige_personaje_sale: Suelta la pila
+C 0xa6dc b01 rumbo_repite: El rumbo, con repeticion a los 13 cuadros
+C 0xa6df compara con 7
+C 0xa6e1 elige_personaje_9: A la ultima
+C 0xa6e6 elige_personaje_9: A la ultima
+C 0xa6e9 era 1?
+C 0xa6ea elige_personaje_cursor: El cursor
+C 0xa6ef 0xEADB fila
+C 0xa6f2 elige_personaje_cursor: El cursor
+C 0xa6f5 b02 boton: El primer boton
+C 0xa6f8 0xEAD9 el boton
+C 0xa6fc elige_personaje_cual: Cual es
+C 0xa6ff 0xEAD7 0 elige uno, 1 marca varios
+C 0xa702 es cero?
+C 0xa703 elige_personaje_mueve: El mando
+C 0xa706 b02 boton_no: El segundo boton
+C 0xa709 que ha dicho?
+C 0xa70a elige_personaje_mueve: El mando
+C 0xa70d 0xEADA columna
+C 0xa712 x2
+C 0xa713 x4
+C 0xa715 0xEADB fila
+C 0xa719 0xEADC personaje elegido
+C 0xa71d 0xE256 partida en curso (0 a 2)
+C 0xa720 b01 hay_personaje: Si el personaje E de la partida A existe
+C 0xa723 que ha dicho?
+C 0xa727 0xEAD9 el boton
+C 0xa72a es cero?
+C 0xa72b elige_personaje_saca: Fuera del grupo, con el segundo boton
+C 0xa72e 0xEAD7 0 elige uno, 1 marca varios
+C 0xa731 es cero?
+C 0xa732 elige_personaje_mete: Al grupo
+C 0xa735 0xEADC personaje elegido
+C 0xa738 elige_personaje_sale: Suelta la pila
+C 0xa73b 0xEADC personaje elegido
+C 0xa73e mete_en_grupo: Mete a A, si cabe y no estaba
+C 0xa741 que ha dicho?
+C 0xa742 elige_personaje_cursor: El cursor
+C 0xa745 marca_grupo: Un cursor al lado de cada uno de los del grupo
+C 0xa748 b01 cursor_nuevo: El cursor aun no esta puesto
+C 0xa74b elige_personaje_cursor: El cursor
+C 0xa74e 0xEADC personaje elegido
+C 0xa751 saca_de_grupo: Saca a A
+C 0xa754 que ha dicho?
+C 0xa755 elige_personaje_cursor: El cursor
+C 0xa758 un sitio de la pila
+C 0xa75e un sitio de la pila
+C 0xa767 0xEADA columna
+C 0xa76c b01 multiplica_8: A = A * B
+C 0xa772 0xEADB fila
+C 0xa779 un sitio de la pila
+C 0xa77d escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa781 b01 cursor_nuevo: El cursor aun no esta puesto
+C 0xa784 elige_personaje_cursor: El cursor
+C 0xa787 b01 rumbo_repite: El rumbo, con repeticion a los 13 cuadros
+C 0xa78a 0xEAD8 el rumbo
+C 0xa791 elige_personaje_izq: A la izquierda
+C 0xa794 0xEADA columna
+C 0xa797 era 1?
+C 0xa798 elige_personaje_no_fin: No va a "fin"
+C 0xa79b 0xEADB fila
+C 0xa79e compara con 9
+C 0xa7a0 elige_personaje_no_fin: No va a "fin"
+C 0xa7a5 0xEADB fila
+C 0xa7a8 elige_personaje_cursor: El cursor
+C 0xa7ab 0xEAD8 el rumbo
+C 0xa7ae compara con 3
+C 0xa7b0 elige_personaje_baja: Abajo
+C 0xa7b5 0xEADA columna
+C 0xa7b8 elige_personaje_cursor: El cursor
+C 0xa7bd elige_personaje_cursor: El cursor
+C 0xa7c0 0xEADB fila
+C 0xa7c3 compara con 9
+C 0xa7c5 elige_personaje_cursor: El cursor
+C 0xa7c9 0xEADB fila
+C 0xa7cc elige_personaje_cursor: El cursor
+C 0xa7cf 0xEAD8 el rumbo
+C 0xa7d2 compara con 7
+C 0xa7d4 elige_personaje_arriba: Arriba
+C 0xa7d8 0xEADA columna
+C 0xa7db elige_personaje_cursor: El cursor
+C 0xa7de era 1?
+C 0xa7df elige_personaje_cursor: El cursor
+C 0xa7e2 0xEADB fila
+C 0xa7e5 es cero?
+C 0xa7e6 elige_personaje_cursor: El cursor
+C 0xa7ea 0xEADB fila
+C 0xa7ed 0xEADB fila
+C 0xa7f0 0xEADB fila
+C 0xa7f8 0xEADB fila
+C 0xa7fb compara con 10
+C 0xa7fd elige_personaje_lista: En la lista
+C 0xa803 elige_personaje_pon: Lo pone
+C 0xa80a 0xEADA columna
+C 0xa80f b01 multiplica_8: A = A * B
+C 0xa815 b01 pon_cursor_menu: El cursor que gira, en la columna A y la fila E
+C 0xa818 elige_personaje_mira: La fila 10 es "fin"
+C 0xa85d ventana: Dibuja una ventana
+C 0xa86a escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa86e pon_oficios: Los once, andando en tres filas
+C 0xa887 b01 menu: Un menu con cursor
+C 0xa88a suelta lo que se le ha pasado por la pila
+C 0xa88f borra_pagina: Rellena de negro la SCREEN 5
+C 0xa8c9 ventana: Dibuja una ventana
+C 0xa8d6 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xa8da pon_oficios: Los once, andando en tres filas
+C 0xa8f3 b01 menu: Un menu con cursor
+C 0xa8f6 suelta lo que se le ha pasado por la pila
+C 0xa8fb borra_pagina: Rellena de negro la SCREEN 5
+C 0xa901 crear_cual: A mano o de los hechos
+C 0xa904 devuelve 0
+C 0xa907 cuantos_personajes: Cuantos tiene la partida
+C 0xa90c era 1?
+C 0xa90d crear_a_mano: A mano, si queda sitio
+C 0xa913 crear_personajes: Crear
+C 0xa919 devuelve 1
+C 0xa91f crear_personajes: Crear
+C 0xa922 0xE12A personaje 1
+C 0xa925 crear_uno: Raza, oficio, atributos y nombre
+C 0xa928 crear_personajes: Crear
+C 0xa941 b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0xa946 b01 pon_colores: De golpe
+C 0xa954 b02 pon_retrato: Copia el retrato del oficio C a la pantalla
+C 0xa95b escribe_nombre: Escribe un nombre de hasta cinco letras, eligiendolas
+C 0xa95f b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0xa964 b01 pon_colores: De golpe
+C 0xa967 suelta lo que se le ha pasado por la pila
+C 0xaa33 0xEADD la ficha
+C 0xaa37 esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xaa3a 0xEADD la ficha
+C 0xaa3d 0xEADD la ficha
+C 0xaa41 personaje_nuevo: La ficha de un personaje nuevo
+C 0xaa4e escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xaa58 ventana: Dibuja una ventana
+C 0xaa65 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xaa7f b01 menu: Un menu con cursor
+C 0xaa82 suelta lo que se le ha pasado por la pila
+C 0xaa86 0xEADD la ficha
+C 0xaa95 ventana: Dibuja una ventana
+C 0xaaa2 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xaabc b01 menu: Un menu con cursor
+C 0xaabf suelta lo que se le ha pasado por la pila
+C 0xaacf ventana: Dibuja una ventana
+C 0xaadc escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xaae1 reparte_puntos: 50 puntos entre los cuatro, de cinco en cinco y hasta 25
+C 0xaaee escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xab01 borra_pagina: Rellena de negro la SCREEN 5
+C 0xab0b b01 calcula_magia: La magia maxima, de la inteligencia y la sabiduria segun el oficio
+C 0xab14 0xE256 partida en curso (0 a 2)
+C 0xab1d 0xEADF la ficha
+C 0xab20 b02 boton: El primer boton
+C 0xab23 que ha dicho?
+C 0xab24 reparte_suelta: Que suelte el boton
+C 0xab27 b01 cursor_nuevo: El cursor aun no esta puesto
+C 0xab2b 0xEAE2 atributo
+C 0xab30 0xEAE1 puntos por repartir
+C 0xab34 un sitio de la pila
+C 0xab38 lo guarda ahi
+C 0xab39 un sitio de la pila
+C 0xab3d lo guarda ahi
+C 0xab3e un sitio de la pila
+C 0xab42 lo guarda ahi
+C 0xab43 un sitio de la pila
+C 0xab47 lo guarda ahi
+C 0xab48 b02 boton: El primer boton
+C 0xab4b que ha dicho?
+C 0xab4c reparte_mando: El mando
+C 0xab4f 0xEAE1 puntos por repartir
+C 0xab52 es cero?
+C 0xab56 0xEADF la ficha
+C 0xab61 un sitio de la pila
+C 0xab65 copia: LDIR
+C 0xab68 reparte_fin: Suelta la pila
+C 0xab6b b01 rumbo_repite: El rumbo, con repeticion a los 13 cuadros
+C 0xab6e que ha dicho?
+C 0xab6f reparte_cursor: El cursor
+C 0xab74 reparte_izquierda: A la izquierda
+C 0xab77 0xEAE2 atributo
+C 0xab7a compara con 3
+C 0xab7c reparte_cursor: El cursor
+C 0xab80 0xEAE2 atributo
+C 0xab83 reparte_cursor: El cursor
+C 0xab88 reparte_arriba: Arriba
+C 0xab8b 0xEAE2 atributo
+C 0xab8e es cero?
+C 0xab8f reparte_cursor: El cursor
+C 0xab93 0xEAE2 atributo
+C 0xab96 reparte_cursor: El cursor
+C 0xab9b reparte_abajo: Abajo
+C 0xab9e 0xEAE1 puntos por repartir
+C 0xaba1 es cero?
+C 0xaba2 reparte_cursor: El cursor
+C 0xaba5 0xEAE2 atributo
+C 0xabaa en 16 bits
+C 0xabac un sitio de la pila
+C 0xabb4 reparte_cursor: El cursor
+C 0xabbe en 16 bits
+C 0xabc0 un sitio de la pila
+C 0xabca el indice, en 16 bits
+C 0xabce x2
+C 0xabcf x4
+C 0xabd6 escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xabe1 0xEAE1 puntos por repartir
+C 0xabe6 0xEAE1 puntos por repartir
+C 0xabea el indice, en 16 bits
+C 0xabf0 escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xabf5 reparte_cursor: El cursor
+C 0xabfa reparte_cursor: El cursor
+C 0xabfd 0xEAE2 atributo
+C 0xac02 en 16 bits
+C 0xac04 un sitio de la pila
+C 0xac0a es cero?
+C 0xac0b reparte_cursor: El cursor
+C 0xac15 en 16 bits
+C 0xac17 un sitio de la pila
+C 0xac21 el indice, en 16 bits
+C 0xac25 x2
+C 0xac26 x4
+C 0xac2d escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xac38 0xEAE1 puntos por repartir
+C 0xac3d 0xEAE1 puntos por repartir
+C 0xac41 el indice, en 16 bits
+C 0xac47 escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xac4c 0xEAE2 atributo
+C 0xac50 x2
+C 0xac51 x4
+C 0xac57 b01 pon_cursor_menu: El cursor que gira, en la columna A y la fila E
+C 0xac5a reparte_vuelta: Una vuelta
+C 0xad1d esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xad22 b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0xad27 b01 pon_colores: De golpe
+C 0xad2a vacia_grupo: Los cuatro huecos, libres
+C 0xad2f 0xEAE3 el oficio que se ensena
+C 0xad33 0xEAE4 cuantos se han elegido
+C 0xad36 0xEAE4 cuantos se han elegido
+C 0xad39 compara con 4
+C 0xad3b facil_apunta: Los cuatro elegidos
+C 0xad44 ventana: Dibuja una ventana
+C 0xad51 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xad5f escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xad68 facil_elige: Cual de los dos
+C 0xad6c 0xEAE3 el oficio que se ensena
+C 0xad70 0xEAE3 el oficio que se ensena
+C 0xad73 compara con 11
+C 0xad75 facil_vuelta: Detras del ultimo, el primero
+C 0xad79 0xEAE3 el oficio que se ensena
+C 0xad7d en 16 bits
+C 0xad7f un sitio de la pila
+C 0xad85 pinta_hecho: Uno de los once
+C 0xad8a facil_dos: Dos en pantalla
+C 0xada3 b01 menu: Un menu con cursor
+C 0xada6 suelta lo que se le ha pasado por la pila
+C 0xadaa FFh: no hay, o se acaba
+C 0xadac facil_otro: Otro
+C 0xadb0 en 16 bits
+C 0xadb2 un sitio de la pila
+C 0xadb8 0xEAE4 cuantos se han elegido
+C 0xadbc 0xEAE4 cuantos se han elegido
+C 0xadc1 el indice, en 16 bits
+C 0xadc4 un sitio de la pila
+C 0xadca facil_otro: Otro
+C 0xadd0 facil_fin: Suelta la pila
+C 0xadd7 el indice, en 16 bits
+C 0xadda un sitio de la pila
+C 0xade0 0xE12A personaje 1
+C 0xade3 crea_hecho: Crea el oficio A de los hechos, y lo mete en el grupo
+C 0xade7 facil_apunta_uno: Uno
+C 0xadeb b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0xae4f el indice, en 16 bits
+C 0xae58 0xEAE5 destino de las letras
+C 0xae62 el indice, en 16 bits
+C 0xae64 BC = HL
+C 0xae66 x2: dos bytes por entrada
+C 0xae67 DE = HL
+C 0xae69 x2: dos bytes por entrada
+C 0xae72 0xEAE5 destino de las letras
+C 0xae89 el indice, en 16 bits
+C 0xae9f personaje_nuevo: La ficha de un personaje nuevo
+C 0xaea3 0xEAE7 la ficha
+C 0xaead el indice, en 16 bits
+C 0xaeaf BC = HL
+C 0xaeb1 x2: dos bytes por entrada
+C 0xaeb2 DE = HL
+C 0xaeb4 x2: dos bytes por entrada
+C 0xaebb 0xEAE9 el personaje hecho
+C 0xaec1 0xEAE7 la ficha
+C 0xaed0 0xEAE9 el personaje hecho
+C 0xaed9 copia: LDIR
+C 0xaedc borra_pagina: Rellena de negro la SCREEN 5
+C 0xaee1 pide_nombre: Su retrato y el nombre
+C 0xaee4 borra_pagina: Rellena de negro la SCREEN 5
+C 0xaee9 b01 calcula_magia: La magia maxima, de la inteligencia y la sabiduria segun el oficio
+C 0xaeed 0xE256 partida en curso (0 a 2)
+C 0xaef0 apunta_personaje: Lo guarda en el primer hueco libre
+C 0xaef3 mete_en_grupo: Mete a A, si cabe y no estaba
+C 0xaef9 0xEAEB el oficio
+C 0xaefc es cero?
+C 0xaefe pinta_hecho_izq: A la izquierda
+C 0xaf04 pinta_hecho_retrato: El retrato
+C 0xaf0b 0xEAEC a que lado
+C 0xaf11 b02 pon_retrato: Copia el retrato del oficio C a la pantalla
+C 0xaf17 0xEAEC a que lado
+C 0xaf1b es cero?
+C 0xaf1d pinta_hecho_col_izq: Su columna
+C 0xaf23 pinta_hecho_oficio: Lo escribe
+C 0xaf2a 0xEAEC a que lado
+C 0xaf2f 0xEAEF la columna
+C 0xaf32 0xEAEB el oficio
+C 0xaf37 x2: dos bytes por entrada
+C 0xaf3c la palabra a la que apunta
+C 0xaf3f en HL
+C 0xaf42 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xaf48 el indice, en 16 bits
+C 0xaf4a BC = HL
+C 0xaf4c x2: dos bytes por entrada
+C 0xaf4f x2: dos bytes por entrada
+C 0xaf59 0xEAEF la columna
+C 0xaf5d 0xEAED el personaje hecho
+C 0xaf63 el indice, en 16 bits
+C 0xaf65 x2: dos bytes por entrada
+C 0xaf6a la palabra a la que apunta
+C 0xaf6d en HL
+C 0xaf70 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xaf7a 0xEAEC a que lado
+C 0xaf7e es cero?
+C 0xaf80 pinta_hecho_num_izq: La columna de los numeros
+C 0xaf86 pinta_hecho_num: Los escribe
+C 0xaf8e 0xEAEF la columna
+C 0xaf91 0xEAED el personaje hecho
+C 0xaf94 0xEAED el personaje hecho
+C 0xaf9b el indice, en 16 bits
+C 0xafaa 0xEAEF la columna
+C 0xafae 0xEAED el personaje hecho
+C 0xafb1 0xEAED el personaje hecho
+C 0xafb9 el indice, en 16 bits
+C 0xafbe 0xEAEF la columna
+C 0xafcc 0xEAEF la columna
+C 0xafd1 0xEAED el personaje hecho
+C 0xafd4 0xEAED el personaje hecho
+C 0xafdc el indice, en 16 bits
+C 0xafe2 0xEAEF la columna
+C 0xafe5 escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xaff0 0xEAEF la columna
+C 0xaff5 0xEAED el personaje hecho
+C 0xaffd el indice, en 16 bits
+C 0xb002 escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xb01b dibujo_oficio: Lleva a la VRAM el dibujo de un oficio
+C 0xb020 el indice, en 16 bits
+C 0xb02a los seis bits bajos: de 0 a 63
+C 0xb02c x2
+C 0xb02d x4
+C 0xb02e x8
+C 0xb038 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xb03d pon_oficios_uno: Uno
+C 0xb041 menu_partidas: Las tres partidas, con un caballero delante de cada una
+C 0xb044 0xEAF0 la orden
+C 0xb047 compara con 3
+C 0xb049 partida_juega: Esa
+C 0xb04e elige_partida: Cual de las tres partidas, y sus ordenes
+C 0xb051 menu_partidas: Las tres partidas, con un caballero delante de cada una
+C 0xb054 0xEAF1 la partida
+C 0xb057 compara con 3
+C 0xb059 partida_borra: Borrar
+C 0xb05c borra_pagina: Rellena de negro la SCREEN 5
+C 0xb05f esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xb062 elige_partida: Cual de las tres partidas, y sus ordenes
+C 0xb065 0xEAF0 la orden
+C 0xb068 compara con 3
+C 0xb06a partida_nombra: Nombrar
+C 0xb06d borra_pagina: Rellena de negro la SCREEN 5
+C 0xb070 esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xb073 0xEAF1 la partida
+C 0xb076 nombra_partida: Pide el nombre y prepara la partida
+C 0xb079 elige_partida: Cual de las tres partidas, y sus ordenes
+C 0xb07c 0xEAF1 la partida
+C 0xb07f borra_partida: Pregunta y la vacia
+C 0xb087 b01 enciende: Los colores, poco a poco
+C 0xb08a borra_pagina: Rellena de negro la SCREEN 5
+C 0xb08e 0xE101 la partida: el nombre
+C 0xb092 b01 lee_partida: Los 41 bytes de la partida A
+C 0xb0a7 0xEAF2 que opciones se pueden elegir
+C 0xb0ab menu_partidas_suelta: Que suelte el boton
+C 0xb0af b01 pon_colores: De golpe
+C 0xb0b8 ventana: Dibuja una ventana
+C 0xb0c5 color_personaje: Los colores de alguien del mapa
+C 0xb0cc color_personaje: Los colores de alguien del mapa
+C 0xb0d4 dibujo_personaje: Lleva a la VRAM el dibujo de alguien del mapa
+C 0xb0dd dibujo_personaje: Lleva a la VRAM el dibujo de alguien del mapa
+C 0xb0e6 dibujo_personaje: Lleva a la VRAM el dibujo de alguien del mapa
+C 0xb0ee pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xb0f7 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xb100 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xb103 nombres_partidas: Los tres nombres
+C 0xb116 b01 enciende: Los colores, poco a poco
+C 0xb119 b02 boton: El primer boton
+C 0xb11c que ha dicho?
+C 0xb11d menu_partidas_suelta: Que suelte el boton
+C 0xb120 b01 cursor_nuevo: El cursor aun no esta puesto
+C 0xb124 0xEAF4 opcion
+C 0xb127 cursor_partidas: Lo pone
+C 0xb12a b02 boton: El primer boton
+C 0xb12d que ha dicho?
+C 0xb12e menu_partidas_no: El segundo boton lo deja
+C 0xb131 0xEAF4 opcion
+C 0xb134 compara con 3
+C 0xb136 menu_partidas_ordenes: Las ordenes
+C 0xb139 0xEAF2 que opciones se pueden elegir
+C 0xb13c compara con 3
+C 0xb141 0xEAF4 opcion
+C 0xb144 b01 hay_partida: Si la partida A tiene nombre
+C 0xb147 que ha dicho?
+C 0xb148 menu_partidas_no: El segundo boton lo deja
+C 0xb14b 0xEAF4 opcion
+C 0xb14f 0xEAF4 opcion
+C 0xb152 b01 hay_partida: Si la partida A tiene nombre
+C 0xb155 que ha dicho?
+C 0xb156 menu_partidas_no: El segundo boton lo deja
+C 0xb159 0xEAF4 opcion
+C 0xb15f menu_partidas_borra: Si hay alguna
+C 0xb163 b01 hay_partida: Si la partida A tiene nombre
+C 0xb166 que ha dicho?
+C 0xb16c b01 hay_partida: Si la partida A tiene nombre
+C 0xb16f que ha dicho?
+C 0xb170 menu_partidas_3: 3
+C 0xb175 b01 hay_partida: Si la partida A tiene nombre
+C 0xb178 que ha dicho?
+C 0xb179 menu_partidas_no: El segundo boton lo deja
+C 0xb180 b01 hay_partida: Si la partida A tiene nombre
+C 0xb183 que ha dicho?
+C 0xb184 menu_partidas_4: 4
+C 0xb189 b01 hay_partida: Si la partida A tiene nombre
+C 0xb18c que ha dicho?
+C 0xb18d menu_partidas_4: 4
+C 0xb192 b01 hay_partida: Si la partida A tiene nombre
+C 0xb195 que ha dicho?
+C 0xb196 menu_partidas_no: El segundo boton lo deja
+C 0xb19c 0xEAF2 que opciones se pueden elegir
+C 0xb19f es cero?
+C 0xb1a0 menu_partidas_mando: El mando
+C 0xb1a3 b02 boton_no: El segundo boton
+C 0xb1a6 que ha dicho?
+C 0xb1a7 menu_partidas_mando: El mando
+C 0xb1ad b01 rumbo_repite: El rumbo, con repeticion a los 13 cuadros
+C 0xb1b0 0xEAF3 el rumbo
+C 0xb1b4 menu_partidas_cursor: El cursor
+C 0xb1b9 menu_partidas_sube: Arriba
+C 0xb1bc 0xEAF2 que opciones se pueden elegir
+C 0xb1bf es cero?
+C 0xb1c1 menu_partidas_tope: Cuantas opciones hay
+C 0xb1c7 menu_partidas_baja: Abajo
+C 0xb1cd 0xEAF4 opcion
+C 0xb1d1 menu_partidas_sube: Arriba
+C 0xb1d5 0xEAF4 opcion
+C 0xb1d8 cursor_partidas: Lo pone
+C 0xb1db menu_partidas_cursor: El cursor
+C 0xb1de 0xEAF3 el rumbo
+C 0xb1e1 era 1?
+C 0xb1e2 menu_partidas_cursor: El cursor
+C 0xb1e5 0xEAF4 opcion
+C 0xb1e8 es cero?
+C 0xb1e9 menu_partidas_cursor: El cursor
+C 0xb1ed 0xEAF4 opcion
+C 0xb1f0 cursor_partidas: Lo pone
+C 0xb1f3 0xEAF4 opcion
+C 0xb1f6 cursor_partidas: Lo pone
+C 0xb1f9 menu_partidas_mira: Una vuelta
+C 0xb202 el indice, en 16 bits
+C 0xb20b b01 pon_cursor_menu: El cursor que gira, en la columna A y la fila E
+C 0xb212 un sitio de la pila
+C 0xb218 b01 lee_nombre: Y de la SRAM
+C 0xb222 un sitio de la pila
+C 0xb226 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb22a un sitio de la pila
+C 0xb231 b01 lee_nombre: Y de la SRAM
+C 0xb23b un sitio de la pila
+C 0xb23f escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb243 un sitio de la pila
+C 0xb24a b01 lee_nombre: Y de la SRAM
+C 0xb254 un sitio de la pila
+C 0xb258 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb25b suelta lo que se le ha pasado por la pila
+C 0xb27a partida_vacia: Prepara la partida A vacia
+C 0xb280 un sitio de la pila
+C 0xb284 escribe_nombre: Escribe un nombre de hasta cinco letras, eligiendolas
+C 0xb288 un sitio de la pila
+C 0xb28d b01 guarda_nombre: El nombre de la partida A, a la SRAM
+C 0xb2a2 0xEAF5 la partida
+C 0xb2af escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb2bd pregunta_si_no: Escribe la pregunta y elige
+C 0xb2c2 borra_partida_no: No
+C 0xb2c5 0xEAF5 la partida
+C 0xb2c8 partida_vacia: Prepara la partida A vacia
+C 0xb2cb devuelve 1
+C 0xb2ce devuelve 0
+C 0xb2df 0xEAF9 la fila
+C 0xb2e7 0xEAF8 la columna
+C 0xb2eb 0xEAF6 sitio de la pregunta
+C 0xb2f1 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb2f5 un sitio de la pila
+C 0xb2fb 0xEAF9 la fila
+C 0xb2ff 0xEAF8 la columna
+C 0xb303 0xEAF6 sitio de la pregunta
+C 0xb309 elige_si_no: Si o no
+C 0xb30e 0xEAFA sitio del menu
+C 0xb311 es cero?
+C 0xb313 elige_si_no_1: Con el cursor en el segundo
+C 0xb319 elige_si_no_ya: El menu
+C 0xb320 un sitio de la pila
+C 0xb32e 0xEAFA sitio del menu
+C 0xb335 b01 menu: Un menu con cursor
+C 0xb338 suelta lo que se le ha pasado por la pila
+C 0xb33d elige_si_no_0: No
+C 0xb340 devuelve 1
+C 0xb343 devuelve 0
+C 0xb34b borra_ram: DE bytes desde HL con C
+C 0xb355 ficha +0x2E: comida
+C 0xb358 donde esta ese dato
+C 0xb35e ficha +0x39: vida maxima
+C 0xb361 donde esta ese dato
+C 0xb362 pone: vida maxima
+C 0xb367 ficha +0x30: vida
+C 0xb36a donde esta ese dato
+C 0xb36b pone: vida
+C 0xb370 ficha +0x33: dinero
+C 0xb373 donde esta ese dato
+C 0xb374 pone: dinero
+C 0xb37f ficha +0x1E: armadura 1
+C 0xb383 pone: armadura 1
+C 0xb391 ficha +0x0D: armas que tiene
+C 0xb394 donde esta ese dato
+C 0xb397 ficha +0x38: armadura puesta
+C 0xb39a donde esta ese dato
+C 0xb39d ficha +0x37: arma puesta
+C 0xb3a0 donde esta ese dato
+C 0xb3a4 0xEAFC la partida
+C 0xb3a8 hueco_personaje: El primero libre, o FFh
+C 0xb3ac FFh: no hay, o se acaba
+C 0xb3ae apunta_personaje_si: Hay sitio
+C 0xb3b6 0xEAFC la partida
+C 0xb3b9 b01 guarda_personaje: Y de BC a la SRAM
+C 0xb3be 0xEAFD la partida
+C 0xb3c6 hueco_personaje_no: Ninguno
+C 0xb3c9 0xEAFD la partida
+C 0xb3cd b01 hay_personaje: Si el personaje E de la partida A existe
+C 0xb3d2 hueco_personaje_sigue: Ocupado
+C 0xb3d8 hueco_personaje_otro: Otro
+C 0xb3df 0xEAFE la cuenta
+C 0xb3e2 compara con 20
+C 0xb3e4 cuantos_personajes_fin: Tantos
+C 0xb3e9 0xE256 partida en curso (0 a 2)
+C 0xb3ec b01 hay_personaje: Si el personaje E de la partida A existe
+C 0xb3ef 0xEAFE la cuenta
+C 0xb3f3 0xEAFE la cuenta
+C 0xb3f8 cuantos_personajes_otro: Otro
+C 0xb3fb 0xEAFE la cuenta
+C 0xb404 0xE101 la partida: el nombre
+C 0xb408 borra_ram: DE bytes desde HL con C
+C 0xb410 0xE101 la partida: el nombre
+C 0xb413 borra_ram: DE bytes desde HL con C
+C 0xb41b 0xE107 que personaje es cada uno del grupo
+C 0xb423 0xE113 lugar
+C 0xb42d 0xE10E Y
+C 0xb432 0xE10F X en que se dejo Sosaria
+C 0xb437 0xE110 Y en que se dejo Sosaria
+C 0xb440 0xE117 partida recien hecha
+C 0xb445 0xE116 Y del barco
+C 0xb448 0xE115 X del barco (FFh, no hay)
+C 0xb44c 0xE101 la partida: el nombre
+C 0xb450 b01 guarda_partida: Y al reves, a la SRAM
+C 0xb454 b01 borra_personajes: Borra
+C 0xb513 0xEAFF destino del nombre
+C 0xb517 HL = DE
+C 0xb520 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb52e escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb543 b01 cursor_nuevo: El cursor aun no esta puesto
+C 0xb547 0xEB04 fila de la letra
+C 0xb54a 0xEB03 columna de la letra
+C 0xb54d 0xEB01 letras escritas
+C 0xb550 b02 boton: El primer boton
+C 0xb553 que ha dicho?
+C 0xb554 nombre_suelta: Que suelte el boton
+C 0xb557 b01 boton_1_repite: El primer boton, con repeticion a los 19 cuadros
+C 0xb55a que ha dicho?
+C 0xb55b nombre_mando: El mando
+C 0xb55e 0xEB04 fila de la letra
+C 0xb563 x2: dos bytes por entrada
+C 0xb564 BC = HL
+C 0xb566 x2
+C 0xb567 x4
+C 0xb569 0xEB03 columna de la letra
+C 0xb56d en 16 bits
+C 0xb575 0xEB02 letra
+C 0xb578 compara con 255
+C 0xb57a nombre_borra: La vuelta atras
+C 0xb581 nombre_fin: Ya
+C 0xb586 nombre_fin: Ya
+C 0xb58d el indice, en 16 bits
+C 0xb58f trae DE, por HL
+C 0xb590 0xEAFF destino del nombre
+C 0xb598 nombre_acaba: Lo que falta, con FFh
+C 0xb59b borra_pagina: Rellena de negro la SCREEN 5
+C 0xb5a1 nombre_letra: Una letra, si quedan huecos
+C 0xb5a4 0xEB01 letras escritas
+C 0xb5a7 es cero?
+C 0xb5a9 nombre_pinta: Lo escribe
+C 0xb5ae 0xEB01 letras escritas
+C 0xb5b3 trae DE, por HL
+C 0xb5b4 0xEAFF destino del nombre
+C 0xb5bb nombre_pinta: Lo escribe
+C 0xb5be 0xEB01 letras escritas
+C 0xb5c1 compara con 5
+C 0xb5c3 nombre_pinta: Lo escribe
+C 0xb5c7 0xEB01 letras escritas
+C 0xb5cc el indice, en 16 bits
+C 0xb5ce trae DE, por HL
+C 0xb5cf 0xEAFF destino del nombre
+C 0xb5d4 0xEB02 letra
+C 0xb5db 0xEAFF destino del nombre
+C 0xb5e2 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb5e6 nombre_cursor: El cursor
+C 0xb5e9 b01 rumbo_repite: El rumbo, con repeticion a los 13 cuadros
+C 0xb5ec que ha dicho?
+C 0xb5ed nombre_cursor: El cursor
+C 0xb5f2 nombre_izquierda: A la izquierda
+C 0xb5f5 0xEB03 columna de la letra
+C 0xb5fc nombre_cursor: El cursor
+C 0xb5ff 0xEB04 fila de la letra
+C 0xb605 nombre_derecha: Salta los huecos
+C 0xb60b nombre_cursor: El cursor
+C 0xb610 x2: dos bytes por entrada
+C 0xb611 BC = HL
+C 0xb613 x2
+C 0xb614 x4
+C 0xb618 0xEB03 columna de la letra
+C 0xb61c en 16 bits
+C 0xb624 es cero?
+C 0xb625 nombre_cursor: El cursor
+C 0xb629 0xEB03 columna de la letra
+C 0xb62d nombre_cursor: El cursor
+C 0xb632 nombre_arriba: Arriba
+C 0xb635 0xEB03 columna de la letra
+C 0xb639 es cero?
+C 0xb63b nombre_cursor: El cursor
+C 0xb63e 0xEB04 fila de la letra
+C 0xb643 x2: dos bytes por entrada
+C 0xb644 BC = HL
+C 0xb646 x2
+C 0xb647 x4
+C 0xb64b 0xEB03 columna de la letra
+C 0xb64f en 16 bits
+C 0xb657 es cero?
+C 0xb658 nombre_cursor: El cursor
+C 0xb65c 0xEB03 columna de la letra
+C 0xb660 nombre_cursor: El cursor
+C 0xb665 nombre_abajo: Abajo
+C 0xb668 0xEB04 fila de la letra
+C 0xb66b es cero?
+C 0xb66d nombre_cursor: El cursor
+C 0xb672 0xEB04 fila de la letra
+C 0xb677 x2: dos bytes por entrada
+C 0xb678 BC = HL
+C 0xb67a x2
+C 0xb67b x4
+C 0xb67d 0xEB03 columna de la letra
+C 0xb681 en 16 bits
+C 0xb689 es cero?
+C 0xb68a nombre_cursor: El cursor
+C 0xb68d 0xEB04 fila de la letra
+C 0xb692 0xEB04 fila de la letra
+C 0xb695 nombre_cursor: El cursor
+C 0xb69a nombre_cursor: El cursor
+C 0xb69d 0xEB04 fila de la letra
+C 0xb6a0 compara con 5
+C 0xb6a2 nombre_cursor: El cursor
+C 0xb6a6 0xEB04 fila de la letra
+C 0xb6aa el indice, en 16 bits
+C 0xb6ac x2: dos bytes por entrada
+C 0xb6ad BC = HL
+C 0xb6af x2
+C 0xb6b0 x4
+C 0xb6b2 0xEB03 columna de la letra
+C 0xb6b6 en 16 bits
+C 0xb6be es cero?
+C 0xb6bf nombre_cursor: El cursor
+C 0xb6c2 0xEB04 fila de la letra
+C 0xb6c5 compara con 5
+C 0xb6c7 nombre_abajo_dos: Dos filas, si hay un hueco
+C 0xb6ca 0xEB03 columna de la letra
+C 0xb6ce 0xEB03 columna de la letra
+C 0xb6d1 nombre_cursor: El cursor
+C 0xb6d5 0xEB04 fila de la letra
+C 0xb6d8 0xEB04 fila de la letra
+C 0xb6df 0xEB03 columna de la letra
+C 0xb6e5 b01 pon_cursor_menu: El cursor que gira, en la columna A y la fila E
+C 0xb6e8 nombre_mira: Una vuelta
+C 0xb6eb devuelve 0
+C 0xb6ed DE = HL
+C 0xb6f0 0xE12A personaje 1
+C 0xb6f3 b01 cura: Suma DE a la vida y deja en F5h lo que de verdad ha subido
+C 0xb6f7 0xE16B personaje 2
+C 0xb6fb b01 cura: Suma DE a la vida y deja en F5h lo que de verdad ha subido
+C 0xb6ff 0xE1AC personaje 3
+C 0xb703 b01 cura: Suma DE a la vida y deja en F5h lo que de verdad ha subido
+C 0xb707 0xE1ED personaje 4
+C 0xb70a b01 cura: Suma DE a la vida y deja en F5h lo que de verdad ha subido
+C 0xb70f 0xE12A personaje 1
+C 0xb713 b01 suma_magia: Suma E a la magia, entre 0 y la maxima
+C 0xb718 0xE16B personaje 2
+C 0xb71c b01 suma_magia: Suma E a la magia, entre 0 y la maxima
+C 0xb720 0xE1AC personaje 3
+C 0xb724 b01 suma_magia: Suma E a la magia, entre 0 y la maxima
+C 0xb728 0xE1ED personaje 4
+C 0xb72b b01 suma_magia: Suma E a la magia, entre 0 y la maxima

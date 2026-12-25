@@ -1,0 +1,226 @@
+B 0x8000 ===== BANCO 0E, en 0x8000: los textos, primera parte =====
+D 0x8000 0x8200 t_mensajes_0  Donde empieza cada uno de los 256 mensajes del juego (corren hasta el banco 0F)
+F 0x8000 2
+D 0x8200 0x8229 m0_00  Mensaje 00: Hablar / Magia / Luchar / Estado / Objeto / Dar / Coger / Escalera / Otras
+D 0x8229 0x8249 m0_01  Mensaje 01: Comida / Oro / Caballo / Orden / Regalo / Rezar
+D 0x8249 0x8253 m0_02  Mensaje 02: No hay nadie.
+D 0x8253 0x8279 m0_03  Mensaje 03: Kunte / Medora / Rā / Shīra / Ūra / Medorasu / Karūra / Gomedora / Merā / Ashuramu / Dakunte / Todomera / Arutera / Dakumente / Dakini / Namusokia (los 16 hechizos de ma…
+D 0x8279 0x82A6 m0_04  Mensaje 04: Merā / Ashuramu / Dakunte / Todomera / Arutera / Dakumente / Dakini / Namusokia (la segunda página de los de magia); y siguen los de fe
+D 0x82A6 0x82C8 m0_05  Mensaje 05: Kūn / Unemu / Ari / Mī / Ūda / Shīda / Yōda / Arukoto / Sekuito / Homī / Arinami / Bieda / Sukūn / Saramando / Esukūn / Rīnka (los 16 hechizos de fe); y «No hay nada»
+D 0x82C8 0x82F3 m0_06  Mensaje 06: Sekuito / Homī / Arinami / Bieda / Sukūn / Saramando / Esukūn / Rīnka (la segunda página de los de fe); y «No hay nada»
+D 0x82F3 0x82FD m0_07  Mensaje 07: No hay nada.
+D 0x82FD 0x830D m0_10  Mensaje 10: {nombre} ha conseguido {cosa} de oro.
+D 0x830D 0x8318 m0_11  Mensaje 11: Aquí no hay ninguna escalera.
+D 0x8318 0x8329 m0_12  Mensaje 12: Habéis repartido la comida entre todos.
+D 0x8329 0x8331 m0_13  Mensaje 13: No tenéis caballos.
+D 0x8331 0x8334 m0_14  Mensaje 14: OK
+D 0x8334 0x833C m0_15  Mensaje 15: No tienes tanto.
+D 0x833C 0x8345 m0_16  Mensaje 16: Os habéis cambiado de sitio.
+D 0x8345 0x8355 m0_17  Mensaje 17: Pero la magia no ha hecho efecto.
+D 0x8355 0x836F m0_18  Mensaje 18: Lo sentimos mucho. Todavía no está hecho.
+D 0x836F 0x8379 m0_19  Mensaje 19: Fe / Magia
+D 0x8379 0x8386 m0_1a  Mensaje 1A: Todo se ha iluminado a tu alrededor.
+D 0x8386 0x8396 m0_1b  Mensaje 1B: Bajáis un piso.
+D 0x8396 0x83A6 m0_1c  Mensaje 1C: Subís un piso.
+D 0x83A6 0x83B8 m0_1d  Mensaje 1D: Todo se ha iluminado todavía más.
+D 0x83B8 0x83C0 m0_1e  Mensaje 1E: Os trasladáis.
+D 0x83C0 0x83CE m0_1f  Mensaje 1F: Volvéis a la superficie.
+D 0x83CE 0x83DA m0_20  Mensaje 20: Desplegáis el mapa.
+D 0x83DA 0x83EC m0_21  Mensaje 21: Luchar / Magia / Objeto
+D 0x83EC 0x83FD m0_22  Mensaje 22: {nombre} ha recibido {cosa} de daño.
+D 0x83FD 0x8409 m0_23  Mensaje 23: {nombre} ha acabado con {cifra}.
+D 0x8409 0x8414 m0_24  Mensaje 24: El ataque ha fallado.
+D 0x8414 0x8427 m0_25  Mensaje 25: Yo no sé usar la magia.
+D 0x8427 0x842E m0_26  Mensaje 26: ¿En qué dirección?
+D 0x842E 0x8437 m0_27  Mensaje 27: En diagonal no se puede.
+D 0x8437 0x8449 m0_28  Mensaje 28: {nombre} ha hecho {cosa} de daño.
+D 0x8449 0x8455 m0_29  Mensaje 29: {nombre} ha muerto.
+D 0x8455 0x8461 m0_2a  Mensaje 2A: Habéis aniquilado a: {cifra}.
+D 0x8461 0x8471 m0_2b  Mensaje 2B: El grupo ha sido aniquilado.
+D 0x8471 0x847E m0_2c  Mensaje 2C: Por ahí no se puede ir.
+D 0x847E 0x8494 m0_2d  Mensaje 2D: ¡Una trampa! {nombre} ha recibido {cosa} de daño.
+D 0x8494 0x84A2 m0_2e  Mensaje 2E: {nombre} está envenenado.
+D 0x84A2 0x84B5 m0_2f  Mensaje 2F: ¡Una trampa! Pero {nombre} la ha esquivado.
+D 0x84B5 0x84C4 m0_30  Mensaje 30: {nombre} no lleva nada.
+D 0x84C4 0x84E8 m0_31  Mensaje 31: Habéis descansado en la tienda. Todos han recuperado fuerzas.
+D 0x84E8 0x84F2 m0_32  Mensaje 32: El tiempo se ha parado.
+D 0x84F2 0x8508 m0_33  Mensaje 33: Un viento tibio os ha acariciado la cara.
+D 0x8508 0x852B m0_34  Mensaje 34: Pero ha soplado un viento extraño y todo se ha quedado a oscuras.
+D 0x852B 0x8534 m0_35  Mensaje 35: Subir / Bajar
+D 0x8534 0x8556 m0_36  Mensaje 36: ¡Un gremlin! Le ha robado la comida a {nombre}.
+D 0x8556 0x8577 m0_37  Mensaje 37: Habéis encontrado la marca de la serpiente. ¿Quién se la pone?
+D 0x8577 0x8595 m0_38  Mensaje 38: Al apretar el brazo contra la marca, la señal se ha quedado grabada en él.
+D 0x8595 0x85B3 m0_39  Mensaje 39: Aquí hay una fuente. ¿Quién bebe?
+D 0x85B3 0x85E3 m0_3a  Mensaje 3A: {nombre} ha tomado un sorbo de la fuente. El agua está buenísima y le ha devuelto las fuerzas.
+D 0x85E3 0x8618 m0_3b  Mensaje 3B: {nombre} ha tomado un sorbo de la fuente. Tenía veneno, y {nombre} se ha envenenado.
+D 0x8618 0x8644 m0_3c  Mensaje 3C: {nombre} ha tomado un sorbo de la fuente. Sabía raro y se ha puesto malo.
+D 0x8644 0x8688 m0_3d  Mensaje 3D: {nombre} ha tomado un sorbo de la fuente. El agua fresca le ha limpiado el veneno del cuerpo, y se siente como nuevo.
+D 0x8688 0x8691 m0_3e  Mensaje 3E: Habéis abierto la puerta.
+D 0x8691 0x86B2 m0_3f  Mensaje 3F: Habéis encontrado la marca de la fuerza. ¿Quién se la pone?
+D 0x86B2 0x86D2 m0_40  Mensaje 40: Habéis encontrado la marca del rey. ¿Quién se la pone?
+D 0x86D2 0x86F1 m0_41  Mensaje 41: Habéis encontrado la marca del fuego. ¿Quién se la pone?
+D 0x86F1 0x8706 m0_42  Mensaje 42: El veneno ha desaparecido del cuerpo de {nombre}.
+D 0x8706 0x8711 m0_43  Mensaje 43: {nombre} está muerto.
+D 0x8711 0x871F m0_44  Mensaje 44: {nombre} es ceniza.
+D 0x871F 0x872F m0_45  Mensaje 45: {nombre} ha renacido de sus cenizas.
+D 0x872F 0x8739 m0_46  Mensaje 46: {nombre} ha vuelto a la vida.
+D 0x8739 0x874A m0_47  Mensaje 47: {nombre} se ha convertido en ceniza.
+D 0x874A 0x8770 m0_48  Mensaje 48: Ha sonado una voz. Lo que tienes delante es el vientre de Exodus.
+D 0x8770 0x878C m0_49  Mensaje 49: Pon la tablilla correcta en el primer altar.
+D 0x878C 0x87A7 m0_4a  Mensaje 4A: Pon la tablilla correcta en el segundo altar.
+D 0x87A7 0x87C3 m0_4b  Mensaje 4B: Pon la tablilla correcta en el tercer altar.
+D 0x87C3 0x87DF m0_4c  Mensaje 4C: Pon la tablilla correcta en el cuarto altar.
+D 0x87DF 0x87F3 m0_4d  Mensaje 4D: Tablilla: Muerte / Sol / Amor / Luna
+D 0x87F3 0x8806 m0_4e  Mensaje 4E: Habéis colocado la tablilla del amor.
+D 0x8806 0x881B m0_4f  Mensaje 4F: Habéis colocado la tablilla del sol.
+D 0x881B 0x882E m0_50  Mensaje 50: Habéis colocado la tablilla de la luna.
+D 0x882E 0x8840 m0_51  Mensaje 51: Habéis colocado la tablilla de la muerte.
+D 0x8840 0x8852 m0_52  Mensaje 52: {nombre} ha desaparecido de repente.
+D 0x8852 0x8876 m0_53  Mensaje 53: Todos los altares han quedado sellados, y se ha hecho el silencio.
+D 0x8876 0x8888 m0_54  Mensaje 54: El vientre de Exodus se ha parado.
+D 0x8888 0x8891 m0_55  Mensaje 55: Ha fallado.
+D 0x8891 0x88EE m0_56  Mensaje 56: Una voz ha sonado de no se sabe dónde: «{nombre}, bienvenido. En respuesta a tu oración, te concedo el cuerno de plata. Hazlo sonar cuando la serpiente te cierre el paso…
+D 0x88EE 0x8908 m0_57  Mensaje 57: Eres una persona de mucha fe.
+D 0x8908 0x890F m0_58  Mensaje 58: Gracias.
+D 0x890F 0x898F m0_59  Mensaje 59: Ha aparecido el Rey del Tiempo. «¡Valientes! Bien habéis hecho en llegar hasta aquí. En honor a vuestro valor os diré el secreto de las tablillas que sellan a Exodus: am…
+D 0x898F 0x89A9 m0_5a  Mensaje 5A: {nombre} ha recuperado {cosa} puntos de vida.
+D 0x89A9 0x89B7 m0_5b  Mensaje 5B: Objeto / Arma / Armadura
+D 0x89B7 0x89D7 m0_5c  Mensaje 5C: Habéis tocado el cuerno de plata, pero no ha pasado nada.
+D 0x89D7 0x8A00 m0_5d  Mensaje 5D: Al cavar con el pico de plata ha salido la espada del cielo.
+D 0x8A00 0x8A2C m0_5e  Mensaje 5E: Al cavar con el pico de oro ha salido la armadura de la tierra.
+D 0x8A2C 0x8A52 m0_5f  Mensaje 5F: Habéis cavado con el pico de plata, pero no ha salido nada.
+D 0x8A52 0x8A7A m0_60  Mensaje 60: Habéis cavado con el pico de oro, pero no ha salido nada.
+D 0x8A7A 0x8A84 m0_61  Mensaje 61: Habéis montado a caballo.
+D 0x8A84 0x8A8E m0_62  Mensaje 62: Os habéis bajado del caballo.
+D 0x8A8E 0x8A9B m0_63  Mensaje 63: {nombre} ha cogido una flor.
+D 0x8A9B 0x8AAE m0_6d  Mensaje 6D: {nombre} ya lleva una flor.
+D 0x8AAE 0x8ADC m0_6e  Mensaje 6E: Muchísimas gracias por una flor tan bonita. A cambio, os doy el imán de corazones.
+D 0x8ADC 0x8AFE m0_6f  Mensaje 6F: Soy Noriko Hidaka. ¿Habéis comprado mi disco?
+D 0x8AFE 0x8B0F m0_8c  Mensaje 8C: Gracias. A que es una buena canción.
+D 0x8B0F 0x8B17 m0_99  Mensaje 99: ¡Mentira!
+D 0x8B17 0x8B25 m0_ce  Mensaje CE: No tienes nada que darle.
+D 0x8B25 0x8B2C m0_8a  Mensaje 8A: Gracias.
+D 0x8B2C 0x8B41 m0_64  Mensaje 64: ¿Te preocupa algo? ¿Quieres que te lo adivine?
+D 0x8B41 0x8B48 m0_65  Mensaje 65: Sí / No
+D 0x8B48 0x8B57 m0_66  Mensaje 66: Pues es una pena.
+D 0x8B57 0x8B84 m0_67  Mensaje 67: Cuesta dinero: 100 GP / 300 GP / 500 GP / 700 GP / 900 GP
+D 0x8B84 0x8B99 m0_68  Mensaje 68: Lo siento, pero no te llega el dinero.
+D 0x8B99 0x8BAA m0_69  Mensaje 69: Vuelve cuando te preocupe algo.
+D 0x8BAA 0x8BC0 m0_6a  Mensaje 6A: Soy médico. ¿Qué le ocurre?
+D 0x8BC0 0x8BF4 m0_6b  Mensaje 6B: Quitar el veneno, 100 GP / Recuperar la vida, 200 GP / Resucitar, 500 GP
+D 0x8BF4 0x8C2E m0_6c  Mensaje 6C: Curar el catarro, 100 GP / Quitar el veneno, 100 GP / Resucitar, 500 GP / Dar sangre
+D 0x8C2E 0x8C48 m0_70  Mensaje 70: Creo que es demasiado tarde, pero haré todo lo que pueda.
+D 0x8C48 0x8C62 m0_71  Mensaje 71: Era imposible. {nombre} se ha convertido en ceniza.
+D 0x8C62 0x8C71 m0_72  Mensaje 72: Tienes demasiada poca vida.
+D 0x8C71 0x8C8D m0_73  Mensaje 73: Gracias por colaborar. Tenga, un zumo.
+D 0x8C8D 0x8CAC m0_74  Mensaje 74: A que está bueno el vino de la casa. Es que lo hacemos de una manera especial.
+D 0x8CAC 0x8CC4 m0_75  Mensaje 75: Por lo que veo, no tiene usted nada.
+D 0x8CC4 0x8CDD m0_76  Mensaje 76: Cuídese. Vuelva si le ocurre algo.
+D 0x8CDD 0x8CF2 m0_77  Mensaje 77: Bienvenidos. Esto es una tienda de armas.
+D 0x8CF2 0x8D07 m0_78  Mensaje 78: Bienvenidos. Esto es una tienda de armaduras.
+D 0x8D07 0x8D1E m0_79  Mensaje 79: Bienvenidos. Esto es una tienda de comida.
+D 0x8D1E 0x8D35 m0_7a  Mensaje 7A: Bienvenidos. Esto es una tienda de objetos.
+D 0x8D35 0x8D49 m0_7e  Mensaje 7E: Beber demasiado es malo para el cuerpo.
+D 0x8D49 0x8D69 m0_7f  Mensaje 7F: Te diré algo bueno: ahí detrás hacen cosas muy entretenidas.
+D 0x8D69 0x8D77 m0_80  Mensaje 80: ¿Compra o vende?
+D 0x8D77 0x8D80 m0_81  Mensaje 81: ¿Cuál quiere?
+D 0x8D80 0x8D8C m0_82  Mensaje 82: ¿Te tomas otro?
+D 0x8D8C 0x8DA6 m0_83  Mensaje 83: {nombre} no puede llevar esto. ¿Lo quiere igualmente?
+D 0x8DA6 0x8DB6 m0_84  Mensaje 84: {nombre} no puede llevar más.
+D 0x8DB6 0x8DD2 m0_85  Mensaje 85: Muchas gracias. ¿Desea algo más?
+D 0x8DD2 0x8DE5 m0_86  Mensaje 86: Gracias por su compra.
+D 0x8DE5 0x8E00 m0_87  Mensaje 87: Lo siento, pero eso aquí no se lo podemos comprar.
+D 0x8E00 0x8E23 m0_88  Mensaje 88: Esto es una taberna. El vaso son 10 GP. ¿Te quedas?
+D 0x8E23 0x8E2A m0_cf  Mensaje CF: Gracias.
+D 0x8E2A 0x8E3A m0_89  Mensaje 89: Gracias. Hasta otra.
+D 0x8E3A 0x8E64 m0_8b  Mensaje 8B: Esto es un establo. Tenemos caballos rápidos. ¿Compráis? Los cuatro, 800 GP.
+D 0x8E64 0x8E72 m0_8d  Mensaje 8D: Lo siento, ya no os puedo vender más.
+D 0x8E72 0x8E7F m0_8e  Mensaje 8E: Vaya, qué pena.
+D 0x8E7F 0x8E90 m0_8f  Mensaje 8F: Son caballos rápidos. Cuidadlos.
+D 0x8E90 0x8EAA m0_90  Mensaje 90: Esto es el Departamento de Guardar. ¿Guardáis la partida?
+D 0x8EAA 0x8EBB m0_91  Mensaje 91: Guardado. Hasta la próxima.
+D 0x8EBB 0x8ED2 m0_92  Mensaje 92: Esto es una iglesia. ¿Qué desea?
+D 0x8ED2 0x8EE7 m0_93  Mensaje 93: Confesarse / Llamar a un alma
+D 0x8EE7 0x8F07 m0_94  Mensaje 94: Rezad. Oh, Dios, salva a estas pobres ovejas.
+D 0x8F07 0x8F0D m0_95  Mensaje 95: ¿La de quién?
+D 0x8F0D 0x8F28 m0_96  Mensaje 96: Pedimos un donativo de 900 GP. ¿Está de acuerdo?
+D 0x8F28 0x8F47 m0_97  Mensaje 97: Parece que la oración no ha llegado. Lo sentimos mucho.
+D 0x8F47 0x8F76 m0_98  Mensaje 98: Esto es un casino. Si ganas a piedra, papel o tijera, tu dinero se dobla. ¿Juegas?
+D 0x8F76 0x8F7F m0_9a  Mensaje 9A: Pues hasta otra.
+D 0x8F7F 0x8F9B m0_9b  Mensaje 9B: ¿Cuánto te juegas? 10 / 50 / 100
+D 0x8F9B 0x8FA7 m0_9c  Mensaje 9C: Piedra / Tijeras / Papel
+D 0x8FA7 0x8FBB m0_9d  Mensaje 9D: Enhorabuena. No se te da nada mal.
+D 0x8FBB 0x8FD9 m0_9e  Mensaje 9E: Mala suerte. No escarmientes y vuelve.
+D 0x8FD9 0x9017 m0_9f  Mensaje 9F: Este es el templo de la destreza. ¿Nos daría 100 GP para arreglarlo?
+D 0x9017 0x9055 m0_7b  Mensaje 7B: Este es el templo de la magia. ¿Nos daría 100 GP para arreglarlo?
+D 0x9055 0x9093 m0_7c  Mensaje 7C: Este es el templo de la fe. ¿Nos daría 100 GP para arreglarlo?
+D 0x9093 0x90D0 m0_7d  Mensaje 7D: Este es el templo de la fuerza. ¿Nos daría 100 GP para arreglarlo?
+D 0x90D0 0x90FF m0_a0  Mensaje A0: Muchas gracias. Ya que son tan amables, ¿nos darían otros 100 GP?
+D 0x90FF 0x9108 m0_a1  Mensaje A1: Es una pena.
+D 0x9108 0x9149 m0_a2  Mensaje A2: ¡Oh, Dios! Por fin han aparecido los verdaderos valientes. Tomad, valientes, llevaos esta tablilla del sol.
+D 0x9149 0x9188 m0_a3  Mensaje A3: ¡Oh, Dios! Por fin han aparecido los verdaderos valientes. Tomad, valientes, llevaos esta tablilla de la luna.
+D 0x9188 0x91C6 m0_a4  Mensaje A4: ¡Oh, Dios! Por fin han aparecido los verdaderos valientes. Tomad, valientes, llevaos esta tablilla de la muerte.
+D 0x91C6 0x9205 m0_a5  Mensaje A5: ¡Oh, Dios! Por fin han aparecido los verdaderos valientes. Tomad, valientes, llevaos esta tablilla del amor.
+D 0x9205 0x921B m0_a6  Mensaje A6: {nombre} ha conseguido la tablilla del sol.
+D 0x921B 0x922F m0_a7  Mensaje A7: {nombre} ha conseguido la tablilla de la luna.
+D 0x922F 0x9242 m0_a8  Mensaje A8: {nombre} ha conseguido la tablilla de la muerte.
+D 0x9242 0x9256 m0_a9  Mensaje A9: {nombre} ha conseguido la tablilla del amor.
+D 0x9256 0x92F8 m0_aa  Mensaje AA: (Vendemos / Compramos) Ropa de tela 75 / 60 GP; ropa de cuero 195 / 160; armadura de bronce 575 / 460; de hierro 2500 / 2000; de acero 6130 / 4900; de dragón 8250 / 6600
+D 0x92F8 0x935A m0_ab  Mensaje AB: Ropa de tela 75 GP / Ropa de cuero 195 / Armadura de bronce 575 / de hierro 2500 / de acero 6130 / de dragón 8250
+D 0x935A 0x93A8 m0_ac  Mensaje AC: Cinco velas 30 GP / Llave mágica 50 / Gema de gitana 75 / Arena del tiempo 90 / Tienda de campaña 100
+D 0x93A8 0x9463 m0_ad  Mensaje AD: (Vendemos / Compramos) Cuchillo 5 / 4 GP; garrote 30 / 25; tirachinas 60 / 50; hacha de piedra 125 / 100; cerbatana 350 / 280; espada de bronce 200 / 160; lanza 250 / 200
+D 0x9463 0x94D7 m0_ae  Mensaje AE: Cuchillo 5 GP / Garrote 30 / Tirachinas 60 / Hacha de piedra 125 / Cerbatana 350 / Espada de bronce 200 / Lanza 250
+D 0x94D7 0x9594 m0_af  Mensaje AF: (Vendemos / Compramos) Hacha 400 / 320 GP; arco 1050 / 840; espada de acero 800 / 640; Ghostbuster 1200 / 960; hacha de guerrero 2700 / 2160; arco de plata 6550 / 5240; …
+D 0x9594 0x960A m0_b0  Mensaje B0: Hacha 400 GP / Arco 1050 / Espada de acero 800 / Ghostbuster 1200 / Hacha de guerrero 2700 / Arco de plata 6550 / Espada del sol 4550
+D 0x960A 0x9629 m0_b1  Mensaje B1: Cada una, 1 GP: 10 / 50 / 100
+D 0x9629 0x9648 m0_b2  Mensaje B2: Esto es la oficina de empleo. ¿Qué clase de persona busca?
+D 0x9648 0x9693 m0_b3  Mensaje B3: Cada atributo, de 5 a 25 y 50 en total: fuerza 00 / destreza 00 / magia 00 / fe 00
+D 0x9693 0x9699 m0_b4  Mensaje B4: Nombre: {nombre}
+D 0x9699 0x96E0 m0_b5  Mensaje B5: Guerrero / Hermana / Mago / Ladrón / Caballero / Bandolero / Poeta / Bruja / Monje / Científico / Explorador
+D 0x96E0 0x96FE m0_b6  Mensaje B6: Humano / Elfo / Hombre bestia / Enano / Demonio
+D 0x96FE 0x9732 m0_b7  Mensaje B7: Es un secreto, pero os contaré algo: ¿habéis oído hablar de Ambrosia?
+D 0x9732 0x9764 m0_b8  Mensaje B8: Es un secreto, pero os contaré algo: Dawn es un pueblo envuelto en misterio y magia.
+D 0x9764 0x9791 m0_b9  Mensaje B9: Es un secreto, pero os contaré algo: resolved el misterio de las dos lunas.
+D 0x9791 0x97C2 m0_ba  Mensaje BA: Es un secreto, pero os contaré algo: preguntad por la serpiente en Fawn.
+D 0x97C2 0x97FB m0_bb  Mensaje BB: Es un secreto, pero os contaré algo: dicen que nadie ha vuelto del otro lado del remolino.
+D 0x97FB 0x9822 m0_bc  Mensaje BC: Es un secreto, pero os contaré algo: buscad una isla.
+D 0x9822 0x9856 m0_bd  Mensaje BD: Es un secreto, pero os contaré algo: Dakini le quita la vida al enemigo.
+D 0x9856 0x988F m0_be  Mensaje BE: Es un secreto, pero os contaré algo: ahora estoy viciado al Ultima IV del ordenador.
+D 0x988F 0x98D0 m0_bf  Mensaje BF: Es un secreto, pero os contaré algo: buscad al Rey del Tiempo. Él os dirá el orden correcto.
+D 0x98D0 0x98E0 m0_c0  Mensaje C0: Las tablillas están en los templos.
+D 0x98E0 0x98F0 m0_c1  Mensaje C1: Las marcas están en las mazmorras.
+D 0x98F0 0x9908 m0_c2  Mensaje C2: Las marcas son cuatro: la fuerza, el fuego, la serpiente y el rey.
+D 0x9908 0x9925 m0_c3  Mensaje C3: Preguntad por las marcas en Devil Guard.
+D 0x9925 0x9943 m0_c4  Mensaje C4: En los cuatro templos conseguiréis muchas cosas.
+D 0x9943 0x995A m0_c5  Mensaje C5: Las marcas y las tablillas son importantísimas.
+D 0x995A 0x996D m0_c6  Mensaje C6: Namusokia es un conjuro terrible.
+D 0x996D 0x9984 m0_c7  Mensaje C7: Las tablillas son cuatro: el sol, la luna, la muerte y el amor.
+D 0x9984 0x999C m0_c8  Mensaje C8: Preguntad por las tablillas en Montor.
+D 0x999C 0x99B4 m0_c9  Mensaje C9: ¡La marca de la serpiente está en una sola cueva!
+D 0x99B4 0x9A29 m0_ca  Mensaje CA: {nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro, pero todavía no tienes bastante experiencia. Sal otra vez, gánala y vuelve a verme.
+D 0x9A29 0x9A93 m0_cb  Mensaje CB: {nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro. Lo has hecho de maravilla, y como premio te haré más fuerte. Tómalo.
+D 0x9A93 0x9AFB m0_cc  Mensaje CC: {nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro. Ya eres lo bastante fuerte: a partir de ahora, confía en tu propia fuerza y lucha hasta el final.
+D 0x9AFB 0x9B58 m0_cd  Mensaje CD: Una voz ha sonado de no se sabe dónde: «{nombre}, bienvenido. En respuesta a tu oración, te concedo el cuerno de plata. Hazlo sonar cuando la serpiente te cierre el paso…
+D 0x9B58 0x9BEE m0_d0  Mensaje D0: {nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro. Lo has hecho de maravilla, pero para hacerte más fuerte hace falta la marca del rey. Cuando la tengas…
+D 0x9BEE 0x9CBC m0_d1  Mensaje D1: ¡Cuatro valientes! Bienvenidos. En el confín de esta tierra, el terrible demonio Exodus está a punto de despertar. Si despierta, las tinieblas se adueñarán de este país …
+D 0x9CBC 0x9D75 m0_d2  Mensaje D2: ¡Valientes! Verdaderos valientes, habéis cumplido una misión muy dura, y gracias a vosotros se ha salvado la paz. En nombre de toda la gente de este país os doy las grac…
+D 0x9D75 0x9D9B m0_d3  Mensaje D3: Usáis el imán de corazones y volvéis al castillo de Lord British.
+D 0x9D9B 0x9DC4 m0_d4  Mensaje D4: {nombre} ha abierto el cofre. ¡Dentro estaba el pico de plata!
+D 0x9DC4 0x9DEF m0_d5  Mensaje D5: {nombre} ha abierto el cofre. ¡Dentro estaba el pico de oro!
+D 0x9DEF 0x9E06 m0_d6  Mensaje D6: Se lo compro por {cosa} GP. ¿Le parece bien?
+D 0x9E06 0x9E14 m0_d7  Mensaje D7: A {nombre} le han robado algo.
+D 0x9E14 0x9E1C m0_d8  Mensaje D8: Empate: otra vez.
+D 0x9E1C 0x9E2C m0_d9  Mensaje D9: {nombre} se ha acatarrado.
+D 0x9E2C 0x9E3F m0_da  Mensaje DA: El grupo ha sido aniquilado.
+D 0x9E3F 0x9E4B m0_db  Mensaje DB: {nombre} ha ganado {cosa} EXP.
+D 0x9E4B 0x9E68 m0_dd  Mensaje DD: ¿Cuánto? 10 GP / 100 GP / 1000 GP
+D 0x9E68 0x9E74 m0_de  Mensaje DE: Le ha dado {cosa} GP.
+D 0x9E74 0x9E99 m0_df  Mensaje DF: Hablar / Magia / Luchar / Estado / Objeto / Dar / Coger / Escalera
+D 0x9E99 0x9EB4 m0_e0  Mensaje E0: Comida / Oro / Caballo / Orden / (nada) / Rezar
+D 0x9EB4 0x9EBB m0_e1  Mensaje E1: ORO / {cosa}
+D 0x9EBB 0x9ECE m0_e2  Mensaje E2: Ha quedado encerrado en lo más hondo de la tierra.
+D 0x9ECE 0x9EEB m0_e3  Mensaje E3: De repente, el castillo de Exodus ha empezado a derrumbarse.
+D 0x9EEB 0x9F0E m0_e4  Mensaje E4: Ha sonado una voz: «Salid del castillo con el ankh».
+D 0x9F0E 0x9F30 m0_e5  Mensaje E5: Qué oscuro está todo. ¿Qué ha pasado? ¿Dónde estoy?
+D 0x9F30 0xA000 sobra_texto_1  Restos de textos: ninguna tabla apunta aqui
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

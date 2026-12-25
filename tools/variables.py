@@ -1,0 +1,246 @@
+"""Los nombres de lo que se sabe de la RAM de este cartucho, de los parametros de las rutinas y de los modismos que se
+repiten. Lo usa tools/anota.py. Cada nombre sale de leer el codigo que lo escribe y lo lee (src/bNN.mano)."""
+
+# La ficha de un personaje: 65 bytes, cuatro seguidas desde 0xE12A.
+FICHA = {0x1C: "arma 15, el Tenno Tsurugi", 0x1D: "armaduras que tiene", 0x1E: "armadura 1", 0x24: "armadura 7, la de la tierra",
+         0x25: "objetos", 0x2A: "pico de plata", 0x2B: "pico de oro", 0x2C: "cuerno de plata", 0x2E: "comida", 0x30: "vida", 0x32: "magia", 0x33: "dinero",
+         0x36: "nivel", 0x37: "arma puesta", 0x38: "armadura puesta", 0x39: "vida maxima", 0x3B: "magia maxima", 0x3C: "experiencia",
+         0x3E: "marcas", 0x3F: "tablillas", 0x0D: "armas que tiene"}
+VARIABLES = {
+    0xC000: "musica que se pide", 0xC001: "sonido que se pide", 0xC002: "el tono estaba en ruido", 0xC003: "canal que suena", 0xC004: "sonido en marcha",
+    0xC005: "puntero al sonido", 0xC007: "el sonido es de ruido", 0xC008: "cuadros hasta la nota siguiente", 0xC009: "cuenta de tres cuadros",
+    0xC00A: "musica que suena", 0xC00B: "el compas: ocho duraciones", 0xC013: "nota del compas", 0xC014: "cuenta del vibrato",
+    0xC015: "fichas de los tres canales", 0xC045: "canal", 0xC046: "ficha del canal", 0xC048: "canal", 0xC049: "bits 6 y 7 de la nota",
+    0xC04A: "nota", 0xC04B: "ficha del canal", 0xC04D: "ficha del canal", 0xC04F: "canal", 0xC050: "musica", 0xC051: "ficha del canal",
+    0xC053: "primer byte del sonido", 0xC054: "registro del PSG",
+    0xC100: "el mapa: 64 x 64, por columnas", 0xD100: "el mismo mapa, sin tocar",
+    0xE101: "la partida: el nombre", 0xE107: "que personaje es cada uno del grupo", 0xE108: "segundo personaje", 0xE10B: "tienen caballos",
+    0xE10C: "ordenes aprendidas: bit 0 regalar, bit 1 rezar", 0xE10D: "X", 0xE10E: "Y", 0xE10F: "X en que se dejo Sosaria", 0xE110: "Y en que se dejo Sosaria",
+    0xE111: "X en que se dejo Ambrosia", 0xE112: "Y en que se dejo Ambrosia", 0xE113: "lugar", 0xE114: "clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo",
+    0xE115: "X del barco (FFh, no hay)", 0xE116: "Y del barco", 0xE117: "partida recien hecha", 0xE118: "ya se ha cogido el pico de oro",
+    0xE119: "ya se ha cogido el pico de plata", 0xE11A: "van a caballo",
+    0xE12A: "personaje 1", 0xE16B: "personaje 2", 0xE1AC: "personaje 3", 0xE1ED: "personaje 4", 0xE131: "oficio", 0xE136: "estado", 0xE158: "comida",
+    0xE199: "comida del 2", 0xE1DA: "comida del 3", 0xE21B: "comida del 4", 0xE15A: "vida", 0xE15D: "dinero", 0xE160: "nivel", 0xE163: "vida maxima",
+    0xE168: "marcas del 1", 0xE1A9: "marcas del 2", 0xE1EA: "marcas del 3", 0xE22B: "marcas del 4", 0xE169: "tablillas del 1", 0xE1AA: "tablillas del 2",
+    0xE1EB: "tablillas del 3", 0xE22C: "tablillas del 4", 0xE16A: "lleva la flor", 0xE156: "cuerno de plata", 0xE157: "iman de corazones",
+    0xE147: "armaduras", 0xE14F: "objetos",
+    0xE22E: "el grupo en el mapa: cuatro fichas de ocho bytes", 0xE22F: "X del grupo, en puntos", 0xE231: "Y del grupo, en puntos", 0xE233: "oficio con que se pinta",
+    0xE234: "rumbo", 0xE235: "dibujo puesto", 0xE236: "segundo del grupo", 0xE23E: "tercero del grupo", 0xE246: "cuarto del grupo", 0xE24D: "dibujo puesto del 4",
+    0xE24E: "acaba la lista del grupo", 0xE256: "partida en curso (0 a 2)", 0xE257: "los tres ultimos rumbos: por ellos va la fila", 0xE258: "rumbo de antes",
+    0xE259: "rumbo de antes de ese", 0xE25A: "el mas viejo", 0xE25B: "el mapa da la vuelta", 0xE25C: "X de lo que se ve, en puntos", 0xE25E: "Y de lo que se ve, en puntos",
+    0xE260: "columna del mapa que se ve la primera", 0xE261: "fila del mapa que se ve la primera", 0xE262: "puntos sueltos a los lados", 0xE263: "puntos sueltos arriba y abajo",
+    0xE264: "corre a los lados (1 o 2)", 0xE265: "corre arriba o abajo (1 o 2)", 0xE266: "rumbo del mando", 0xE268: "cuenta de turnos", 0xE269: "turnos sin moverse",
+    0xE26A: "puntos por cuadro (2 elevado a esto)", 0xE26B: "se atraviesa todo", 0xE26C: "rumbo del paso que se da", 0xE26D: "acaba de salir de un sitio",
+    0xE26E: "clase del sitio al que se entra", 0xE26F: "cuenta de la segunda luna", 0xE270: "fase de la segunda luna", 0xE271: "fase de la primera luna",
+    0xE272: "pasos que quedan con el tiempo parado", 0xE273: "3, SCREEN 4; 4, SCREEN 5", 0xE274: "pagina que se ve", 0xE275: "juego de letras puesto",
+    0xE276: "la paleta del sitio", 0xE296: "la paleta puesta", 0xE2B4: "color 15", 0xE2B6: "banco puesto en 0xA000", 0xE2B7: "tabla de sprites que se ve",
+    0xE2B8: "cuadros pasados", 0xE2B9: "cuadros con la misma tecla", 0xE2BA: "rumbo de antes", 0xE2BB: "boton 1 de antes", 0xE2BC: "boton 2 de antes",
+    0xE2BE: "el boton 2 sigue apretado", 0xE2BF: "cuadro de las letras que se mueven", 0xE2C0: "cuenta hasta el siguiente cuadro", 0xE2C1: "cuenta de 22 cuadros",
+    0xE2C2: "tabla de dibujos de sprite que se ve", 0xE2C3: "hay pantalla preparada", 0xE2C4: "tiembla la tierra", 0xE2C5: "los nombres de la pantalla, preparados",
+    0xE5C5: "los atributos de los sprites, preparados", 0xE645: "los de la otra tabla", 0xE6C5: "las casillas que se ven",
+    0xE7C5: "el cursor se acaba de poner", 0xE7C6: "cuadros del cursor", 0xE7C7: "dibujo del cursor", 0xE7C8: "columna del cursor", 0xE7C9: "fila del cursor",
+    0xE7CA: "lo que hay debajo del cursor", 0xE7D2: "sitio del cursor en la VRAM", 0xE7D4: "dibujo de la linea en curso", 0xE7D6: "nombres de la linea en curso",
+    0xE7D8: "dibujo de la letra siguiente", 0xE7DA: "nombre de la letra siguiente", 0xE7DC: "X en que empieza la linea", 0xE7DD: "X de la letra", 0xE7DE: "Y de la letra",
+    0xE7DF: "sitio de la ventana", 0xE7E1: "tamano de la ventana", 0xE7E3: "piso del calabozo", 0xE7E4: "casilla del calabozo", 0xE7E5: "X en el calabozo",
+    0xE7E6: "Y en el calabozo", 0xE7E7: "hacia donde se mira", 0xE7E8: "paso adelante, en X", 0xE7E9: "a la izquierda, en X", 0xE7EA: "paso adelante, en Y",
+    0xE7EB: "a la izquierda, en Y", 0xE7EC: "pasos que queda de luz", 0xE7ED: "casilla que se pisa", 0xE7EE: "la gente del lugar: 34 fichas de cuatro bytes",
+    0xE872: "los que hay a la vista: doce fichas de doce bytes", 0xE876: "con quien se hablo antes", 0xE878: "con quien se habla", 0xE87A: "la ficha del barco",
+    0xE87C: "X del barco (FFh, no hay)", 0xE87D: "Y del barco", 0xE87E: "primera ficha de los que hay a la vista",
+    0xE91A: "a que nombre apunta F3h", 0xE91C: "a que apunta F4h", 0xE91E: "a que apunta F5h", 0xE922: "cifras", 0xE928: "nombre del monstruo",
+    0xE932: "primer dibujo de la figura", 0xE933: "cuantos quedan vivos", 0xE934: "ha muerto o resucitado alguien", 0xE935: "hay que volver a pintar el sitio",
+    0xE936: "los que se cargan persiguen al grupo", 0xE937: "cuenta de pasos", 0xE938: "se esta en una pelea", 0xE939: "el enemigo lanza rayos",
+    0xE93A: "que mas hace el enemigo", 0xE93B: "contra quien es la pelea", 0xE93C: "X del enemigo en el mapa", 0xE93D: "Y del enemigo en el mapa",
+    0xE93E: "campo de batalla", 0xE93F: "enemigos que quedan", 0xE940: "monstruo", 0xE941: "es de los grandes", 0xE942: "paso con que se pinta",
+    0xE943: "los ocho enemigos: fichas de ocho bytes", 0xE98B: "los cuatro del grupo en la pelea: fichas de ocho bytes", 0xE9AB: "acaba la lista",
+    0xE9B3: "ficha del que ha chocado", 0xE9B5: "cuadros de mas entre pasos de la gente", 0xE9B6: "van en barco", 0xE9B7: "hay un barco en la casilla de delante",
+    0xE9B8: "cuadros por paso", 0xE9B9: "cuadros del terremoto", 0xE9BA: "X del remolino", 0xE9BB: "Y del remolino", 0xE9BC: "cuenta del remolino",
+    0xE9BD: "ranura del cartucho", 0xE9C1: "semilla del azar", 0xE9C6: "la musica esta a medias",
+    0xEA51: "personaje", 0xEA62: "columnas del menu", 0xEA63: "opciones", 0xEA64: "columna", 0xEA65: "fila", 0xEA66: "salto a los lados", 0xEA67: "salto arriba o abajo",
+    0xEA60: "sitio del cursor", 0xEA43: "destino", 0xEA45: "cuantas quedan de la racha", 0xEA46: "racha repetida", 0xEA47: "byte repetido", 0xEA48: "puntero a lo comprimido",
+    0xEB4C: "puntero a los creditos",
+    0xEBD0: "mensaje si dice que no", 0xEBD4: "clase de tienda", 0xEBD5: "quien paga", 0xEBD6: "que compra", 0xEBD7: "0 compra, 1 vende", 0xEBD8: "ficha de la tienda",
+    0xEBDA: "precio", 0xEBDE: "lo que dan", 0xEBE2: "vasos bebidos", 0xEBE4: "lo que saca el del casino", 0xEBE5: "apuesta", 0xEBCD: "frase",
+    0xEBCE: "ficha de con quien se habla", 0xEC4C: "juego de letras de antes", 0xEC5C: "ficha del enemigo", 0xEC5E: "rumbo", 0xEC61: "el mas cercano",
+    0xEC63: "distancia del mas cercano", 0xEC88: "el arma alcanza lejos", 0xEC86: "ficha del arma", 0xEC8B: "ficha del que recibe", 0xEC93: "X del tiro", 0xEC94: "Y del tiro",
+    0xECB2: "quien hace el hechizo", 0xECB4: "que magias sabe", 0xECB5: "hechizo", 0xECB6: "lista de hechizos", 0xECB7: "cuantos puede", 0xECBA: "pagina de la lista",
+    0xECC1: "probabilidad", 0xECC2: "dano", 0xECC5: "enemigos vistos",
+    0xEAF4: "opcion", 0xEAF2: "que opciones se pueden elegir", 0xEB01: "letras escritas", 0xEB02: "letra", 0xEB03: "columna de la letra", 0xEB04: "fila de la letra",
+    0xEAD7: "0 elige uno, 1 marca varios", 0xEADA: "columna", 0xEADB: "fila", 0xEADC: "personaje elegido", 0xEAE1: "puntos por repartir", 0xEAE2: "atributo",
+    0xED4C: "ha dado un paso", 0xED4D: "rumbo del mando", 0xED59: "X en el calabozo", 0xED5A: "Y en el calabozo",
+    0xFCAF: "SCRMOD", 0xFCC1: "EXPTBL", 0xF3E9: "FORCLR", 0xF3EA: "BAKCLR", 0xF3EB: "BDRCLR", 0xFD9F: "H.TIMI", 0xF3DB: "CLIKSW", 0xF380: "la pila",
+}
+# Variables de paso de cada rutina (el compilador de C les da un sitio fijo).
+LOCALES = {
+    0xC3B8: "el mapa en X = 10, Y = 56", 0xC3B9: "X = 10, Y = 57", 0xC3BA: "X = 10, Y = 58", 0xC3BB: "X = 10, Y = 59: la serpiente",
+    0xE226: "una ficha antes de la primera del grupo", 0xE23C: "rumbo del segundo", 0xE23D: "dibujo puesto del 2", 0xE244: "rumbo del tercero",
+    0xE245: "dibujo puesto del 3", 0xE24C: "rumbo del cuarto", 0xE267: "a cero, y no lo lee nadie", 0xE5C1: "la Y del primer sprite, menos cuatro",
+    0xE5C2: "su X, menos cuatro", 0xE5D5: "los datos de paso, segundo trozo", 0xE5E5: "los colores de paso", 0xE5F5: "los colores, segundo trozo",
+    0xE625: "los colores de paso", 0xE84E: "la ultima ficha de la gente", 0xE983: "una ficha antes de la primera", 0xE993: "el segundo",
+    0xE99B: "el tercero", 0xE9A3: "el cuarto", 0xE9BE: "la ranura de otro cartucho", 0xE9BF: "que ranura hay en 0x8000: 0, este",
+    0xE9C3: "la Y, para el segundo sprite", 0xE9C4: "la X, para el segundo sprite", 0xE9C5: "el banco que habia", 0xE9C7: "el hueco", 0xE9C8: "si es del grupo",
+    0xE9C9: "sitio de los colores en la VRAM", 0xE9CB: "el color", 0xE9CC: "el dibujo", 0xE9CD: "la postura", 0xE9CE: "puntero al dibujo",
+    0xE9D0: "el dibujo", 0xE9D1: "la postura", 0xE9D2: "puntero al dibujo", 0xE9D4: "el hueco", 0xE9D5: "el dibujo", 0xE9D6: "la postura",
+    0xE9D7: "puntero al dibujo", 0xE9D9: "el dibujo", 0xE9DA: "la postura", 0xE9DB: "puntero al dibujo", 0xE9DD: "el hueco",
+    0xE9DE: "el hueco por 32", 0xE9DF: "la X", 0xE9E0: "la Y", 0xE9E1: "cual del grupo", 0xE9E2: "cual del grupo", 0xE9E3: "el oficio",
+    0xE9E4: "la postura", 0xE9E5: "puntero al dibujo", 0xE9E7: "la X", 0xE9E8: "la Y", 0xE9E9: "letra de la pagina 2 en curso", 0xE9EB: "el tercio",
+    0xE9EC: "puntero a los nombres", 0xE9EE: "letra de la pagina 2 en curso", 0xE9F0: "puntero a la vista", 0xE9F2: "filas que quedan",
+    0xE9F3: "el color", 0xE9F4: "el sprite", 0xE9F5: "su sitio en la VRAM", 0xE9F7: "fila de la ventana, en puntos",
+    0xE9F8: "columna de la ventana, en puntos", 0xE9F9: "alto, en puntos", 0xE9FA: "ancho, en puntos", 0xE9FB: "sitio de la ventana",
+    0xE9FD: "tamano de la ventana", 0xE9FF: "ancho, en bytes", 0xEA00: "filas que quedan", 0xEA01: "dibujo de la fila en curso",
+    0xEA03: "dibujo de la primera fila", 0xEA05: "sitio de la ventana", 0xEA07: "tamano", 0xEA09: "fila", 0xEA0A: "columna", 0xEA0B: "ancho",
+    0xEA0C: "alto", 0xEA0D: "el mensaje", 0xEA0E: "con espera", 0xEA0F: "sitio de la ventana", 0xEA11: "su tamano", 0xEA13: "el mensaje",
+    0xEA14: "sitio de la ventana", 0xEA16: "su tamano", 0xEA18: "el mensaje", 0xEA19: "sitio de la ventana", 0xEA1B: "sitio de la ventana",
+    0xEA1D: "sitio de la ventana", 0xEA1F: "el mensaje", 0xEA20: "las lineas que caben, por dos", 0xEA21: "puntero al texto", 0xEA23: "la fila",
+    0xEA24: "la columna", 0xEA25: "de que lado", 0xEA26: "puntos a los lados", 0xEA27: "puntero a los atributos", 0xEA29: "puntero al texto",
+    0xEA2B: "puntero al texto", 0xEA2D: "la fila", 0xEA2E: "la columna", 0xEA2F: "la letra", 0xEA30: "lineas escritas", 0xEA31: "la letra",
+    0xEA32: "el color", 0xEA33: "las cifras", 0xEA34: "destino", 0xEA36: "cifras que quedan", 0xEA37: "puntero a los dibujos", 0xEA39: "cuanto miden",
+    0xEA3B: "cuanto miden los colores", 0xEA3D: "puntero a lo comprimido", 0xEA3F: "sitio en la VRAM", 0xEA41: "cuanto miden los dibujos",
+    0xEA4A: "el personaje", 0xEA4B: "el personaje", 0xEA4C: "columna", 0xEA4D: "fila", 0xEA4E: "se ha movido", 0xEA4F: "columna", 0xEA50: "fila",
+    0xEA53: "columna en que se escribe", 0xEA54: "la ficha", 0xEA56: "destino de las letras", 0xEA58: "el atributo", 0xEA59: "la ficha",
+    0xEA5B: "la ficha", 0xEA5D: "lo que ha pasado", 0xEA5E: "la ficha", 0xEA68: "la X", 0xEA69: "la X", 0xEA6A: "la Y", 0xEA6B: "cuantos pasos",
+    0xEA6C: "la X", 0xEA6D: "quien lo abre", 0xEA6F: "su habilidad", 0xEA70: "los pasos de luz", 0xEA71: "el color", 0xEA72: "encender o apagar",
+    0xEA73: "el color", 0xEA74: "la ficha", 0xEA76: "la ficha", 0xEA78: "la ficha", 0xEA7A: "la letra", 0xEA7B: "la columna", 0xEA7C: "la fila",
+    0xEA7D: "puntero al piso", 0xEA7F: "destino", 0xEA81: "destino en la VRAM", 0xEA83: "origen", 0xEA85: "el retrato", 0xEA86: "destino",
+    0xEA88: "destino en la VRAM", 0xEA8A: "origen", 0xEA8C: "la linea", 0xEA8D: "la X", 0xEA8E: "la Y", 0xEA8F: "el oficio",
+    0xEA90: "sitio de la ventana", 0xEA92: "quien o a quien", 0xEA93: "el elegido", 0xEA94: "la ficha", 0xEA96: "lo que gana", 0xEA98: "quien lo usa",
+    0xEA9A: "sitio del menu", 0xEA9C: "las lineas", 0xEA9D: "la pagina", 0xEA9E: "sitio del menu", 0xEAA0: "las lineas", 0xEAA1: "la fila",
+    0xEAA2: "la columna", 0xEAA3: "la cuenta de pasos", 0xEAA4: "lo que toca, un bit cada cosa", 0xEAA5: "lo que toca",
+    0xEAA6: "destellos que quedan", 0xEAA7: "el rumbo", 0xEAA8: "la Y", 0xEAAA: "la X de delante", 0xEAAB: "lo que suma a la X", 0xEAAC: "la Y",
+    0xEAAD: "la X, desde el borde", 0xEAAE: "la ficha de la gente", 0xEAB0: "el hueco", 0xEAB1: "la ficha", 0xEAB3: "ha habido choque",
+    0xEAB4: "cada cuantos pasos", 0xEAB5: "la ficha", 0xEAB7: "la columna, en la pantalla", 0xEAB8: "la fila, en la pantalla", 0xEAB9: "la ficha",
+    0xEABB: "el rumbo", 0xEABC: "la X de delante", 0xEABD: "la Y", 0xEABE: "la casilla en que esta", 0xEABF: "la Y", 0xEAC0: "monstruos o guardias",
+    0xEAC1: "puntero a la ficha", 0xEAC3: "la X", 0xEAC4: "la Y", 0xEAC5: "el puesto", 0xEAC6: "la fila de la tabla", 0xEAC8: "el puesto",
+    0xEAC9: "la fila de la tabla", 0xEACB: "la distancia a los lados", 0xEACC: "cual de los cuatro", 0xEACD: "lo que lleva andado", 0xEACE: "la fila",
+    0xEACF: "puntero a las casillas", 0xEAD1: "la opcion", 0xEAD2: "con los oficios andando", 0xEAD3: "el titulo", 0xEAD5: "el personaje",
+    0xEAD6: "el personaje", 0xEAD8: "el rumbo", 0xEAD9: "el boton", 0xEADD: "la ficha", 0xEADF: "la ficha", 0xEAE3: "el oficio que se ensena",
+    0xEAE4: "cuantos se han elegido", 0xEAE5: "destino de las letras", 0xEAE7: "la ficha", 0xEAE9: "el personaje hecho", 0xEAEB: "el oficio",
+    0xEAEC: "a que lado", 0xEAED: "el personaje hecho", 0xEAEF: "la columna", 0xEAF0: "la orden", 0xEAF1: "la partida", 0xEAF3: "el rumbo",
+    0xEAF5: "la partida", 0xEAF6: "sitio de la pregunta", 0xEAF8: "la columna", 0xEAF9: "la fila", 0xEAFA: "sitio del menu", 0xEAFC: "la partida",
+    0xEAFD: "la partida", 0xEAFE: "la cuenta", 0xEAFF: "destino del nombre", 0xEB4E: "la fila que entra", 0xEB4F: "puntero al dibujo",
+    0xEB51: "destino en la VRAM", 0xEB53: "puntero a la tabla", 0xEB55: "puntero a la tabla", 0xEB57: "puntero al dibujo",
+    0xEB59: "destino en la VRAM", 0xEBCC: "la casilla", 0xEBD1: "quien paga", 0xEBD2: "uno", 0xEBD3: "el otro", 0xEBDC: "quien vende",
+    0xEBDD: "la tienda", 0xEBE0: "sumar o quitar", 0xEBE1: "quien paga", 0xEBE3: "quien juega", 0xEBE7: "quien paga", 0xEBE8: "quien paga",
+    0xEBE9: "el templo", 0xEBEA: "quien paga", 0xEBEB: "la ficha", 0xEBED: "la experiencia", 0xEBEF: "el nivel", 0xEBF0: "el precio",
+    0xEBF2: "es de los otros medicos", 0xEBF3: "lo que se le pide", 0xEBF4: "quien paga", 0xEBF5: "quien paga", 0xEBF6: "la ficha",
+    0xEBF8: "el personaje", 0xEBF9: "el objeto", 0xEBFA: "el objeto", 0xEBFB: "lo que dice la tabla", 0xEBFC: "quien da", 0xEBFD: "que cosa",
+    0xEBFE: "que clase de cosa", 0xEC00: "la clase de cosa", 0xEC01: "la cosa", 0xEC02: "la ficha", 0xEC04: "la clase de cosa", 0xEC06: "la columna",
+    0xEC07: "la ficha", 0xEC09: "la ficha", 0xEC0B: "arma o armadura", 0xEC0C: "marcas o tablillas", 0xEC0D: "los cuatro bits", 0xEC0E: "la fila",
+    0xEC0F: "la ficha", 0xEC11: "la columna", 0xEC12: "la ficha", 0xEC14: "la columna", 0xEC15: "la ficha", 0xEC17: "puntero a las cuentas",
+    0xEC19: "la cosa", 0xEC1A: "la columna", 0xEC1B: "la fila", 0xEC1C: "cuantas hay", 0xEC1D: "cuantas lineas van",
+    0xEC1E: "la linea de la que lleva puesta", 0xEC1F: "quien da", 0xEC20: "quien reza", 0xEC21: "alguna mal", 0xEC22: "la tablilla", 0xEC23: "la X",
+    0xEC24: "la Y", 0xEC4D: "la ficha", 0xEC4F: "la figura", 0xEC50: "el hueco", 0xEC51: "puntero al campo", 0xEC53: "la columna", 0xEC54: "la fila",
+    0xEC55: "la ficha", 0xEC57: "el hueco", 0xEC58: "la X", 0xEC59: "la Y", 0xEC5A: "la ficha", 0xEC5F: "la ficha del grupo",
+    0xEC64: "su X, en casillas", 0xEC65: "su Y, en casillas", 0xEC66: "distancia en Y", 0xEC67: "distancia en X", 0xEC68: "la ficha del enemigo",
+    0xEC6A: "la ficha del que recibe", 0xEC6C: "la ficha del enemigo", 0xEC6E: "la ficha del enemigo", 0xEC70: "el personaje", 0xEC72: "el personaje",
+    0xEC74: "el tope del azar", 0xEC75: "la que lleva puesta", 0xEC76: "puntero a las cuentas", 0xEC78: "la que le toca",
+    0xEC79: "la ficha del enemigo", 0xEC7B: "que casilla de las ocho", 0xEC7C: "la ficha", 0xEC7E: "cual de los cuatro", 0xEC7F: "lo elegido",
+    0xEC80: "la ficha en la pelea", 0xEC82: "el personaje", 0xEC84: "el enemigo", 0xEC89: "el personaje", 0xEC8D: "quien se lleva la experiencia",
+    0xEC8F: "desde donde", 0xEC91: "la lista en que se busca", 0xEC95: "la ficha", 0xEC97: "la ficha", 0xEC99: "la ficha", 0xEC9B: "la ficha",
+    0xEC9D: "la ficha que no cuenta", 0xEC9F: "la X", 0xECA0: "los puestos", 0xECA2: "la ficha", 0xECA4: "cual de los cuatro",
+    0xECA5: "la ficha del enemigo", 0xECA7: "sus datos", 0xECA9: "la formacion", 0xECAB: "el puesto", 0xECAC: "salen todos",
+    0xECAD: "destino en la pagina 2", 0xECAF: "el tercio", 0xECB0: "puntero a los nombres", 0xECB8: "donde empieza el cursor", 0xECB9: "la columna",
+    0xECBB: "las lineas", 0xECBC: "hay dos paginas", 0xECBD: "el hechizo", 0xECBE: "a quien", 0xECBF: "el personaje", 0xECC3: "el enemigo",
+    0xECC6: "el personaje", 0xECC8: "su ficha en la pelea", 0xECCA: "cual de los cuatro", 0xED4E: "el rumbo", 0xED4F: "la X", 0xED50: "la Y",
+    0xED51: "la X", 0xED52: "la Y", 0xED53: "la casilla", 0xED54: "la fuente", 0xED56: "quien bebe", 0xED57: "la marca", 0xED5B: "la casilla",
+    0xED5C: "la X", 0xED5D: "la X", 0xED5E: "la Y", 0xED5F: "la X", 0xED60: "la Y", 0xED61: "la X", 0xED62: "la Y", 0xED63: "destino",
+    0xED65: "destino", 0xED67: "destino", 0xED69: "destino", 0xED6B: "la casilla que se cuenta", 0xED6C: "la cuenta",
+}
+VARIABLES.update(LOCALES)
+for _a in range(0xE6C5, 0xE7C5):
+    VARIABLES.setdefault(_a, "la vista: fila %d, columna %d" % ((_a - 0xE6C5) // 16, (_a - 0xE6C5) % 16))
+SONIDOS = {1: "choca", 2: "pisa el monte", 3: "se quema", 4: "abre, o para el tiempo", 5: "un paso, o el veneno", 6: "hechizo", 7: "hechizo fuerte", 8: "el enemigo lanza un rayo",
+           9: "tiro o ataque", 10: "golpe", 11: "falla", 13: "abre un cofre", 14: "puerta de la luna", 15: "reza", 17: "pone una tablilla", 18: "se hunde el castillo",
+           19: "terremoto", 20: "sube un atributo o de nivel"}
+MUSICAS = {1: "la de la portada y los calabozos", 2: "los creditos", 5: "la pelea", 8: "la del castillo de Lord British", 9: "la de empezar", 11: "el cuerno de plata", 12: "los altares de Exodus",
+           13: "silencio"}
+
+
+def _mensajes():
+    """{(tabla, numero): traduccion}, de tools/traducciones.tsv, si ya esta."""
+    import os
+    import sys
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    ruta = os.path.join(aqui, "traducciones.tsv")
+    if not os.path.exists(ruta):
+        return {}
+    sys.path.insert(0, aqui)
+    import texto
+    tr = {ln.split("\t")[0]: ln.split("\t")[2] for ln in open(ruta, encoding="utf-8") if ":" in ln}
+    out = {}
+    for t in (0, 1):
+        for n in range(256):
+            a = texto.mensaje(n, t)[0]
+            out[(t, n)] = tr.get("%02X:%04X" % (0x0E if a < 0xA000 else 0x0F, a), "")
+    return out
+
+
+MENSAJES = _mensajes()
+
+BIOS = {0x0024: "ENASLT", 0x003B: "INITIO", 0x005F: "CHGMOD", 0x0062: "CHGCLR", 0x0069: "CLRSPR", 0x0072: "INIGRP", 0x007E: "SETGRP",
+        0x0090: "GICINI", 0x0093: "WRTPSG", 0x0096: "RDPSG", 0x009C: "CHSNS", 0x009F: "CHGET", 0x00C3: "CLS", 0x00D5: "GTSTCK", 0x00D8: "GTTRIG",
+        0x0138: "RSLREG", 0x0141: "SNSMAT"}
+FICHA_IX, FICHA_IY, RANGOS, VARIABLES_TRAMO, BITS, VDP_ORDEN = {}, {}, [], [], {}, {
+    32: "X de origen", 33: "X de origen (alto)", 34: "Y de origen", 35: "Y de origen (pagina)", 36: "X de destino", 37: "X de destino (alto)",
+    38: "Y de destino", 39: "Y de destino (pagina)", 40: "puntos de ancho", 41: "ancho (alto)", 42: "lineas de alto", 43: "alto (alto)",
+    44: "color", 45: "hacia donde y a que memoria", 46: "la orden"}
+
+PARAMS = {
+    "vdp_registro": [("e", "R#%d"), ("a", "valor 0x%02X")], "llena_vram": [("hl", "desde la VRAM 0x%02X%02X"), ("de", "0x%02X%02X bytes"), ("c", "con 0x%02X")],
+    "descomprime_vram": [("de", "a la VRAM 0x%02X%02X"), ("bc", "0x%02X%02X bytes comprimidos")],
+    "a_vram": [("de", "a la VRAM 0x%02X%02X"), ("bc", "0x%02X%02X bytes")], "de_vram": [("hl", "de la VRAM 0x%02X%02X"), ("bc", "0x%02X%02X bytes")],
+    "a_vram_corto": [("de", "a la VRAM 0x%02X%02X"), ("c", "%d bytes")], "de_vram_corto": [("hl", "de la VRAM 0x%02X%02X"), ("c", "%d bytes")],
+    "copia": [("bc", "0x%02X%02X bytes"), ("de", "a 0x%02X%02X"), ("hl", "de 0x%02X%02X")], "escribe_psg": [("a", "registro %d"), ("e", "valor 0x%02X")],
+    "borra_ram": [("de", "0x%02X%02X bytes"), ("c", "con 0x%02X"), ("hl", "desde 0x%02X%02X")], "mira_teclas": [("a", "fila %d del teclado")],
+    "espera_cuadros": [("a", "%d cuadros")], "dado": [("a", "de 0 a %d")], "ventana": [("de", "alto y ancho: 0x%02X y 0x%02X"), ("hl", "fila y columna: 0x%02X y 0x%02X")],
+    "di_en": [("de", "alto y ancho: 0x%02X y 0x%02X"), ("hl", "fila y columna: 0x%02X y 0x%02X"), ("c", "mensaje 0x%02X")], "escribe": [("c", "columna %d"), ("e", "fila %d")],
+    "elige": [("hl", "el cursor en la fila 0x%02X, columna 0x%02X"), ("e", "%d opciones")], "divide": [("de", "entre 0x%02X%02X")], "multiplica": [("de", "por 0x%02X%02X")],
+    "divide_signo": [("de", "entre 0x%02X%02X")], "divide_8": [("b", "entre %d")], "parte_2n_16": [("b", "%d bits a la derecha")], "por_2n_16": [("b", "%d bits a la izquierda")],
+    "di_del_grupo": [("a", "%d")], "suma_vida": [("de", "0x%02X%02X")], "suma_dinero": [("de", "0x%02X%02X")], "suma_comida": [("de", "0x%02X%02X")], "suma_magia": [("e", "0x%02X")],
+    "llama_banco": [("e", "la rutina %d de su tabla"), ("a", "del banco 0x%02X"), ("bc", "0x%02X%02X, lo que le pasa en HL")], "destello": [("a", "%d veces")],
+    "pon_colores": [("a", "%d")], "enciende": [("a", "%d: 1 se enciende, 0 se apaga")], "pon_sitio_colores": [("a", "paleta %d")], "numeros": [("a", "%d")],
+    "atributos": [("hl", "las piezas")], "mensaje_y_espera": [("c", "%d cuadros")], "columna_dibujo": [("c", "con 0x%02X")], "escribe_numero": [("e", "%d cifras"), ("c", "columna %d")],
+    "ventana_grupo": [("a", "%d: 1 abre, 0 cierra")], "pon_cursor_menu": [("a", "columna %d"), ("e", "fila %d")],
+}
+
+
+MODISMOS = [
+    [(r"ld c,l", None), (r"ld b,h", None), (r"add hl,hl", "x2"), (r"add hl,hl", "x4"), (r"add hl,hl", "x8"), (r"add hl,hl", "x16"), (r"add hl,hl", "x32"), (r"add hl,hl", "x64"),
+     (r"add hl,bc", "x65: la ficha de un personaje")],
+    [(r"add hl,hl", "x2"), (r"add hl,hl", "x4"), (r"add hl,hl", "x8"), (r"add hl,hl", "x16"), (r"add hl,hl", "x32"), (r"add hl,hl", "x64"), (r"add hl,(?:bc|de)", "64 por columna: la casilla")],
+    [(r"add hl,hl", "x2"), (r"add hl,hl", "x4"), (r"add hl,hl", "x8"), (r"add hl,hl", "x16"), (r"add hl,hl", "x32"), (r"add hl,hl", "x64")],
+    [(r"rrca", "entre 2"), (r"rrca", "entre 4"), (r"rrca", "entre 8"), (r"rrca", "entre 16"), (r"and 00fh", "de puntos a casillas")],
+    [(r"ld a,\(hl\)", "es FFh, el final?"), (r"inc a", None)],
+    [(r"push af", "A y C, en un solo registro"), (r"ld a,c", None), (r"or 001h", None), (r"ld c,a", None)],
+    [(r"pop bc", "suelta lo que se le ha pasado por la pila"), (r"pop bc", None), (r"pop bc", None), (r"pop bc", None), (r"ret", None)],
+    [(r"pop bc", "suelta lo que se le ha pasado por la pila"), (r"pop bc", None), (r"pop bc", None), (r"pop bc", None)],
+    [(r"ld hl,000[0-9a-f]{2}h", "un sitio de la pila"), (r"add hl,sp", None), (r"ld a,\(hl\)", "lo que hay guardado ahi")],
+    [(r"ld hl,000[0-9a-f]{2}h", "un sitio de la pila"), (r"add hl,sp", None), (r"ld \(hl\),([a-e])", "lo guarda ahi")],
+    [(r"ld hl,000[0-9a-f]{2}h", "un sitio de la pila"), (r"add hl,sp", None)],
+    [(r"ld hl,0f[0-9a-f]{3}h", "hace sitio en la pila"), (r"add hl,sp", None), (r"ld sp,hl", None)],
+    [(r"ld a,\(0c000h\)", "guarda el banco puesto"), (r"push af", None)],
+    [(r"add hl,hl", "x2"), (r"add hl,hl", "x4"), (r"add hl,hl", "x8"), (r"add hl,hl", "x16"), (r"add hl,hl", "x32")],
+    [(r"add hl,hl", "x2"), (r"add hl,hl", "x4"), (r"add hl,hl", "x8"), (r"add hl,hl", "x16")],
+    [(r"add hl,hl", "x2"), (r"add hl,hl", "x4"), (r"add hl,hl", "x8")],
+    [(r"add hl,hl", "x2"), (r"add hl,hl", "x4")],
+    [(r"add hl,hl", "x2: dos bytes por entrada")],
+    [(r"add a,a", "x2"), (r"add a,a", "x4"), (r"add a,a", "x8")], [(r"add a,a", "x2"), (r"add a,a", "x4")],
+    [(r"ex \(sp\),hl", "espera"), (r"ex \(sp\),hl", "al VDP")],
+    [(r"ld a,\(hl\)", "la palabra a la que apunta"), (r"inc hl", None), (r"ld h,\(hl\)", None), (r"ld l,a", "en HL")],
+    [(r"ld e,\(hl\)", "la palabra, en DE"), (r"inc hl", None), (r"ld d,\(hl\)", None)],
+    [(r"ld c,\(hl\)", "la palabra, en BC"), (r"inc hl", None), (r"ld b,\(hl\)", None)],
+    [(r"ld \(hl\),e", "guarda DE"), (r"inc hl", None), (r"ld \(hl\),d", None)], [(r"ld \(hl\),c", "guarda BC"), (r"inc hl", None), (r"ld \(hl\),b", None)],
+    [(r"ld a,([lec])", "compara la pareja con un numero"), (r"sub 0*([0-9a-f]+)h", "0x{0}, la parte baja"), (r"ld a,([hdb])", None), (r"sbc a,0*([0-9a-f]+)h", "y la alta, 0x{0}")],
+    [(r"ld a,([lec])", "resta de dos parejas"), (r"sub ([lec])", None), (r"ld ([lec]),a", "la parte baja"), (r"ld a,([hdb])", None), (r"sbc a,([hdb])", "la alta, con lo que se lleve"), (r"ld ([hdb]),a", None)],
+    [(r"ld a,([lec])", "compara dos parejas"), (r"sub ([lec])", None), (r"ld a,([hdb])", None), (r"sbc a,([hdb])", "acarreo: la primera es menor")],
+    [(r"ex de,hl", "dos cambios que se anulan: cosa del compilador"), (r"ex de,hl", None)],
+    [(r"dec sp", None), (r"pop af", "recupera un solo byte"), (r"inc sp", None)],
+    [(r"inc ([a-l])", "es cero?"), (r"dec ([a-l])", None)],
+    [(r"xor a", "devuelve 0"), (r"ret", None)], [(r"ld a,001h", "devuelve 1"), (r"ret", None)],
+    [(r"ld a,([hdb])", "el signo"), (r"and 080h", None)],
+    [(r"rrca", "entre 2"), (r"rrca", "entre 4"), (r"rrca", "entre 8"), (r"and 01fh", None)],
+    [(r"cpl", "cambia de signo"), (r"inc a", None)],
+    [(r"ex de,hl", "guarda DE, por HL"), (r"ld \(0[0-9a-f]{4}h\),hl", None), (r"ex de,hl", None)],
+    [(r"ex de,hl", "trae DE, por HL"), (r"ld hl,\(0[0-9a-f]{4}h\)", None), (r"ex de,hl", None)],
+    [(r"ld l,e", "HL = DE"), (r"ld h,d", None)], [(r"ld c,l", "BC = HL"), (r"ld b,h", None)], [(r"ld l,c", "HL = BC"), (r"ld h,b", None)],
+    [(r"ld e,l", "DE = HL"), (r"ld d,h", None)], [(r"ld e,c", "DE = BC"), (r"ld d,b", None)], [(r"ld c,e", "BC = DE"), (r"ld b,d", None)],
+]

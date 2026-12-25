@@ -1,0 +1,373 @@
+B 0x6000 ===== BANCO 12: la musica y los sonidos. Se pone en 0x6000 en cada interrupcion =====
+D 0x6000 0x6014 t_rutinas_12  Las cuatro rutinas: un cuadro, pedir musica, pedir sonido y empezar
+F 0x6000 2
+D 0x6014 0x6015 vacia_12  Un `ret` suelto
+L 0x6015 pide_musica  La musica L. No la llama nadie: se escribe en C000
+L 0x601A pide_sonido  El sonido L. No la llama nadie: se escribe en C001
+D 0x601F 0x609F t_notas  Los periodos de las notas, de medio tono en medio tono
+F 0x601F 2
+L 0x609F suena  Un cuadro: musica, sonido, volumen y vibrato
+C 0x60A6 si piden otra musica
+L 0x60B9 suena_misma  La misma
+C 0x60C4 le toca una nota?
+L 0x60CE suena_compas  Cuanto dura la siguiente
+C 0x60D4 de ocho en ocho
+L 0x60E1 suena_tercio  Cada tres cuadros
+L 0x60F1 suena_efecto  Los sonidos
+C 0x60FE empieza uno
+L 0x6105 suena_efecto_sigue  Un paso cada tres cuadros
+L 0x6116 suena_volumen  El volumen y el vibrato de los tres canales
+L 0x611F suena_canal  Uno
+C 0x612E en silencio
+C 0x6147 FFh: el ultimo volumen se queda
+L 0x615C suena_canal_volumen  Registros 8 a 10
+L 0x6167 suena_vibrato  Vibrato: el periodo sube y baja
+C 0x6179 el periodo que hay
+C 0x6186 cuatro cuadros mas y cuatro menos
+L 0x618E suena_canal_sigue  El siguiente
+L 0x619D empieza_12  Calla el PSG y deja todo a cero
+C 0x61A7 tres canales de tono
+L 0x61C6 lee_nota  Lee la partitura de HL hasta una nota o un silencio
+L 0x61C9 lee_nota_otra  Otro byte
+C 0x61DA los bits 6 y 7: que es
+C 0x61E8 FFh: se acabo el trozo
+L 0x61EE lee_nota_no_fin  No es el final
+C 0x61F3 C0h: volumen o ruido
+C 0x61FB E0h en adelante, ruido
+C 0x6201 el canal A, de ruido
+C 0x6219 F0h: y sigue
+L 0x6227 lee_ruido  Un golpe de ruido, con su volumen
+L 0x6245 lee_volumen  D0h a DFh: que curva de volumen
+C 0x6251 dieciseis bytes por curva
+L 0x626E lee_duracion  40h y 80h: duracion
+C 0x6276 7Eh y 7Fh: sin vibrato y con el
+L 0x6285 lee_duracion_larga  7Dh: la duracion, en el byte siguiente
+L 0x6295 lee_silencio  80h: silencio de esa duracion
+L 0x62BB lee_tono  0: una nota
+C 0x62C9 si el canal A venia de ruido
+L 0x62E7 lee_tono_a  Sin ruido
+L 0x62F6 lee_tono_pon  Su volumen y su periodo
+C 0x6314 el periodo
+L 0x634D sigue_trozo  El trozo siguiente: cuantas veces y donde; FEh, vuelta a empezar, y FFh, el final
+L 0x6384 pasa_nota  Una nota en los tres canales
+L 0x638E pasa_nota_canal  Uno
+L 0x63A2 pasa_nota_lee  Se le ha acabado
+C 0x63AC se repite el trozo?
+L 0x63E3 pasa_nota_trozo  Otro trozo
+C 0x6402 FFh: la musica no se repite
+L 0x640C pasa_nota_para  FEh: para, y volvera a empezar
+L 0x6410 pasa_nota_calla  Calla los tres
+L 0x6426 pasa_nota_primera  La primera del trozo
+L 0x642C pasa_nota_sigue  El siguiente canal
+D 0x6440 0x6480 t_compases  Ocho compases: lo que se suma a cada una de ocho notas
+F 0x6440 8
+L 0x6480 empieza_musica  Empieza la musica A
+C 0x648E las tres fichas, a cero
+L 0x649C empieza_canal  Una por canal
+C 0x64AC seis bytes por musica
+L 0x6502 empieza_velocidad  La velocidad: el compas y los cuadros por nota
+C 0x6518 los tres bits bajos
+C 0x6527 y los cuatro altos
+L 0x652F empieza_compas  Se suman
+L 0x6544 empieza_suena  La primera nota
+L 0x6548 empieza_sonido  Empieza el sonido A
+C 0x6561 el primer byte: de ruido o de tono
+C 0x656D (registro 7) ruido en el canal A
+L 0x6575 empieza_sonido_tono  De tono, con su octava
+L 0x658B empieza_sonido_ya  El primer paso
+L 0x658F pasa_sonido  Un paso del sonido
+C 0x6596 FFh: se acabo
+L 0x65A8 pasa_sonido_paso  Un byte: arriba el tono, abajo el volumen
+C 0x65B5 el ruido
+L 0x65C0 pasa_sonido_tono  El tono
+L 0x65C8 pasa_sonido_volumen  Registro 8
+L 0x65D2 escribe_musica  Escribe en el PSG, si el canal A no esta ocupado por un sonido
+L 0x65E1 escribe_musica_ya  Escribe
+D 0x65E8 0x66B8 t_curvas  Las curvas de volumen, 16 bytes cada una; la ultima se solapa con lo que sigue
+F 0x65E8 16
+D 0x66B8 0x78EF t_partituras  Las partituras de las trece musicas: por canal, la lista de trozos y los trozos
+D 0x78EF 0x793D t_musicas  Donde empieza cada canal de cada musica
+F 0x78EF 6
+D 0x793D 0x794A t_velocidad  La velocidad y el compas de cada musica
+D 0x794A 0x7A2C t_sonidos  Los veinte sonidos: ruido o tono, y un byte por paso
+D 0x7A2C 0x7A56 t_sonido_donde  Donde empieza cada uno
+F 0x7A2C 2
+L 0x7A56 copia_12  LDIR
+D 0x7A59 0x7A5C copia_atras_12  LDDR: no la llama nadie
+L 0x7A5C borra_ram_12  DE bytes desde HL con C
+D 0x7A69 0x7BC6 sobras_arranque_12  Restos: la cabecera de un cartucho y la misma biblioteca de arranque del banco 0, montada para otra direccion
+L 0x7BC6 calla_12  GICINI
+L 0x7BC9 escribe_psg_12  WRTPSG
+L 0x7BCC lee_psg_12  RDPSG
+D 0x7BCF 0x7C4D sobras_biblioteca_12  Lo que queda de esa biblioteca: no la llama nadie
+D 0x7C4D 0x8000 hueco_12  Ceros hasta el final del banco
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x6016 0xC000 musica que se pide
+C 0x601b 0xC001 sonido que se pide
+C 0x609f 0xC000 musica que se pide
+C 0x60a2 es cero?
+C 0x60a3 suena_misma: La misma
+C 0x60a9 0xC000 musica que se pide
+C 0x60ad suena_misma: La misma
+C 0x60b0 0xC000 musica que se pide
+C 0x60b3 empieza_musica: Empieza la musica A
+C 0x60b6 suena_tercio: Cada tres cuadros
+C 0x60b9 0xC008 cuadros hasta la nota siguiente
+C 0x60bd 0xC008 cuadros hasta la nota siguiente
+C 0x60c1 suena_tercio: Cada tres cuadros
+C 0x60c7 es cero?
+C 0x60c8 suena_compas: Cuanto dura la siguiente
+C 0x60cb pasa_nota: Una nota en los tres canales
+C 0x60ce 0xC013 nota del compas
+C 0x60d7 el indice, en 16 bits
+C 0x60d9 0xC00B el compas: ocho duraciones
+C 0x60de 0xC008 cuadros hasta la nota siguiente
+C 0x60e1 0xC009 cuenta de tres cuadros
+C 0x60e5 0xC009 cuenta de tres cuadros
+C 0x60ea suena_efecto: Los sonidos
+C 0x60ee 0xC009 cuenta de tres cuadros
+C 0x60f1 0xC001 sonido que se pide
+C 0x60f4 es cero?
+C 0x60f5 suena_efecto_sigue: Un paso cada tres cuadros
+C 0x60f8 0xC001 sonido que se pide
+C 0x60fb empieza_sonido: Empieza el sonido A
+C 0x60ff 0xC001 sonido que se pide
+C 0x6102 suena_volumen: El volumen y el vibrato de los tres canales
+C 0x6105 0xC009 cuenta de tres cuadros
+C 0x6108 es cero?
+C 0x6109 suena_volumen: El volumen y el vibrato de los tres canales
+C 0x610c 0xC004 sonido en marcha
+C 0x610f es cero?
+C 0x6110 suena_volumen: El volumen y el vibrato de los tres canales
+C 0x6113 pasa_sonido: Un paso del sonido
+C 0x6118 0xC045 canal
+C 0x611c 0xC015 fichas de los tres canales
+C 0x611f 0xC045 canal
+C 0x612f es cero?
+C 0x6130 suena_vibrato: Vibrato
+C 0x6134 0xC003 canal que suena
+C 0x613b BC = DE
+C 0x613d la palabra, en DE
+C 0x6144 HL = DE
+C 0x6149 suena_canal_volumen: Registros 8 a 10
+C 0x6159 suena_vibrato: Vibrato
+C 0x615d 0xC045 canal
+C 0x6164 escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x616d es cero?
+C 0x616e suena_canal_sigue: El siguiente
+C 0x6171 0xC045 canal
+C 0x617d 0xC014 cuenta del vibrato
+C 0x618b escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x6190 0xC045 canal
+C 0x619a suena_canal: Uno
+C 0x619d calla_12: GICINI
+C 0x61a4 escribe_psg_12: WRTPSG
+C 0x61a8 0xC004 sonido en marcha
+C 0x61ab 0xC001 sonido que se pide
+C 0x61ae 0xC00A musica que suena
+C 0x61b1 0xC000 musica que se pide
+C 0x61b4 0xC013 nota del compas
+C 0x61b7 0xC014 cuenta del vibrato
+C 0x61bf 0xC015 fichas de los tres canales
+C 0x61c2 borra_ram_12: DE bytes desde HL con C
+C 0x61c6 0xC046 ficha del canal
+C 0x61c9 0xC046 ficha del canal
+C 0x61cc BC = HL
+C 0x61ce HL = BC
+C 0x61d0 la palabra, en DE
+C 0x61dc 0xC049 bits 6 y 7 de la nota
+C 0x61e1 los seis bits bajos: de 0 a 63
+C 0x61e3 0xC04A nota
+C 0x61e7 era FFh?
+C 0x61eb devuelve 1
+C 0x61ee 0xC049 bits 6 y 7 de la nota
+C 0x61f6 0xC04A nota
+C 0x620b escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x6216 escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x621c lee_ruido: Un golpe de ruido, con su volumen
+C 0x6221 0xC002 el tono estaba en ruido
+C 0x6224 lee_nota_otra: Otro byte
+C 0x6227 0xC046 ficha del canal
+C 0x6239 la palabra, en BC
+C 0x6240 guarda BC
+C 0x6243 devuelve 0
+C 0x6247 lee_nota_otra: Otro byte
+C 0x624d el indice, en 16 bits
+C 0x624f x2
+C 0x6250 x4
+C 0x6252 x16
+C 0x6258 0xC046 ficha del canal
+C 0x6260 guarda DE
+C 0x6268 guarda DE
+C 0x626b lee_nota_otra: Otro byte
+C 0x6270 lee_tono: 0
+C 0x6273 0xC04A nota
+C 0x6278 lee_duracion_larga: 7Dh
+C 0x6282 lee_nota_otra: Otro byte
+C 0x6287 lee_silencio: 80h
+C 0x628a HL = BC
+C 0x628c la palabra, en DE
+C 0x629f 0xC049 bits 6 y 7 de la nota
+C 0x62a4 lee_nota_otra: Otro byte
+C 0x62b6 escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x62b9 devuelve 0
+C 0x62bc lee_nota_otra: Otro byte
+C 0x62c5 0xC048 canal
+C 0x62cc 0xC002 el tono estaba en ruido
+C 0x62cf es cero?
+C 0x62d0 lee_tono_a: Sin ruido
+C 0x62d5 lee_psg_12: RDPSG
+C 0x62dd escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x62e1 0xC002 el tono estaba en ruido
+C 0x62e4 lee_tono_pon: Su volumen y su periodo
+C 0x62e9 lee_psg_12: RDPSG
+C 0x62f3 escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x62fb la palabra, en BC
+C 0x6306 0xC048 canal
+C 0x6309 0xC048 canal
+C 0x630e escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x6311 0xC04A nota
+C 0x6316 x2: dos bytes por entrada
+C 0x631b la palabra, en DE
+C 0x631f 0xC048 canal
+C 0x6323 0xC048 canal
+C 0x6326 escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x632b 0xC048 canal
+C 0x632f escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x6341 la palabra, en BC
+C 0x6348 guarda BC
+C 0x634b devuelve 0
+C 0x634d 0xC04B ficha del canal
+C 0x6355 la palabra a la que apunta
+C 0x6358 en HL
+C 0x635b 0xC04B ficha del canal
+C 0x636f la palabra, en DE
+C 0x6378 guarda DE
+C 0x6382 devuelve 0
+C 0x6385 0xC04F canal
+C 0x6388 0xC015 fichas de los tres canales
+C 0x638b 0xC04D ficha del canal
+C 0x6391 0xC003 canal que suena
+C 0x6398 es FFh, el final?
+C 0x639c pasa_nota_lee: Se le ha acabado
+C 0x639f pasa_nota_sigue: El siguiente canal
+C 0x63a2 lee_nota: Lee la partitura de HL hasta una nota o un silencio
+C 0x63a5 que ha dicho?
+C 0x63a6 pasa_nota_sigue: El siguiente canal
+C 0x63a9 0xC04D ficha del canal
+C 0x63b2 es FFh, el final?
+C 0x63b3 era FFh?
+C 0x63b4 pasa_nota_trozo: Otro trozo
+C 0x63bb la palabra, en BC
+C 0x63c2 guarda BC
+C 0x63c9 BC = DE
+C 0x63d8 la palabra, en DE
+C 0x63db HL = BC
+C 0x63dd guarda DE
+C 0x63e0 pasa_nota_primera: La primera del trozo
+C 0x63f2 HL = DE
+C 0x63f4 sigue_trozo: El trozo siguiente
+C 0x63f7 0xC04F canal
+C 0x63fb pasa_nota_primera: La primera del trozo
+C 0x63fe era FFh?
+C 0x63ff pasa_nota_para: FEh
+C 0x6403 0xC00A musica que suena
+C 0x6406 0xC000 musica que se pide
+C 0x6409 pasa_nota_calla: Calla los tres
+C 0x640d 0xC00A musica que suena
+C 0x6414 escribe_musica: Escribe en el PSG, si el canal A no esta ocupado por un sonido
+C 0x641b escribe_psg_12: WRTPSG
+C 0x6422 escribe_psg_12: WRTPSG
+C 0x6426 0xC04D ficha del canal
+C 0x6429 lee_nota: Lee la partitura de HL hasta una nota o un silencio
+C 0x642c 0xC04F canal
+C 0x6430 0xC04F canal
+C 0x6433 0xC04D ficha del canal
+C 0x643a 0xC04D ficha del canal
+C 0x643d pasa_nota_canal: Uno
+C 0x6480 0xC050 musica
+C 0x6485 0xC002 el tono estaba en ruido
+C 0x6489 0xC00A musica que suena
+C 0x6491 0xC015 fichas de los tres canales
+C 0x6495 borra_ram_12: DE bytes desde HL con C
+C 0x6499 0xC015 fichas de los tres canales
+C 0x649c BC = HL
+C 0x64a0 empieza_velocidad: La velocidad
+C 0x64a3 HL = BC
+C 0x64a5 0xC051 ficha del canal
+C 0x64a9 el indice, en 16 bits
+C 0x64ab x2: dos bytes por entrada
+C 0x64ae 0xC050 musica
+C 0x64b3 el indice, en 16 bits
+C 0x64b5 x2: dos bytes por entrada
+C 0x64b6 BC = HL
+C 0x64b8 x2: dos bytes por entrada
+C 0x64bf la palabra, en DE
+C 0x64c2 0xC051 ficha del canal
+C 0x64c5 BC = HL
+C 0x64cb guarda DE
+C 0x64d2 guarda DE
+C 0x64f1 HL = BC
+C 0x64f5 sigue_trozo: El trozo siguiente
+C 0x64ff empieza_canal: Una por canal
+C 0x6505 el indice, en 16 bits
+C 0x6510 el indice, en 16 bits
+C 0x6512 x2
+C 0x6513 x4
+C 0x6514 x8
+C 0x6519 0xC00B el compas: ocho duraciones
+C 0x651f copia_12: LDIR
+C 0x6523 entre 2
+C 0x6524 entre 4
+C 0x6525 entre 8
+C 0x6526 entre 16
+C 0x652b 0xC008 cuadros hasta la nota siguiente
+C 0x6531 empieza_suena: La primera nota
+C 0x6535 el indice, en 16 bits
+C 0x6537 0xC00B el compas: ocho duraciones
+C 0x6541 empieza_compas: Se suman
+C 0x6544 pasa_nota: Una nota en los tres canales
+C 0x6548 0xC004 sonido en marcha
+C 0x654c el indice, en 16 bits
+C 0x654e x2: dos bytes por entrada
+C 0x6553 la palabra a la que apunta
+C 0x6556 en HL
+C 0x6557 0xC005 puntero al sonido
+C 0x655a 0xC005 puntero al sonido
+C 0x655e 0xC053 primer byte del sonido
+C 0x6563 empieza_sonido_tono: De tono, con su octava
+C 0x6568 0xC007 el sonido es de ruido
+C 0x656f escribe_psg_12: WRTPSG
+C 0x6572 empieza_sonido_ya: El primer paso
+C 0x6576 0xC007 el sonido es de ruido
+C 0x657d escribe_psg_12: WRTPSG
+C 0x6580 0xC053 primer byte del sonido
+C 0x6588 escribe_psg_12: WRTPSG
+C 0x658b pasa_sonido: Un paso del sonido
+C 0x658f 0xC005 puntero al sonido
+C 0x6593 0xC005 puntero al sonido
+C 0x6598 era FFh?
+C 0x6599 pasa_sonido_paso: Un byte
+C 0x659d 0xC004 sonido en marcha
+C 0x65a4 escribe_psg_12: WRTPSG
+C 0x65a8 0xC007 el sonido es de ruido
+C 0x65ae pasa_sonido_tono: El tono
+C 0x65b2 entre 2
+C 0x65b3 entre 4
+C 0x65b4 entre 8
+C 0x65ba escribe_psg_12: WRTPSG
+C 0x65bd pasa_sonido_volumen: Registro 8
+C 0x65c5 escribe_psg_12: WRTPSG
+C 0x65ce escribe_psg_12: WRTPSG
+C 0x65d2 0xC054 registro del PSG
+C 0x65d5 0xC003 canal que suena
+C 0x65d8 es cero?
+C 0x65d9 escribe_musica_ya: Escribe
+C 0x65dc 0xC004 sonido en marcha
+C 0x65df es cero?
+C 0x65e1 0xC054 registro del PSG
+C 0x65e4 escribe_psg_12: WRTPSG
+C 0x7a5f DE = HL
+C 0x7bc6 GICINI
+C 0x7bc9 WRTPSG
+C 0x7bcc RDPSG

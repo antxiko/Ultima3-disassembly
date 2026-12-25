@@ -1,0 +1,394 @@
+B 0xA000 ===== BANCO 18: la pelea y los hechizos =====
+D 0xA000 0xA004 t_rutinas_18  Las dos rutinas que se llaman desde fuera: la pelea y la orden de magia
+F 0xA000 2
+L 0xA004 pelea_entera  Una pelea, de principio a fin: 0 si se gana, 7 si mueren todos
+C 0xA00A a oscuras
+C 0xA013 guarda el juego de letras del sitio
+C 0xA01D el campo de batalla
+C 0xA02C los cuatro, en su sitio
+C 0xA032 que monstruo es
+C 0xA03C los enemigos
+C 0xA045 F2h: han aparecido
+C 0xA058 los turnos
+C 0xA061 un segundo y a oscuras
+C 0xA075 si no se ha ganado, se acabo
+C 0xA07B los personajes del mapa no dejan cofre
+L 0xA086 pelea_ganada  Se ha ganado
+C 0xA08E el suelo de los altares sigue ahi
+L 0xA09C pelea_ganada_pinta  Vuelve a pintar a los que quedan
+L 0xA09F pelea_ganada_fin  0
+L 0xA0A1 quita_vencido  Lo quita del mapa; si era un pirata, deja el barco
+C 0xA0AC 1Ch: los piratas
+C 0xA0C0 su barco, para el grupo
+L 0xA0D4 quita_vencido_barco  El barco, a la vista
+L 0xA0DB quita_vencido_otro  No era un barco
+C 0xA0E5 en Ambrosia, el que hace el tipo 0Fh se queda
+L 0xA0ED quita_vencido_ya  Fuera
+C 0xA104 los monstruos no enfadan a nadie
+C 0xA10A ni la gente del pueblo de Yew
+C 0xA10C los demas si: ahora les persiguen
+L 0xA111 quita_barcos  Quita el barco que hubiera
+L 0xA114 quita_barcos_otro  Otro
+L 0xA12D quita_barcos_sigue  El siguiente
+D 0xA131 0xA141 t_monstruos  Que monstruos salen de cada figura del mapa: el primero y cuantos mas
+F 0xA131 2
+L 0xA141 que_monstruo  El monstruo de la figura E93B
+C 0xA146 1Eh: el suelo de los altares, el 23h
+L 0xA14C que_monstruo_gente  La gente del mapa, desde el 1Eh
+L 0xA159 que_monstruo_azar  Los demas, al azar entre unos cuantos
+L 0xA171 repinta_gente  Vuelve a cargar los dibujos de los que habia en el mapa
+L 0xA174 repinta_gente_otro  Otro
+L 0xA1AC repinta_gente_sigue  El siguiente
+L 0xA1B0 pinta_campo  El campo de batalla: 9 x 12 casillas con un borde
+C 0xA1B9 la fila de casillas
+L 0xA1C0 pinta_campo_fila  Una fila
+L 0xA1C7 pinta_campo_casilla  Una casilla
+L 0xA1E3 pinta_campo_borde  El borde
+L 0xA1E5 pinta_campo_pon  La pone
+L 0xA202 pinta_campo_sigue  La siguiente
+L 0xA20A pinta_campo_fin  Y la ventana de estado
+L 0xA210 turnos  Los turnos de la pelea
+L 0xA233 turnos_grupo  Primero los cuatro
+L 0xA238 turnos_uno  Uno
+C 0xA247 lo que hace: 1, ha ganado; 4, escapa
+C 0xA254 2Ah: los ha vencido a todos
+L 0xA259 turnos_escapa  Se han ido
+L 0xA261 turnos_sigue  El siguiente
+L 0xA265 turnos_enemigos  Luego los enemigos, si el tiempo no esta parado
+L 0xA26F turnos_enemigo  Uno
+C 0xA286 han muerto todos
+L 0xA289 turnos_fin  Pasa un turno
+L 0xA296 turnos_otra  Otra ronda
+D 0xA29E 0xA2A7 t_dx_pelea  Lo que suma a la X cada rumbo
+D 0xA2A7 0xA2B0 t_dy_pelea  Y a la Y
+L 0xA2B0 pinta_enemigos  Los enemigos; los del suelo de los altares no se ven
+C 0xA2BE cada ocho turnos cambian de paso
+L 0xA2C6 pinta_enemigos_todos  Los ocho
+L 0xA2CB pinta_enemigo  Uno
+L 0xA305 pinta_enemigo_sitio  Donde esta
+L 0xA326 pinta_enemigo_sigue  El siguiente
+L 0xA32C golpe_dibujo  El dibujo del golpe, en X = A, Y = E: parpadea cuatro veces
+L 0xA33E golpe_parpadea  Una vez
+L 0xA35E carga_tiro  El dibujo del golpe o del tiro, en el hueco 8
+L 0xA36B pon_tiro  El tiro, en su sitio
+L 0xA379 quita_tiro  Fuera
+L 0xA387 turno_enemigo  Lo que hace un enemigo
+C 0xA391 lanza rayos, la mitad de las veces
+L 0xA3A2 enemigo_pega  Si tiene a alguien al lado, le pega
+L 0xA3B4 enemigo_dispara  Si dispara, la mitad de las veces
+L 0xA3CD enemigo_anda  Si no, se acerca
+L 0xA3D3 enemigo_fin  Medio segundo; 1 si no queda nadie
+L 0xA3E2 enemigo_fin_0  Quedan
+L 0xA3E4 acerca  Se acerca al mas cercano; si no puede, por el otro lado
+C 0xA3FC hay otro enemigo ahi
+L 0xA40E acerca_otro  Por el otro lado
+L 0xA41B acerca_lados  Iba arriba o abajo
+L 0xA421 acerca_arriba  Iba a los lados
+L 0xA424 acerca_prueba  Prueba
+L 0xA450 acerca_no  No puede
+L 0xA453 acerca_anda  Anda 16 puntos
+L 0xA455 acerca_punto  Un punto
+L 0xA492 acerca_punto_fin  Otro
+L 0xA49D pisa_enemigo  Si el enemigo puede pisar ahi: los del mar, solo agua
+L 0xA4B4 pisa_si  Puede
+L 0xA4B6 pisa_tierra  Los de tierra
+L 0xA4BE pisa_tierra_si  Puede
+L 0xA4C0 hacia_quien  Hacia donde ir para llegar al mas cercano del grupo
+C 0xA4CA de momento, lejisimos
+C 0xA529 la suma de los cuadrados
+L 0xA4EE hacia_quien_otro  Uno
+L 0xA535 hacia_quien_sigue  El siguiente
+L 0xA539 hacia_quien_ya  El mas cercano
+C 0xA56C el eje en que este mas lejos
+L 0xA576 hacia_x  E = 2: por el otro
+L 0xA57C hacia_x_ya  A los lados
+L 0xA58A hacia_derecha  A la derecha
+L 0xA58D hacia_x_fin  Ese
+L 0xA58F hacia_y  Arriba o abajo
+L 0xA59D hacia_abajo  Abajo
+L 0xA5A0 hacia_y_fin  Ese
+L 0xA5A2 cuadrado  A por A
+L 0xA5A7 absoluto  A sin signo
+L 0xA5B1 absoluto_ya  Positivo
+L 0xA5B3 rayo_enemigo  Un rayo que no falla, a uno al azar
+L 0xA5B4 rayo_enemigo_tira  Que este vivo
+L 0xA5DE pega_enemigo  Pega a DE: le da si un numero de 0 a la armadura mas 10 sale menor que 8
+C 0xA609 en Ambrosia
+C 0xA616 y en el castillo de Exodus, sin la armadura 7 no falla nunca
+L 0xA613 pega_enemigo_exodus  Lleva la 7?
+L 0xA61D pega_enemigo_tira  Tira
+L 0xA62C pega_enemigo_da  Le da
+L 0xA637 pega_enemigo_falla  Falla
+L 0xA642 dispara_enemigo  Un tiro en linea recta
+D 0xA665 0xA66B t_dano_sitio  Lo que se suma al dano por clase de sitio: 0 el mundo, 30 Ambrosia y los castillos (el de Exodus tambien), 10 los calabozos, 20 los pueblos
+L 0xA66B hiere_grupo  Le hace dano: 6 mas un numero de 0 al nivel mas la vida del monstruo entre 8; el doble si es de los grandes
+C 0xA6B0 el nivel
+C 0xA6D8 muerto
+L 0xA6E2 hiere_vivo  Sigue vivo
+C 0xA6EB 1: roba
+L 0xA6F7 hiere_veneno  2: envenena
+L 0xA705 hiere_fin  Y la ventana de estado
+L 0xA710 envenena  Una de cada cuatro veces
+L 0xA730 roba  Le quita un arma o una armadura que no lleve puesta: 15 de cada 16 veces
+C 0xA744 un arma o una armadura
+L 0xA75C roba_arma  Un arma
+L 0xA773 roba_armadura  Una armadura
+C 0xA779 15 de cada 16
+L 0xA77F roba_armadura_si  Le quita una
+L 0xA794 roba_armadura_cual  Cual
+L 0xA7A8 roba_avisa  D7h: le han robado algo
+L 0xA7BA quita_una  Deja a cero una de las que tenga, menos la que lleva
+L 0xA7C6 quita_una_tira  Busca
+L 0xA7F3 muere_en_pelea  Muerto: fuera de la pantalla
+D 0xA804 0xA80D t_ocho_x  Las ocho casillas de alrededor, en X
+D 0xA80D 0xA816 t_ocho_y  Y en Y
+L 0xA816 alguien_al_lado  Quien del grupo esta al lado de este enemigo; 0, nadie
+L 0xA81B alguien_al_lado_otro  Una de las ocho
+L 0xA876 alguien_al_lado_no  Nadie
+D 0xA87A 0xA880 t_en_pelea  Pelear, magia y objeto
+F 0xA87A 2
+L 0xA880 turno_personaje  El turno de uno: andar, pasar o el menu
+C 0xA89A se le marca en blanco
+L 0xA89D personaje_suelta  Que suelte los botones
+L 0xA8B2 personaje_espera  Espera
+C 0xA8C9 hacia donde
+C 0xA8D3 da un paso
+L 0xA8DD personaje_pasa  El segundo boton: pasa
+L 0xA8E7 personaje_menu  El primero: el menu
+C 0xA8EE 21h: pelear, magia, objeto
+L 0xA92A personaje_vuelve  Vuelve de lo que haya hecho
+L 0xA932 personaje_ventana  Si no era magia, la ventana de estado
+L 0xA941 personaje_quieto  No ha hecho nada
+L 0xA947 personaje_fin  Fin del turno
+C 0xA963 1 si no quedan enemigos
+L 0xA970 personaje_gana  Quedan
+D 0xA97B 0xA99B t_armas_pelea  Las 16 armas: lo que suman al dano y si alcanzan lejos
+F 0xA97B 2
+L 0xA99B pelea_objeto  Usa un objeto
+L 0xA9A9 pelea_magia  Hace un hechizo
+L 0xA9B5 pelea_vuelve  Vuelve a la pantalla de la pelea
+L 0xA9BF pelea_ataca  Ataca con el arma que lleva
+C 0xA9CB en el castillo de Exodus solo vale el Tenno Tsurugi
+C 0xA9D7 F5h: no se puede usar
+L 0xA9E0 ataca_si  Hacia donde
+C 0xAA1F el arma
+C 0xAA38 la daga se tira si no hay nadie al lado
+L 0xAA50 ataca_lejos  De lejos o de cerca
+L 0xAA61 ataca_cerca  De cerca
+L 0xAA64 ataca_da  Si hay alguien
+L 0xAA8B ataca_hiere  Le da
+L 0xAA9D ataca_daga  La daga tirada se pierde
+C 0xAABA y si era la ultima, se queda sin arma
+L 0xAABC ataca_fin  Medio segundo
+L 0xAAC2 hacia_donde  Pide un rumbo: FFh si se deja
+C 0xAAD8 26h: hacia donde?
+L 0xAAC3 hacia_donde_suelta  Que suelte los botones
+L 0xAAE3 hacia_donde_espera  Espera
+L 0xAAED hacia_donde_mira  El rumbo
+L 0xAAF8 dano_personaje  Lo que hace un golpe: (5 a 15) por la fuerza entre 10, mas el arma; la mitad a los grandes
+C 0xAB09 la fuerza
+C 0xAB16 entre 10
+C 0xAB1C mas lo del arma
+L 0xAB28 pasa_cuadro  Un cuadro de la pelea
+L 0xAB32 pasa_cuadro_ya  Las letras que se mueven
+L 0xAB3F hiere_enemigo  Quita C de vida al enemigo HL; si muere, su experiencia va para DE
+C 0xAB62 1Eh: al rey no se le hiere
+L 0xAB6F enemigo_muere  Muere
+C 0xABA4 su experiencia
+L 0xABBF enemigo_vive  Aguanta
+L 0xABDE da_cerca  El enemigo de la casilla de delante
+C 0xABF1 2: no hay nadie
+L 0xABF5 acierta  La mitad de las veces; si no, cuando un numero de 0 a 98 no llega a la destreza
+L 0xAC0C acierta_si  Si
+L 0xAC0F acierta_no  No
+L 0xAC11 tiro  Un tiro en linea recta desde HL: a quien da de la lista DE, o 0
+L 0xAC35 tiro_casilla  Otra casilla
+L 0xAC36 tiro_paso  Cuatro puntos
+L 0xAC80 tiro_mira  Si se puede pasar
+L 0xACB1 tiro_da  Si da a alguien
+L 0xACD5 anda_personaje  Da un paso en la pelea, si puede
+L 0xACFA anda_no  2Ch: por ahi no
+L 0xAD07 anda_si  16 puntos
+L 0xAD09 anda_punto  Un punto
+L 0xAD46 pisa  Que hay delante: 0 se pisa, 1 el borde, 2 agua
+L 0xAD87 pisa_en  Que hay en X = A, Y = E del campo
+L 0xAD97 pisa_borde  El borde
+L 0xAD9A pisa_casilla  La casilla
+L 0xADB6 pisa_no  El bit 7
+L 0xADBA pinta_cuatro  Los cuatro, en la pantalla
+L 0xADD3 pinta_del_grupo  Uno
+L 0xAE01 choca_delante  Quien de la lista DE esta en la casilla de delante de HL
+L 0xAE46 choca  Quien de la lista DE toca el cuadro X = C; el tamano, en la pila
+L 0xAE4D choca_otro  Uno
+L 0xAE61 choca_mismo  El mismo no
+L 0xAE73 choca_chico  15 puntos
+L 0xAE76 choca_grande  Los grandes, 31
+L 0xAE89 choca_margen  Con el de los grandes
+L 0xAE8F choca_margen_chico  30
+L 0xAE92 choca_mide  La distancia en X y en Y
+L 0xAEB8 choca_sigue  El siguiente
+L 0xAEC0 choca_nadie  Nadie
+D 0xAEC4 0xAF0A t_puestos  Donde empieza cada uno en cada campo de batalla, siete bytes por campo: cuatro X y tres Y (la ultima se solapa)
+F 0xAEC4 7
+L 0xAF0A coloca_cuatro  Los cuatro, en los puestos del campo A
+L 0xAF31 coloca_cuatro_uno  Uno
+L 0xAF66 coloca_cuatro_vivo  Vivo
+L 0xAFAA coloca_cuatro_mira  Mirando arriba
+D 0xAFCD 0xB00D t_formaciones  Las cuatro formaciones de los enemigos: ocho X y ocho Y cada una
+F 0xAFCD 8
+D 0xB00D 0xB0F8 t_monstruo  Los 47 monstruos, cinco bytes: vida, grande, lanza rayos, que mas hace (1 roba, 2 envenena, 3 dispara) y experiencia
+F 0xB00D 5
+D 0xB0F8 0xB139 t_monstruo_sobra  Trece fichas mas, todas iguales, sin nombre en la lista del banco 0F
+F 0xB0F8 5
+L 0xB139 coloca_enemigos  Prepara los enemigos: el monstruo E en el campo A
+C 0xB16B los grandes, en la formacion 3
+C 0xB187 lo que hace
+C 0xB193 el banco 1Eh en adelante, la gente: uno solo
+L 0xB170 coloca_formacion  La del campo
+L 0xB175 coloca_formacion_ya  Su direccion
+L 0xB1AB coloca_grandes  Los grandes, dos
+L 0xB1B8 coloca_chicos  Los pequenos, ocho
+L 0xB1BB coloca_cuantos  Los soldados y el suelo, ocho tambien
+L 0xB1D3 coloca_seguro  Y no falta ninguno
+L 0xB1D8 coloca_no_seguro  Los demas
+L 0xB1D9 coloca_seguro_ya  Lo apunta
+L 0xB1E2 coloca_todos  Uno a uno
+L 0xB1E6 coloca_enemigo  Cada uno sale 71 de cada 101 veces
+L 0xB203 coloca_enemigo_si  Sale
+C 0xB254 el dano: la vida entre 8
+C 0xB267 la experiencia
+L 0xB27E coloca_enemigo_sigue  El siguiente
+L 0xB289 coloca_enemigos_fin  Que salga al menos uno
+L 0xB29B que_campo  Que campo de batalla toca, segun lo que pisan los dos
+C 0xB2A3 4: el calabozo
+C 0xB2BA el grupo, en el agua
+L 0xB2A6 que_campo_mapa  Fuera
+L 0xB2C8 que_campo_barco  En barco contra tierra
+L 0xB2D6 que_campo_piratas  Contra los piratas
+L 0xB2D9 que_campo_fin_1  Ese
+L 0xB2DB que_campo_tierra  En tierra
+L 0xB2F1 que_campo_playa_piratas  Contra los piratas, desde la playa
+L 0xB2F4 que_campo_fin_2  Ese
+L 0xB2F6 que_campo_hierba  La hierba
+L 0xB2FD que_campo_monte  El monte
+L 0xB305 que_campo_bosque  El bosque
+L 0xB30E que_campo_suelo  El suelo 9
+L 0xB317 que_campo_otro  Lo demas
+L 0xB31A avisa  El mensaje A en la ventana de la pelea
+L 0xB325 copia_campo  Pasa el campo a la pagina 2, con los personajes, para escribir encima
+L 0xB33E copia_campo_fila  Una fila
+L 0xB34C copia_campo_letra  Una letra
+L 0xB3D4 copia_campo_resto  Lo que queda
+L 0xB46E copia_campo_fin  Y la ensena
+L 0xB474 orden_magia  La orden de magia: quien la hace
+L 0xB480 orden_magia_quien  Ese
+D 0xB494 0xB4D4 t_hechizos  Los 32 hechizos: 16 de fe (ほうりき) y 16 de magia (まりょく)
+F 0xB494 2
+D 0xB4D4 0xB4DF t_que_magia  Que sabe cada oficio: 0 nada, 1 fe, 2 magia, 3 las dos
+L 0xB4DF hechizo  Elige un hechizo, lo paga y lo hace
+C 0xB4EA no sabe
+C 0xB500 25h: no puede hacer magia
+L 0xB500 hechizo_no  No puede
+L 0xB508 hechizo_cual  Los que saben las dos eligen
+C 0xB515 19h: fe o magia
+L 0xB529 hechizo_lista  Los que puede: uno por cada cinco puntos de magia
+C 0xB53A 16 como mucho
+L 0xB53F hechizo_elige  La lista
+L 0xB54F hechizo_vale  Si vale en este sitio: 0 no, 1 no y lo pierde, 2 si
+C 0xB561 cinco puntos por el numero del hechizo
+L 0xB570 hechizo_nada  17h: no ha hecho nada
+L 0xB578 hechizo_hace  Lo hace
+L 0xB593 hechizo_vuelve  FEh: se ha dejado
+L 0xB59B hechizo_paga  Lo paga
+C 0xB5B2 FFh: ha fallado
+L 0xB5BA hechizo_otra_vez  80h: el hechizo que deja hacer uno de fe
+L 0xB5C2 lista_hechizos  La lista, de ocho en ocho: A que magia, E cuantos
+L 0xB5D3 lista_hechizos_1  Una pagina
+L 0xB5D4 lista_hechizos_ya  La apunta
+L 0xB5DB lista_pagina  Pinta la pagina
+L 0xB5E8 lista_pagina_1  La primera
+L 0xB5F2 lista_pagina_pon  La ventana
+L 0xB612 lista_linea  Una linea
+L 0xB635 lista_elige  Elige
+L 0xB637 lista_elige_otra  Otra vez
+L 0xB67A lista_deja  Se deja
+L 0xB682 lista_cambia  Cambia de pagina
+L 0xB695 lista_misma  La misma
+D 0xB699 0xB799 t_donde_vale  Donde vale cada hechizo: 32 filas de ocho sitios (mundo, barco, pueblo, castillo, calabozo, Ambrosia, Exodus y pelea)
+F 0xB699 8
+L 0xB799 hechizo_donde  Si el hechizo A vale aqui
+C 0xB7BA en la pelea, la ultima columna
+L 0xB7C4 hechizo_donde_fin  0, 1 o 2
+L 0xB7C6 fe_0  0: contra esqueletos y ghouls, la mitad de las veces
+L 0xB7DC fe_0_no  No son esos
+L 0xB7DF fe_0_si  A todos
+L 0xB7EC fe_1  1: abre un cofre sin caer en la trampa, tres de cada cuatro veces
+L 0xB805 fe_1_abre  Hay uno?
+L 0xB816 fe_1_no  0Fh: ahi no hay nada
+L 0xB81C fe_1_fin  Hecho
+L 0xB81E fe_2  2: cura de 20 a 50
+L 0xB826 fe_3  3: luz, 70 pasos
+L 0xB82A fe_4  4: sube un piso
+L 0xB82E fe_5  5: baja un piso
+L 0xB832 fe_6  6: lleva a otro sitio del mismo piso
+L 0xB842 fe_7  7: quita el veneno y el catarro
+L 0xB84F fe_7_a  A quien
+L 0xB876 fe_7_cura  Le cura
+L 0xB881 fe_8  8: sale del calabozo
+L 0xB88E fe_9  9: mucha luz, 230 pasos
+L 0xB892 fe_10  10: cura de 50 a 120
+L 0xB89A fe_11  11: el mapa, como con una gema
+L 0xB8A4 fe_12  12: 255 de dano a uno
+L 0xB8A8 fe_13  13: devuelve la vida, tres de cada cuatro veces; si no, a cenizas
+L 0xB8B4 fe_13_a  A quien
+L 0xB8DA fe_13_tira  Prueba
+L 0xB8F2 fe_13_cenizas  A cenizas
+L 0xB8FE fe_13_fin  Hecho
+L 0xB900 fe_14  14: 255 de dano a tres de cada cuatro, y tiembla la tierra
+L 0xB904 fe_15  15: devuelve la vida a unas cenizas
+L 0xB910 fe_15_a  A quien
+L 0xB936 fe_15_si  Vuelve
+L 0xB941 conjuro_0  0: contra orcos y goblins, la mitad de las veces
+L 0xB955 conjuro_0_no  No son esos
+L 0xB958 conjuro_0_si  A todos
+L 0xB965 conjuro_1  1: de 16 a 64 de dano a uno
+L 0xB974 conjuro_2  2: luz, 70 pasos
+L 0xB97F conjuro_3  3: baja un piso
+L 0xB98A conjuro_3_baja  Al azar en el de abajo
+L 0xB99E conjuro_4  4: sube un piso
+L 0xB9A9 conjuro_4_sube  Al azar en el de arriba
+L 0xB9BD conjuro_5  5: 75 de dano a uno
+L 0xB9C4 conjuro_6  6: lleva a otro sitio del mundo
+L 0xB9CC conjuro_7  7: el doble de la inteligencia de dano a uno
+L 0xB9DA conjuro_8  8: mucha luz, 230 pasos
+L 0xB9E5 conjuro_9  9: deja hacer un hechizo de fe
+L 0xB9ED conjuro_10  10: 75 de dano a tres de cada cuatro
+L 0xB9FA conjuro_11  11: 255 de dano a uno
+L 0xBA01 conjuro_12  12: para el tiempo
+L 0xBA0D conjuro_13  13: el doble de la inteligencia a tres de cada cuatro
+L 0xBA21 conjuro_14  14: a todos les deja con menos de seis puntos de vida
+L 0xBA2E conjuro_15  15: 255 de dano a tres de cada cuatro, y tiembla la tierra
+L 0xBA47 cura_con  Cura a uno: A mas un numero de 0 a E
+L 0xBA59 cura_con_a  A quien
+L 0xBA89 efecto  El sonido y el destello de un hechizo, flojo o fuerte
+L 0xBA93 efecto_flojo  El 6
+L 0xBA96 efecto_suena  Suena
+L 0xBAA6 efecto_2  Dos destellos
+L 0xBAA9 efecto_destella  Destella
+L 0xBAAE a_todos  Dano a todos los enemigos: E la probabilidad sobre 99 y C el dano (0, quitarles casi todo)
+L 0xBAD4 a_todos_empieza  El efecto
+L 0xBAE0 a_todos_vuelta  Vuelve a empezar por el primero
+L 0xBAE3 a_todos_otro  Uno
+C 0xBB03 el bit 7: a este ya le ha tocado
+L 0xBB25 a_todos_casi  Le deja cinco
+L 0xBB2B a_todos_da  Le da
+L 0xBB34 a_todos_sigue  Mira hasta ocho en total
+L 0xBB42 a_uno  E de dano al primero que haya en linea recta
+C 0xBB6B pide el rumbo
+L 0xBB95 a_uno_flojo  El efecto flojo
+L 0xBB96 a_uno_efecto  El efecto
+L 0xBBA6 a_uno_chico  El tiro pequeno
+L 0xBBA7 a_uno_tira  Tira
+L 0xBBC1 a_uno_fin  Medio segundo
+L 0xBBC7 piso_al_azar  Un sitio libre al azar en este piso
+D 0xBBE3 0xC000 hueco_18  Ceros hasta el final del banco

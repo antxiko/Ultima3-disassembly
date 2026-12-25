@@ -1,0 +1,4 @@
+B 0xA000 ===== BANCO 11, en 0xA000: el resto de la portada =====
+D 0xA000 0xBD50 portada_2  Y la segunda
+D 0xBD50 0xC000 hueco_11  Ceros
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

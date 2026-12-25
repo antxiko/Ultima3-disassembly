@@ -1,0 +1,2332 @@
+B 0xA000 ===== BANCO 1A: las ordenes (hablar, tiendas, cofres, objetos, dinero, rezar...) y el final =====
+D 0xA000 0xA020 t_rutinas_1A  Las dieciseis rutinas que se llaman desde fuera: una por orden del menu, y usar un objeto en la pelea
+F 0xA000 2
+L 0xA020 orden_nada  No hace nada
+D 0xA022 0xA034 t_dx_dy_1A  Lo que suma cada rumbo a la X y a la Y. No la lee nadie: cada fichero de C lleva la suya
+L 0xA034 orden_atacar  Atacar al de delante
+L 0xA03E orden_atacar_si  8: pelea
+L 0xA044 orden_escalera  Subir o bajar: solo en los calabozos
+L 0xA051 orden_escalera_no  11h: no hay escalera
+L 0xA059 usa_escalera  La escalera de la casilla: 3 sube, 4 baja, 5 las dos cosas
+L 0xA06F usa_escalera_si  Hay
+C 0xA082 35h: subir o bajar
+L 0xA094 usa_escalera_sube  Sube
+L 0xA097 usa_escalera_ya  La que sea
+L 0xA098 usa_escalera_cual  3, sube
+C 0xA0AC del primer piso se sale a la calle
+L 0xA0AF usa_escalera_arriba  Un piso arriba
+L 0xA0B8 usa_escalera_baja  4, baja
+L 0xA0C7 usa_escalera_fin  6: ha cambiado de piso
+D 0xA0CA 0xA0E6 t_oficio_gente  Lo que hace cada codigo de F0h a FDh: adivino, medico, armas, armaduras, comida, taberna, objetos, caballos, guardar, iglesia, casino, templo, Lord British y Noriko
+F 0xA0CA 2
+L 0xA0E6 orden_hablar  Hablar con el de delante
+L 0xA0F3 hablar_si  Su frase
+C 0xA105 F0h en adelante: tiene un oficio
+C 0xA112 dos bytes por oficio
+L 0xA123 hablar_vuelve  Vuelve del oficio
+L 0xA126 hablar_dice  Dice la frase
+C 0xA131 F7h: pregunta si o no
+C 0xA149 si, la frase siguiente; no, la otra
+L 0xA141 hablar_que_si  Si: la siguiente
+L 0xA144 hablar_sigue  La frase que toque
+L 0xA14F hablar_segunda  Es la segunda vez seguida que se habla con el?
+L 0xA15D hablar_segunda_2  Compara lo alto
+C 0xA168 A0h: la segunda frase ensena a sobornar
+L 0xA173 hablar_reza  E4h: ensena a rezar
+L 0xA183 hablar_apunta  Con quien se ha hablado
+L 0xA194 hablar_fin  0
+L 0xA196 noriko  Hidaka Noriko pregunta si se ha comprado su disco, con su musica
+C 0xA19E 6Fh
+C 0xA1BD si se dice que no y luego que si, no se lo cree
+L 0xA19C noriko_otra  Lo pregunta hasta que se diga que si
+L 0xA1BA noriko_a_la_primera  A la primera
+L 0xA1BD noriko_dice  Lo que contesta
+L 0xA1C3 noriko_no  No
+L 0xA1C8 noriko_insiste  Otra vez
+L 0xA1CD si_o_no  Menu de si y no: 0, si
+L 0xA1E0 pregunta  Dice A y pregunta; si no, contesta E
+L 0xA205 pregunta_fin  Lo que ha elegido
+L 0xA207 orden_soborno  Sobornar con 100 monedas al de delante: si es un guardia, se va
+L 0xA211 soborno_quien  Quien paga
+L 0xA22C soborno_no  No puede
+L 0xA22E soborno_paga  Paga
+C 0xA243 0Eh: un guardia
+L 0xA24D soborno_fin  0
+L 0xA24F orden_caballo  Montar o bajar del caballo
+L 0xA25E caballo_si  Los hay
+C 0xA274 embarcados, no
+L 0xA277 caballo_pie  A pie
+L 0xA27A caballo_paso  Dos o tres cuadros por paso
+C 0xA28F 61h monta, 62h baja
+L 0xA297 orden_orden  Cambiar el orden de dos del grupo
+C 0xA2B8 65 bytes en la pila, con 33 `push bc`
+C 0xA2F7 guarda el primero
+C 0xA31C el segundo, en su sitio
+C 0xA33C y el guardado
+C 0xA361 los numeros de personaje
+C 0xA3A0 y los oficios con que se pintan
+C 0xA3C9 se pintan otra vez
+L 0xA2CF orden_no  Se deja
+L 0xA2D3 orden_cambia  Los dos
+L 0xA3CD orden_fin  Suelta los 65 bytes
+D 0xA3D3 0xA3E1 t_vende_armas  A como se venden las armas, de la 1 a la 7
+D 0xA3E1 0xA3ED t_vende_armaduras  Las armaduras, de la 1 a la 6
+D 0xA3ED 0xA3F3 t_vende_comida  La comida: 10, 50 y 100
+D 0xA3F3 0xA401 t_vende_armas_dawn  Las armas de Dawn, de la 8 a la 14
+D 0xA401 0xA40B t_vende_objetos  Los objetos: velas, llave, gema, arena y tienda
+D 0xA40B 0xA419 t_compra_armas  A como las compran: armas
+D 0xA419 0xA425 t_compra_armaduras  Armaduras
+D 0xA425 0xA433 t_compra_armas_dawn  Y armas de Dawn
+F 0xA3D3 2
+F 0xA3E1 2
+F 0xA3ED 2
+F 0xA3F3 2
+F 0xA401 2
+F 0xA40B 2
+F 0xA419 2
+F 0xA425 2
+D 0xA433 0xA488 t_tiendas  Las cinco tiendas, 16 bytes: saludo, si compra, ventana, lista, opciones, precios, rutina, y lo de vender
+F 0xA433 16
+L 0xA488 tienda  Una tienda: armas, armaduras, comida u objetos
+C 0xA490 en Dawn, las armas son otras
+C 0xA4B3 el saludo
+L 0xA49D tienda_ficha  Su ficha
+L 0xA4B9 tienda_que  Comprar o vender
+L 0xA4CE tienda_quien  Quien
+L 0xA4D8 tienda_vende  Vende?
+L 0xA4F2 tienda_lista  La lista de lo que hay
+C 0xA53F si no lo puede usar, avisa
+L 0xA54B tienda_precio  El precio
+C 0xA57C le llega?
+C 0xA587 la rutina que se lo da
+L 0xA59F tienda_vuelve  84h: no le cabe
+L 0xA5AD tienda_cobra  Cobra
+L 0xA5BA tienda_mas  85h: algo mas?
+L 0xA5CE tienda_puede  Mira si el oficio puede con eso
+L 0xA5DB tienda_puede_1  Las armas de la 1
+L 0xA5DE tienda_puede_ya  Cual es
+L 0xA602 tienda_puede_arma  Un arma
+L 0xA61A tienda_puede_no  83h: no la puede llevar; aun asi, la quiere?
+L 0xA622 tienda_compra  La tienda compra lo que lleva
+L 0xA636 tienda_compra_arma  Un arma
+L 0xA637 tienda_compra_que  Que vende
+C 0xA63D EDh: la que lleva puesta no
+L 0xA648 tienda_compra_mira  Si es de las que quieren aqui
+L 0xA65A tienda_compra_no  F1h: aqui no la quieren
+L 0xA663 tienda_compra_precio  Cuanto dan
+C 0xA689 D6h
+L 0xA690 tienda_compra_paga  Se la quita y paga
+L 0xA6A3 tienda_compra_quita  La rutina de quitar armas
+L 0xA6A6 tienda_compra_va  A ella
+L 0xA6AE tienda_compra_vuelve  Le da el dinero
+L 0xA6B8 da_arma  Le da un arma
+L 0xA6BE da_arma_dawn  Las de Dawn son de la 8 en adelante
+L 0xA6CA da_armadura  Una armadura
+L 0xA6D0 da_objeto  Un objeto: las velas, de cinco en cinco
+L 0xA6DB da_objeto_uno  Uno
+L 0xA6DE da_objeto_ya  Se lo da
+L 0xA6E3 da_otro_objeto  Uno solo
+L 0xA6E9 quita_arma  Le quita un arma
+L 0xA6EF quita_arma_dawn  De las de Dawn
+L 0xA6FB quita_armadura  Una armadura
+L 0xA701 quita_objeto  Un objeto
+D 0xA707 0xA70D t_raciones  Las raciones que se compran: 10, 50 y 100
+F 0xA707 2
+L 0xA70D da_comida  Le da comida
+L 0xA72D suma_arma  Suma C a su cuenta del arma E: 1 si no puede
+C 0xA750 no mas de nueve clases
+C 0xA766 ni mas de 99
+L 0xA75E suma_arma_mira  Hasta 99
+L 0xA76B suma_arma_no  No puede
+L 0xA76E suma_arma_si  Hecho
+L 0xA773 suma_armadura  Lo mismo con una armadura
+L 0xA793 suma_armadura_si  Hecho
+L 0xA798 suma_objeto  Y con un objeto
+L 0xA7B8 suma_objeto_si  Hecho
+L 0xA7BD compra_o_vende  80h: comprar o vender
+D 0xA7D1 0xA7E1 t_rumores  Lo que se cuenta en la taberna de cada pueblo
+L 0xA7E1 taberna  La taberna: diez monedas el vaso
+C 0xA7E3 88h
+C 0xA813 el tercero y el quinto cuentan algo; el cuarto, que ya son bastantes
+L 0xA7EE taberna_otro  Otro vaso
+L 0xA82A taberna_quinto  El tercero y el quinto: el rumor
+C 0xA835 en el lugar 4 y en el 0Fh hablan del casino
+L 0xA840 taberna_casino  7Fh
+L 0xA849 taberna_rumor  El de ese pueblo
+L 0xA858 taberna_echa  Y despues del quinto, se acabo
+L 0xA865 taberna_mas  82h: otro?
+D 0xA871 0xA877 t_apuestas  10, 50 y 100
+D 0xA877 0xA87D t_manos  Las seis manos que van pasando: piedra, tijeras, papel, papel, tijeras y piedra
+F 0xA871 2
+L 0xA87D casino  Piedra, papel o tijeras
+C 0xA88F cuanto
+C 0xA8B6 le llega?
+L 0xA8BE casino_mano  Que saca
+C 0xA8DD de 18 a 23 pasos
+L 0xA8E1 casino_gira  Las manos van pasando
+L 0xA903 casino_espera  Un rato
+L 0xA910 casino_gira_sigue  Otra
+L 0xA916 casino_mira  Empate: otra vez
+L 0xA928 casino_gana  Gana la que va detras de la otra
+L 0xA93C casino_pierde  Pierde
+L 0xA93D casino_paga  Cobra o paga
+L 0xA948 casino_resta  Paga
+L 0xA952 casino_fin  9Dh gana, 9Eh pierde
+D 0xA965 0xA96F t_adivino  Lo que cobra el adivino: 100, 300, 500, 700 y 900
+F 0xA965 2
+L 0xA96F adivino  El adivino: cuanto mas se paga, otra pista
+C 0xA987 cuanto
+L 0xA9D1 adivino_otro  En los demas sitios
+L 0xA9D2 adivino_dice  C0h a C9h: segun el precio, y si es el de Dawn
+L 0xA9E6 establo  Cuatro caballos, por 800
+C 0xA9F9 ya los tienen
+L 0xA9FD establo_paga  Quien paga
+D 0xAA25 0xAA29 t_templo_dice  Lo que dice cada templo
+D 0xAA29 0xAA2D t_templo_da  El atributo que sube: destreza, sabiduria, inteligencia y fuerza
+L 0xAA2D templo  Un templo de Ambrosia: cien monedas, un punto
+L 0xAA4B templo_paga  Cobra
+C 0xAA63 el que toque
+C 0xAA81 A0h: otras cien?
+L 0xAA86 lord_british  Lord British sube de nivel
+C 0xAAC2 cien puntos por nivel
+C 0xAAD6 CAh: todavia no
+L 0xAADD british_puede  Le llega
+C 0xAAE5 25 es el ultimo
+L 0xAAEC british_sello  Del 5 no se pasa sin la marca del rey
+C 0xAAF9 bit 3
+L 0xAB05 british_sube  Sube: la experiencia entre cien, mas uno
+L 0xAB3A british_tope  Hasta 25
+L 0xAB44 british_pon  Su nivel, y la vida: cien por nivel y cincuenta mas
+D 0xAB71 0xAB78 t_medico  Que hace cada opcion, en los dos medicos
+D 0xAB78 0xAB80 t_medico_precio  100, 100, 200 y 500
+D 0xAB80 0xAB88 t_medico_hace  Quitar el veneno, el catarro, curar y resucitar
+F 0xAB78 2
+F 0xAB80 2
+L 0xAB88 medico  Un medico; los de los lugares 3 y 0Fh hacen mas cosas
+L 0xAB98 medico_otro  Ese
+L 0xAB9D medico_normal  Los demas
+L 0xAB9E medico_menu  6Ah: que hace falta
+C 0xABDA 4: dar sangre
+C 0xABFD sin cien de vida, no
+L 0xAC04 medico_sangre  Cien de vida por treinta monedas
+L 0xAC3F medico_cura  Quien paga
+L 0xAC76 medico_a_todos  Para resucitar, vale un muerto
+L 0xAC77 medico_a_quien  A quien
+L 0xACAA medico_vuelve  75h: no le hacia falta
+L 0xACB7 medico_cobra  Cobra
+L 0xACD5 medico_resucita  Resucita: 13 de cada 100 veces, a cenizas
+L 0xACE4 medico_resucita_si  Esta muerto
+L 0xAD0A medico_resucita_vive  Vive
+L 0xAD17 medico_veneno  Quita el veneno
+L 0xAD25 medico_veneno_si  Lo tenia
+L 0xAD2D medico_catarro  Quita el catarro
+L 0xAD3C medico_catarro_si  Lo tenia
+L 0xAD44 iglesia  La iglesia: confesarse, o devolver un alma por 900
+L 0xAD6B iglesia_alma  A un muerto o a unas cenizas
+L 0xADB1 iglesia_alma_si  Vuelve
+L 0xADC6 guarda  Guarda la partida
+L 0xADDE guarda_sram  Los 41 bytes y los cuatro personajes, a la SRAM
+L 0xADE8 guarda_personajes  Uno
+L 0xAE11 le_llega  Si el personaje A tiene DE monedas
+L 0xAE2C le_llega_no  68h: no le llega
+L 0xAE34 con_quien  La ficha de quien hay delante, si es gente
+C 0xAE44 los monstruos no hablan
+C 0xAE4E ni los barcos
+L 0xAE53 con_quien_nadie  Nadie
+L 0xAE5D con_quien_si  Ese
+L 0xAE5F a_quien_ataca  La de quien hay delante, monstruos tambien
+L 0xAE6E a_quien_ataca_no  Nadie
+L 0xAE78 delante  Quien hay delante del grupo
+L 0xAE88 figura_delante  Que figura es, o FFh
+L 0xAE93 figura_delante_no  Nadie
+D 0xAE96 0xAE9F t_dx_1A  Lo que suma cada rumbo a la X
+D 0xAE9F 0xAEA8 t_dy_1A  Y a la Y
+L 0xAEA8 orden_objeto  Usar un objeto: quien
+L 0xAEB4 orden_objeto_quien  Ese
+D 0xAEC8 0xAEDA t_usa_objeto  Lo que hace cada uno de los nueve
+F 0xAEC8 2
+L 0xAEDA usa_objeto  Elige uno de los que lleva y lo usa
+C 0xAF0C no lleva nada
+L 0xAF07 usa_objeto_nada  30h
+L 0xAF11 usa_objeto_vale  Si vale aqui
+L 0xAF20 usa_objeto_gasta  Los cinco primeros y el iman se gastan
+L 0xAF30 usa_objeto_quita  Uno menos
+L 0xAF37 usa_objeto_hace  Lo usa
+L 0xAF4D usa_objeto_fin  Hecho
+L 0xAF4E usa_vela  Vela: 230 pasos de luz
+L 0xAF55 usa_gema  Gema: el mapa
+L 0xAF5A usa_tienda  Tienda de campana: 100 de vida a los cuatro
+L 0xAF86 usa_llave  Llave: abre la puerta de delante
+C 0xAF89 C8h: una puerta cerrada
+L 0xAF96 usa_llave_si  La hay
+C 0xAFC6 11h: abierta
+L 0xAFCE usa_arena  Arena del tiempo: se para diez turnos
+L 0xAFD5 usa_pico_plata  Pico de plata: en X = 32, Y = 3 de Sosaria sale el Tenno Tsurugi
+L 0xAFFB usa_pico_plata_no  5Fh: nada
+L 0xB003 usa_pico_oro  Pico de oro: en X = 19, Y = 44, la armadura de la tierra
+L 0xB029 usa_pico_oro_no  60h: nada
+L 0xB031 usa_cuerno  Cuerno de plata: su musica
+C 0xB045 en la pelea no sirve
+L 0xB04F usa_cuerno_mapa  Alguien tiene que llevar la marca de la serpiente
+C 0xB059 delante de ella, por arriba o por abajo
+L 0xB06E usa_cuerno_serpiente  La serpiente se hunde: cuatro casillas de agua
+L 0xB092 usa_cuerno_nada  5Ch: nada
+L 0xB098 usa_cuerno_fin  Vuelve la musica
+L 0xB0A3 hay_marca_serpiente  Si alguno de los cuatro la lleva
+L 0xB0C3 hay_marca_serpiente_si  Si
+L 0xB0C6 hay_marca_serpiente_no  No
+L 0xB0C8 usa_iman  Iman de corazones: 4, al castillo de Lord British
+D 0xB0D1 0xB119 t_objeto_vale  Donde vale cada objeto: nueve filas de ocho sitios
+F 0xB0D1 8
+L 0xB119 objeto_donde  Si el objeto A vale aqui
+C 0xB13E en el castillo de Exodus vale siempre su columna, tambien en la pelea: alli no se puede parar el tiempo con la arena
+C 0xB142 en las demas peleas, la ultima
+L 0xB153 objeto_donde_fin  0, 1 o 2
+D 0xB158 0xB16A t_dar  Dar un objeto, un arma o una armadura: la lista, darla y quitarla
+F 0xB158 6
+L 0xB16A orden_dar  Dar algo a otro
+C 0xB183 1Dh: a Noriko, la flor
+L 0xB178 dar_quien  Quien da
+C 0xB19D no la lleva
+L 0xB1A2 dar_flor  La flor: a cambio, el iman de corazones
+L 0xB1BF dar_flor_primera  El primero
+L 0xB1C2 dar_flor_dice  Lo que contesta
+L 0xB1DB dar_que  5Bh: objeto, arma o armadura
+L 0xB1F7 dar_cual  Cual, que no lo lleve puesto
+C 0xB205 a quien
+L 0xB213 dar_no  Se deja
+L 0xB215 dar_da  Se lo da
+L 0xB23B dar_quita  Y se lo quita al otro
+L 0xB253 dar_fin  F3h
+L 0xB25B elige_cosa  Elige un objeto, arma o armadura de los que lleva; C, el mensaje si lo lleva puesto
+C 0xB26E la lista que toque
+L 0xB292 elige_cosa_vuelve  Que ha elegido
+L 0xB2A0 elige_cosa_nada  FEh: no lleva nada
+L 0xB2AC elige_cosa_mira  Si es arma o armadura
+C 0xB2C4 cuantas tiene
+L 0xB2C9 elige_cosa_armadura  Armadura
+L 0xB2D7 elige_cosa_una  Solo tiene una
+L 0xB2EB elige_cosa_puesta  La que lleva
+L 0xB2F0 elige_cosa_compara  Es esa?
+L 0xB300 elige_cosa_fin  La que sea
+L 0xB306 dice_nada  30h: no lleva nada
+D 0xB30D 0xB331 t_rotulos_estado  Los rotulos: atributos, MMP, MHP, EXP y GOLD
+L 0xB331 orden_estado  La pantalla de estado de los cuatro
+L 0xB337 estado_pinta  Los cuatro
+C 0xB36C elige a uno
+L 0xB38B estado_fin  Vuelve
+L 0xB39E estado_uno  Uno: retrato y numeros
+C 0xB3C4 la fuerza
+C 0xB3EB la destreza
+C 0xB404 la inteligencia
+C 0xB435 la sabiduria
+C 0xB45F la magia maxima
+C 0xB484 la vida maxima
+C 0xB499 la experiencia
+C 0xB4C9 el dinero
+D 0xB4E2 0xB4E6 t_ropa_arma  "Arma"
+D 0xB4E6 0xB4EA t_ropa_armadura  "Armadura"
+D 0xB4EA 0xB4F5 t_ropa_flor  "Flor de Ambrosia"
+L 0xB4F5 cambia_ropa  Lo que lleva uno: arma y marcas, y armadura y tablillas
+L 0xB50C ropa_dos  Las dos listas
+L 0xB50F ropa_otra  Una
+C 0xB53C la flor
+L 0xB556 ropa_titulo  Su titulo
+L 0xB566 ropa_titulo_arma  Arma
+L 0xB569 ropa_elige  Elige
+L 0xB585 ropa_lista_arma  Las armas
+L 0xB588 ropa_lista_va  A la lista
+L 0xB592 ropa_vuelve  Que ha elegido
+C 0xB5A7 si no puede con ella, otra vez
+L 0xB5B6 ropa_pon_arma  Se pone el arma
+L 0xB5CB ropa_sigue  La otra lista
+L 0xB5D5 ropa_nombres  Su raza y su oficio
+L 0xB5F0 ropa_marcas  Sus marcas (E = 0) o sus tablillas
+L 0xB601 ropa_marcas_0  Las marcas
+L 0xB606 ropa_marcas_ya  Los cuatro bits
+L 0xB610 ropa_marcas_bit  Uno
+L 0xB63C ropa_marcas_marca  Una marca
+L 0xB64B ropa_marcas_sigue  El siguiente
+L 0xB650 lista_armas  La lista de sus armas
+L 0xB67B lista_armaduras  La de sus armaduras
+L 0xB6A6 lista_objetos  Y la de sus objetos
+D 0xB6C2 0xB6C8 t_escribe_cosa  Como se escribe un arma, una armadura y un objeto
+D 0xB6C8 0xB6CE t_cuenta_cosa  Y como se cuentan
+F 0xB6C2 2
+F 0xB6C8 2
+L 0xB6CE lista_cosas  Una lista de lo que tiene, con cuantas; devuelve la elegida, FEh si no hay nada
+C 0xB6D1 diez bytes en la pila: que cosa hay en cada linea
+C 0xB700 cuantas clases tiene
+L 0xB701 lista_vuelve  Dos filas por linea
+L 0xB70C lista_ventana  La ventana
+L 0xB742 lista_otra  Una
+C 0xB753 no tiene ninguna
+C 0xB78B la que lleva puesta
+C 0xB79B con un punto delante
+L 0xB79E lista_escribe  Su nombre
+L 0xB7C4 lista_cuantas  Cuantas, si se pide
+L 0xB7D5 lista_cifra  Dos cifras
+L 0xB7EF lista_sigue  La siguiente
+L 0xB7F7 lista_menu  Elige
+L 0xB810 lista_cual  Que cosa es esa linea
+L 0xB819 lista_fin  Suelta la pila
+L 0xB81F orden_abrir  Abrir un cofre, o coger una flor
+L 0xB832 abrir_quien  Quien lo abre: 50 contra la trampa
+L 0xB849 abrir_flor  En Ambrosia, la casilla 1Bh es una flor
+L 0xB864 abrir_flor_quien  Quien la coge
+L 0xB880 abrir_flor_primera  Aun no llevaba
+L 0xB883 abrir_flor_ya  Solo una por persona
+L 0xB89D abrir_nada  0Fh: no hay nada
+L 0xB8A5 orden_comida  Reparte la comida a partes iguales
+C 0xB8B7 entre cuatro
+D 0xB8D0 0xB8D6 t_pasar_dinero  10, 100 y 1.000
+F 0xB8D0 2
+L 0xB8D6 orden_dinero  Pasa dinero de uno a otro
+L 0xB8E8 dinero_cuanto  Cuanto
+L 0xB904 dinero_a_quien  A quien
+L 0xB914 dinero_pasa  Lo que tenga, si no le llega
+L 0xB943 dinero_pasa_ya  Resta y suma
+L 0xB97C dinero_fin  Suelta la pila
+D 0xB980 0xB984 t_gp  La cifra y "GP"
+L 0xB984 ventana_dinero  Una ventana con lo que tiene
+L 0xB9B5 paga  Suma DE al dinero de A, y la ventana
+L 0xB9CE paga_quien_2  F9h: quien paga
+L 0xB9DA paga_quien  Quien paga, y su dinero
+L 0xB9E6 paga_quien_fin  Ese
+D 0xB9E8 0xB9EC t_da_tablilla  El mensaje de cada tablilla: amor, luna, sol y muerte
+L 0xB9EC orden_rezar  Rezar
+L 0xB9F8 rezar_quien  Quien reza
+C 0xBA0A en el lugar 7, X = 48, Y = 48: el cuerno de plata
+L 0xBA36 rezar_templo  En un templo de Ambrosia, la tablilla
+C 0xBA4B con el sacerdote delante
+C 0xBA5A un bit por templo
+C 0xBA6D ya la tiene
+C 0xBA8F lo que oye
+L 0xBAA2 rezar_exodus  Delante de los altares de Exodus, con las cuatro tablillas
+C 0xBAB0 la fila 11
+C 0xBABB y las cuatro columnas del centro
+L 0xBAC6 rezar_nada  57h: nada
+L 0xBACE tienen_cuatro  Si entre todos tienen las cuatro tablillas
+L 0xBAE5 tienen_cuatro_no  No
+D 0xBAE7 0xBAEB t_orden_altares  El orden: amor, sol, luna y muerte
+L 0xBAEB altares  Poner las cuatro tablillas
+C 0xBAEE a oscuras
+C 0xBB0D la musica 12
+C 0xBB17 48h: se oye una voz
+C 0xBB25 4Dh: las cuatro
+L 0xBB2F altares_otro  Uno
+C 0xBB74 si no es la suya, se apunta y sigue
+L 0xBB80 altares_sigue  El siguiente
+L 0xBB85 altares_mira  Alguna mal: 7, mueren los cuatro
+L 0xBB94 altares_bien  Todas bien
+C 0xBBA3 seis destellos
+C 0xBBB7 FFh: el final
+L 0xBBBA vacia_gente  Ya no hay nadie en el castillo
+L 0xBBBD vacia_gente_otro  Otro
+L 0xBBD0 vacia_gente_fin  Ni por salir
+L 0xBBD6 ankh  El castillo a la luz, y el Ankh
+C 0xBBDC los altares, apagados: la casilla 0Ah
+C 0xBC34 FAh: el Ankh
+C 0xBC43 E3h: el castillo se hunde
+C 0xBC4F E4h: hay que salir
+L 0xBC54 exodus_cae  Todos los altares cerrados
+C 0xBC79 53h
+C 0xBC83 54h
+C 0xBC8E E2h
+L 0xBC99 altares_vista  Los cuatro altares, con sus dibujos
+C 0xBCE8 y sus casillas: la 22h
+L 0xBD18 siete  Devuelve 7. No la llama nadie
+D 0xBD1B 0xBD3B pal_exodus  La paleta de la escena de los altares
+L 0xBD3B paleta_exodus  La pone
+D 0xBD48 0xBE32 t_huida  El camino de la huida: las 116 casillas que quedan firmes
+F 0xBD48 2
+L 0xBE32 prepara_huida  Marca esas casillas en la copia del mapa: las demas se pueden hundir
+L 0xBE40 prepara_huida_otra  Una
+L 0xBE62 pon_casilla_punto  La casilla C en el punto X = HL, Y = DE del mapa
+D 0xBE9B 0xC000 hueco_1A  Ceros hasta el final del banco
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xa020 devuelve 0
+C 0xa034 a_quien_ataca: La de quien hay delante, monstruos tambien
+C 0xa039 orden_atacar_si: 8
+C 0xa03c devuelve 0
+C 0xa03e b02 apunta_enemigo: Contra quien es la pelea, y donde esta
+C 0xa044 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa047 compara con 3
+C 0xa049 orden_escalera_no: 11h
+C 0xa04c usa_escalera: La escalera de la casilla
+C 0xa04f que ha dicho?
+C 0xa051 mensaje 11: Aquí no hay ninguna escalera.
+C 0xa054 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa057 devuelve 0
+C 0xa059 0xE7E6 Y en el calabozo
+C 0xa05d 0xE7E5 X en el calabozo
+C 0xa060 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0xa063 0xEBCC la casilla
+C 0xa06a usa_escalera_si: Hay
+C 0xa06d devuelve 0
+C 0xa06f 0xEBCC la casilla
+C 0xa072 compara con 5
+C 0xa074 usa_escalera_cual: 3, sube
+C 0xa07f di_en: Lo mismo en la ventana que digan HL y DE
+C 0xa087 b02 elige: Menu de E lineas en HL
+C 0xa08a que ha dicho?
+C 0xa08b usa_escalera_sube: Sube
+C 0xa091 usa_escalera_ya: La que sea
+C 0xa09a usa_escalera_baja: 4, baja
+C 0xa09d 0xE7E3 piso del calabozo
+C 0xa0a1 es FFh, el final?
+C 0xa0a2 era FFh?
+C 0xa0a3 usa_escalera_arriba: Un piso arriba
+C 0xa0a6 mensaje 1F: Volvéis a la superficie.
+C 0xa0a9 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa0af mensaje 1C: Subís un piso.
+C 0xa0b2 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa0b5 usa_escalera_fin: 6
+C 0xa0ba usa_escalera_fin: 6
+C 0xa0bd mensaje 1B: Bajáis un piso.
+C 0xa0c0 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa0c3 0xE7E3 piso del calabozo
+C 0xa0e6 con_quien: La ficha de quien hay delante, si es gente
+C 0xa0e9 0xEBCE ficha de con quien se habla
+C 0xa0ee hablar_si: Su frase
+C 0xa0f1 devuelve 0
+C 0xa0f7 la palabra a la que apunta
+C 0xa0fa en HL
+C 0xa0fb 0xE878 con quien se habla
+C 0xa100 0xEBCD frase
+C 0xa103 compara con 240
+C 0xa10c 0xEBCD frase
+C 0xa114 x2: dos bytes por entrada
+C 0xa119 la palabra, en BC
+C 0xa11d 0xEBCD frase
+C 0xa123 hablar_fin: 0
+C 0xa129 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xa12c compara con 247
+C 0xa12e hablar_segunda: Es la segunda vez seguida que se habla con el?
+C 0xa134 si_o_no: Menu de si y no
+C 0xa137 que ha dicho?
+C 0xa138 hablar_que_si: Si
+C 0xa13e hablar_sigue: La frase que toque
+C 0xa145 0xEBCD frase
+C 0xa14c hablar_dice: Dice la frase
+C 0xa14f 0xE878 con quien se habla
+C 0xa153 0xE876 con quien se hablo antes
+C 0xa158 hablar_segunda_2: Compara lo alto
+C 0xa15d hablar_reza: E4h
+C 0xa160 0xEBCD frase
+C 0xa163 compara con 160
+C 0xa165 hablar_reza: E4h
+C 0xa16d 0xE10C ordenes aprendidas: bit 0 regalar, bit 1 rezar
+C 0xa170 hablar_apunta: Con quien se ha hablado
+C 0xa173 0xEBCD frase
+C 0xa176 compara con 228
+C 0xa178 hablar_apunta: Con quien se ha hablado
+C 0xa17b 0xE10C ordenes aprendidas: bit 0 regalar, bit 1 rezar
+C 0xa180 0xE10C ordenes aprendidas: bit 0 regalar, bit 1 rezar
+C 0xa183 0xEBCE ficha de con quien se habla
+C 0xa18a la palabra a la que apunta
+C 0xa18d en HL
+C 0xa18e 0xE876 con quien se hablo antes
+C 0xa191 espera_boton: Espera a que se suelte todo y se apriete un boton o el mando
+C 0xa194 devuelve 0
+C 0xa196 musica 8: la del castillo de Lord British
+C 0xa198 0xC000 musica que se pide
+C 0xa19c mensaje 6F: Soy Noriko Hidaka. ¿Habéis comprado mi disco?
+C 0xa1a0 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xa1a6 si_o_no: Menu de si y no
+C 0xa1ac noriko_no: No
+C 0xa1af es cero?
+C 0xa1b1 noriko_a_la_primera: A la primera
+C 0xa1b7 noriko_dice: Lo que contesta
+C 0xa1bf b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa1c3 era FFh?
+C 0xa1c4 noriko_insiste: Otra vez
+C 0xa1ca noriko_otra: Lo pregunta hasta que se diga que si
+C 0xa1d3 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xa1dc b02 elige: Menu de E lineas en HL
+C 0xa1e0 0xEBD0 mensaje si dice que no
+C 0xa1e6 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xa1ec si_o_no: Menu de si y no
+C 0xa1f0 0xEBD0 mensaje si dice que no
+C 0xa1f5 pregunta_fin: Lo que ha elegido
+C 0xa1f8 era 1?
+C 0xa1f9 pregunta_fin: Lo que ha elegido
+C 0xa1fd era FFh?
+C 0xa1fe pregunta_fin: Lo que ha elegido
+C 0xa202 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa207 con_quien: La ficha de quien hay delante, si es gente
+C 0xa20c soborno_quien: Quien paga
+C 0xa20f devuelve 0
+C 0xa214 paga_quien: Quien paga, y su dinero
+C 0xa217 0xEBD1 quien paga
+C 0xa21b FFh: no hay, o se acaba
+C 0xa21d soborno_no: No puede
+C 0xa224 le_llega: Si el personaje A tiene DE monedas
+C 0xa229 soborno_paga: Paga
+C 0xa22c devuelve 0
+C 0xa22f 0xEBD1 quien paga
+C 0xa235 paga: Suma DE al dinero de A, y la ventana
+C 0xa238 mensaje 58: Gracias.
+C 0xa23b b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa246 soborno_fin: 0
+C 0xa24a b02 borra_ficha: Lo borra del todo
+C 0xa24d devuelve 0
+C 0xa24f 0xE10B tienen caballos
+C 0xa252 es cero?
+C 0xa253 caballo_si: Los hay
+C 0xa256 mensaje 13: No tenéis caballos.
+C 0xa259 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa25c devuelve 0
+C 0xa25e 0xE11A van a caballo
+C 0xa263 0xE11A van a caballo
+C 0xa267 caballo_pie: A pie
+C 0xa26a 0xE9B6 van en barco
+C 0xa26d es cero?
+C 0xa26e caballo_pie: A pie
+C 0xa27d resta de dos parejas
+C 0xa27f la parte baja
+C 0xa281 la alta, con lo que se lleve
+C 0xa284 0xE9B8 cuadros por paso
+C 0xa287 dibuja_grupo: El dibujo de los cuatro del grupo, si han cambiado de postura
+C 0xa28a 0xE11A van a caballo
+C 0xa292 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa295 devuelve 0
+C 0xa2ba b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xa2bd compara con 255
+C 0xa2bf orden_no: Se deja
+C 0xa2c5 b02 a_quien: A quien? A = 1, que este vivo
+C 0xa2ca FFh: no hay, o se acaba
+C 0xa2cc orden_cambia: Los dos
+C 0xa2d0 orden_fin: Suelta los 65 bytes
+C 0xa2d8 x2
+C 0xa2d9 x4
+C 0xa2da x8
+C 0xa2db x16
+C 0xa2dc x32
+C 0xa2dd x64
+C 0xa2de x65: la ficha de un personaje
+C 0xa2df 0xE12A personaje 1
+C 0xa2e2 el que toca
+C 0xa2e4 un sitio de la pila
+C 0xa2ed 0xEBD3 el otro
+C 0xa2f0 copia: LDIR
+C 0xa2f9 x2
+C 0xa2fa x4
+C 0xa2fb x8
+C 0xa2fc x16
+C 0xa2fd x32
+C 0xa2fe x64
+C 0xa2ff x65: la ficha de un personaje
+C 0xa300 0xE12A personaje 1
+C 0xa303 el que toca
+C 0xa305 0xEBD3 el otro
+C 0xa309 el indice, en 16 bits
+C 0xa30d x2
+C 0xa30e x4
+C 0xa30f x8
+C 0xa310 x16
+C 0xa311 x32
+C 0xa312 x64
+C 0xa313 x65: la ficha de un personaje
+C 0xa314 0xE12A personaje 1
+C 0xa317 el que toca
+C 0xa321 el indice, en 16 bits
+C 0xa324 0xEBD3 el otro
+C 0xa329 x2
+C 0xa32a x4
+C 0xa32b x8
+C 0xa32c x16
+C 0xa32d x32
+C 0xa32e x64
+C 0xa32f x65: la ficha de un personaje
+C 0xa330 0xE12A personaje 1
+C 0xa333 el que toca
+C 0xa338 un sitio de la pila
+C 0xa343 0xEBD2 uno
+C 0xa347 0xE107 que personaje es cada uno del grupo
+C 0xa34a el que toca
+C 0xa34c 0xEBD3 el otro
+C 0xa351 el indice, en 16 bits
+C 0xa353 0xE107 que personaje es cada uno del grupo
+C 0xa356 el que toca
+C 0xa359 0xEBD2 uno
+C 0xa35e 0xE107 que personaje es cada uno del grupo
+C 0xa364 el indice, en 16 bits
+C 0xa366 0xE107 que personaje es cada uno del grupo
+C 0xa369 el que toca
+C 0xa370 0xEBD2 uno
+C 0xa374 x2
+C 0xa375 x4
+C 0xa376 x8
+C 0xa377 0xE233 oficio con que se pinta
+C 0xa37a el que toca
+C 0xa37d el indice, en 16 bits
+C 0xa37f x2
+C 0xa380 x4
+C 0xa381 x8
+C 0xa382 0xE233 oficio con que se pinta
+C 0xa385 el que toca
+C 0xa388 0xEBD2 uno
+C 0xa38d x2
+C 0xa38e x4
+C 0xa38f x8
+C 0xa390 0xE233 oficio con que se pinta
+C 0xa393 el que toca
+C 0xa396 el indice, en 16 bits
+C 0xa398 x2
+C 0xa399 x4
+C 0xa39a x8
+C 0xa39b 0xE233 oficio con que se pinta
+C 0xa39e el que toca
+C 0xa3a2 el indice, en 16 bits
+C 0xa3a4 x2
+C 0xa3a5 x4
+C 0xa3a6 x8
+C 0xa3a7 0xE235 dibujo puesto
+C 0xa3aa el que toca
+C 0xa3b0 x2
+C 0xa3b1 x4
+C 0xa3b2 x8
+C 0xa3b3 0xE235 dibujo puesto
+C 0xa3b6 el que toca
+C 0xa3b9 colores_grupo: Los colores de los cuatro del grupo
+C 0xa3bc dibuja_grupo: El dibujo de los cuatro del grupo, si han cambiado de postura
+C 0xa3c3 vdp_registro: A al registro E del VDP
+C 0xa3c6 mensaje 16: Os habéis cambiado de sitio.
+C 0xa3cd un sitio de la pila
+C 0xa488 0xEBD4 clase de tienda
+C 0xa48b compara con 2
+C 0xa48d tienda_ficha: Su ficha
+C 0xa495 tienda_ficha: Su ficha
+C 0xa49a 0xEBD4 clase de tienda
+C 0xa49d 0xEBD4 clase de tienda
+C 0xa4a3 el indice, en 16 bits
+C 0xa4a5 BC = HL
+C 0xa4a7 x2
+C 0xa4a8 x4
+C 0xa4a9 x8
+C 0xa4aa x16
+C 0xa4b0 0xEBD8 ficha de la tienda
+C 0xa4b6 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xa4ba 0xEBD7 0 compra, 1 vende
+C 0xa4bd 0xEBD8 ficha de la tienda
+C 0xa4c2 es cero?
+C 0xa4c3 tienda_quien: Quien
+C 0xa4c6 compra_o_vende: 80h
+C 0xa4c9 0xEBD7 0 compra, 1 vende
+C 0xa4cc era FFh?
+C 0xa4d0 paga_quien: Quien paga, y su dinero
+C 0xa4d3 0xEBD5 quien paga
+C 0xa4d6 era FFh?
+C 0xa4d8 0xEBD7 0 compra, 1 vende
+C 0xa4db es cero?
+C 0xa4dc tienda_lista: La lista de lo que hay
+C 0xa4df 0xEBD4 clase de tienda
+C 0xa4e3 0xEBD5 quien paga
+C 0xa4e7 0xEBD8 ficha de la tienda
+C 0xa4ea tienda_compra: La tienda compra lo que lleva
+C 0xa4ed era FFh?
+C 0xa4ee tienda_mas: 85h
+C 0xa4f2 0xEBD8 ficha de la tienda
+C 0xa501 BC = DE
+C 0xa503 la palabra, en DE
+C 0xa50a la palabra a la que apunta
+C 0xa50d en HL
+C 0xa50f di_en: Lo mismo en la ventana que digan HL y DE
+C 0xa51e DE = BC
+C 0xa520 la palabra, en BC
+C 0xa528 el indice, en 16 bits
+C 0xa52d b02 elige: Menu de E lineas en HL
+C 0xa533 era FFh?
+C 0xa537 es cero?
+C 0xa538 tienda_precio: El precio
+C 0xa53b 0xEBD4 clase de tienda
+C 0xa543 tienda_puede: Mira si el oficio puede con eso
+C 0xa548 tienda_mas: 85h
+C 0xa54b 0xEBD6 que compra
+C 0xa54f 0xEBD8 ficha de la tienda
+C 0xa557 la palabra, en BC
+C 0xa55b 0xEBD6 que compra
+C 0xa560 el indice, en 16 bits
+C 0xa562 x2: dos bytes por entrada
+C 0xa565 la palabra, en DE
+C 0xa568 0xEBD5 quien paga
+C 0xa56b guarda DE, por HL
+C 0xa56c 0xEBDA precio
+C 0xa570 le_llega: Si el personaje A tiene DE monedas
+C 0xa574 0xEBDA precio
+C 0xa578 tienda_mas: 85h
+C 0xa584 0xEBD8 ficha de la tienda
+C 0xa58c la palabra, en BC
+C 0xa594 0xEBD6 que compra
+C 0xa59b 0xEBD5 quien paga
+C 0xa5a1 tienda_cobra: Cobra
+C 0xa5a4 mensaje 84: {nombre} no puede llevar más.
+C 0xa5a7 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa5aa tienda_mas: 85h
+C 0xa5b4 0xEBD5 quien paga
+C 0xa5b7 paga: Suma DE al dinero de A, y la ventana
+C 0xa5ba mensaje 86: Gracias por su compra.
+C 0xa5bc mensaje 85: Muchas gracias. ¿Desea algo más?
+C 0xa5be pregunta: Dice A y pregunta
+C 0xa5c1 que ha dicho?
+C 0xa5c3 0xEBD4 clase de tienda
+C 0xa5c6 compara con 5
+C 0xa5c8 tienda_que: Comprar o vender
+C 0xa5cb tienda_vende: Vende?
+C 0xa5d2 tienda_puede_1: Las armas de la 1
+C 0xa5d8 tienda_puede_ya: Cual es
+C 0xa5e7 tienda_puede_arma: Un arma
+C 0xa5ee x2
+C 0xa5ef x4
+C 0xa5f0 x8
+C 0xa5f1 x16
+C 0xa5f2 x32
+C 0xa5f3 x64
+C 0xa5f4 x65: la ficha de un personaje
+C 0xa5f5 0xE12A personaje 1
+C 0xa5f8 el que toca
+C 0xa5f9 b01 puede_armadura: Lo mismo con la armadura E
+C 0xa5fc que ha dicho?
+C 0xa5fd tienda_puede_no: 83h
+C 0xa600 devuelve 0
+C 0xa606 x2
+C 0xa607 x4
+C 0xa608 x8
+C 0xa609 x16
+C 0xa60a x32
+C 0xa60b x64
+C 0xa60c x65: la ficha de un personaje
+C 0xa60d 0xE12A personaje 1
+C 0xa610 el que toca
+C 0xa611 b01 puede_arma: Si el oficio de HL puede con el arma E
+C 0xa614 que ha dicho?
+C 0xa615 tienda_puede_no: 83h
+C 0xa618 devuelve 0
+C 0xa61a mensaje FF: (vacío)
+C 0xa61c mensaje 83: {nombre} no puede llevar esto. ¿Lo quiere igualmente?
+C 0xa61e pregunta: Dice A y pregunta
+C 0xa623 0xEBDD la tienda
+C 0xa627 0xEBDC quien vende
+C 0xa62e tienda_compra_arma: Un arma
+C 0xa633 tienda_compra_que: Que vende
+C 0xa63a elige_cosa: Elige un objeto, arma o armadura de los que lleva
+C 0xa643 tienda_compra_mira: Si es de las que quieren aqui
+C 0xa648 ficha +0x0D: armas que tiene
+C 0xa64b donde esta ese dato
+C 0xa64c armas que tiene
+C 0xa64e tienda_compra_no: F1h
+C 0xa657 tienda_compra_precio: Cuanto dan
+C 0xa65a mensaje F1: Lo siento, pero con eso no trabajamos aquí.
+C 0xa65d b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa660 devuelve 1
+C 0xa667 la palabra, en BC
+C 0xa66b el indice, en 16 bits
+C 0xa66d x2: dos bytes por entrada
+C 0xa672 la palabra a la que apunta
+C 0xa675 en HL
+C 0xa678 0xEBDE lo que dan
+C 0xa67b b01 cifra_mensaje: Deja el numero HL como texto E de los mensajes
+C 0xa67e mensaje FF: (vacío)
+C 0xa680 mensaje D6: Se lo compro por {cosa} GP. ¿Le parece bien?
+C 0xa682 pregunta: Dice A y pregunta
+C 0xa686 0xEBDE lo que dan
+C 0xa68a tienda_compra_paga: Se la quita y paga
+C 0xa68d devuelve 1
+C 0xa695 0xEBDD la tienda
+C 0xa698 compara con 3
+C 0xa69a tienda_compra_quita: La rutina de quitar armas
+C 0xa6a0 tienda_compra_va: A ella
+C 0xa6a7 0xEBDC quien vende
+C 0xa6aa 0xEBDC quien vende
+C 0xa6b0 0xEBDC quien vende
+C 0xa6b3 paga: Suma DE al dinero de A, y la ventana
+C 0xa6b6 devuelve 0
+C 0xa6ba suma_arma: Suma C a su cuenta del arma E
+C 0xa6c6 suma_arma: Suma C a su cuenta del arma E
+C 0xa6cc suma_armadura: Lo mismo con una armadura
+C 0xa6d0 es cero?
+C 0xa6d2 da_objeto_uno: Uno
+C 0xa6d8 da_objeto_ya: Se lo da
+C 0xa6df suma_objeto: Y con un objeto
+C 0xa6e5 suma_objeto: Y con un objeto
+C 0xa6eb suma_arma: Suma C a su cuenta del arma E
+C 0xa6f7 suma_arma: Suma C a su cuenta del arma E
+C 0xa6fd suma_armadura: Lo mismo con una armadura
+C 0xa703 suma_objeto: Y con un objeto
+C 0xa70e el indice, en 16 bits
+C 0xa710 x2: dos bytes por entrada
+C 0xa715 la palabra, en DE
+C 0xa719 el indice, en 16 bits
+C 0xa71d x2
+C 0xa71e x4
+C 0xa71f x8
+C 0xa720 x16
+C 0xa721 x32
+C 0xa722 x64
+C 0xa723 x65: la ficha de un personaje
+C 0xa724 0xE12A personaje 1
+C 0xa727 el que toca
+C 0xa728 b02 suma_comida: Suma DE a la comida de HL, entre 0 y 9999
+C 0xa72b devuelve 0
+C 0xa72d 0xEBE0 sumar o quitar
+C 0xa732 el indice, en 16 bits
+C 0xa736 x2
+C 0xa737 x4
+C 0xa738 x8
+C 0xa739 x16
+C 0xa73a x32
+C 0xa73b x64
+C 0xa73c x65: la ficha de un personaje
+C 0xa73d 0xE12A personaje 1
+C 0xa740 el que toca
+C 0xa747 ficha +0x0D: armas que tiene
+C 0xa74a donde esta ese dato
+C 0xa74c HL = DE
+C 0xa756 suma_arma_mira: Hasta 99
+C 0xa75a es cero?
+C 0xa75b suma_arma_no: No puede
+C 0xa760 0xEBE0 sumar o quitar
+C 0xa768 suma_arma_si: Hecho
+C 0xa76b devuelve 1
+C 0xa771 devuelve 0
+C 0xa776 el indice, en 16 bits
+C 0xa77a x2
+C 0xa77b x4
+C 0xa77c x8
+C 0xa77d x16
+C 0xa77e x32
+C 0xa77f x64
+C 0xa780 x65: la ficha de un personaje
+C 0xa785 0xE147 armaduras
+C 0xa788 el que toca
+C 0xa78d suma_armadura_si: Hecho
+C 0xa790 devuelve 1
+C 0xa796 devuelve 0
+C 0xa79b el indice, en 16 bits
+C 0xa79f x2
+C 0xa7a0 x4
+C 0xa7a1 x8
+C 0xa7a2 x16
+C 0xa7a3 x32
+C 0xa7a4 x64
+C 0xa7a5 x65: la ficha de un personaje
+C 0xa7aa 0xE14F objetos
+C 0xa7ad el que toca
+C 0xa7b2 suma_objeto_si: Hecho
+C 0xa7b5 devuelve 1
+C 0xa7bb devuelve 0
+C 0xa7c5 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xa7cd b02 elige: Menu de E lineas en HL
+C 0xa7e1 mensaje 89: Gracias. Hasta otra.
+C 0xa7e5 pregunta: Dice A y pregunta
+C 0xa7e8 que ha dicho?
+C 0xa7eb 0xEBE2 vasos bebidos
+C 0xa7f0 paga_quien: Quien paga, y su dinero
+C 0xa7f3 0xEBE1 quien paga
+C 0xa7f6 compara con 255
+C 0xa7fc le_llega: Si el personaje A tiene DE monedas
+C 0xa7ff que ha dicho?
+C 0xa801 0xEBE1 quien paga
+C 0xa807 paga: Suma DE al dinero de A, y la ventana
+C 0xa80a mensaje 74: A que está bueno el vino de la casa. Es que lo hacemos de una manera especial.
+C 0xa80d b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa810 0xEBE2 vasos bebidos
+C 0xa814 0xEBE2 vasos bebidos
+C 0xa817 compara con 3
+C 0xa819 taberna_mas: 82h
+C 0xa81e taberna_quinto: El tercero y el quinto
+C 0xa821 mensaje 7E: Beber demasiado es malo para el cuerpo.
+C 0xa824 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa827 taberna_mas: 82h
+C 0xa82d taberna_rumor: El de ese pueblo
+C 0xa830 0xE113 lugar
+C 0xa833 compara con 4
+C 0xa838 0xE113 lugar
+C 0xa83b compara con 15
+C 0xa83d taberna_rumor: El de ese pueblo
+C 0xa840 mensaje 7F: Te diré algo bueno: ahí detrás hacen cosas muy entretenidas.
+C 0xa843 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa846 taberna_echa: Y despues del quinto, se acabo
+C 0xa849 0xE113 lugar
+C 0xa84d en 16 bits
+C 0xa855 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa85b taberna_mas: 82h
+C 0xa85e mensaje 89: Gracias. Hasta otra.
+C 0xa861 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa865 mensaje 89: Gracias. Hasta otra.
+C 0xa867 mensaje 82: ¿Te tomas otro?
+C 0xa869 pregunta: Dice A y pregunta
+C 0xa86c que ha dicho?
+C 0xa86d taberna_otro: Otro vaso
+C 0xa87d mensaje 9A: Pues hasta otra.
+C 0xa87f mensaje 98: Esto es un casino. Si ganas a piedra, papel o tijera, tu dinero se dobla. ¿Juegas?
+C 0xa881 pregunta: Dice A y pregunta
+C 0xa884 que ha dicho?
+C 0xa888 paga_quien: Quien paga, y su dinero
+C 0xa88b 0xEBE3 quien juega
+C 0xa88e era FFh?
+C 0xa898 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xa8a0 b02 elige: Menu de E lineas en HL
+C 0xa8a3 compara con 255
+C 0xa8a7 el indice, en 16 bits
+C 0xa8a9 x2: dos bytes por entrada
+C 0xa8ae la palabra, en DE
+C 0xa8b1 guarda DE, por HL
+C 0xa8b2 0xEBE5 apuesta
+C 0xa8b9 le_llega: Si el personaje A tiene DE monedas
+C 0xa8bc que ha dicho?
+C 0xa8c6 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xa8ce b02 elige: Menu de E lineas en HL
+C 0xa8d1 compara con 255
+C 0xa8d5 b01 cursor_nuevo: El cursor aun no esta puesto
+C 0xa8da b02 dado: Un numero al azar de 0 a A
+C 0xa8e2 casino_mira: Empate
+C 0xa8e9 b01 divide_8: A entre B
+C 0xa8ed en 16 bits
+C 0xa8f4 0xEBE4 lo que saca el del casino
+C 0xa8fd b01 pon_cursor_menu: El cursor que gira, en la columna A y la fila E
+C 0xa903 compara la pareja con un numero
+C 0xa904 0xd0, la parte baja
+C 0xa907 y la alta, 0x7
+C 0xa909 casino_gira_sigue: Otra
+C 0xa90d casino_espera: Un rato
+C 0xa913 casino_gira: Las manos van pasando
+C 0xa916 0xEBE4 lo que saca el del casino
+C 0xa91c casino_gana: Gana la que va detras de la otra
+C 0xa91f mensaje D8: Empate: otra vez.
+C 0xa922 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa925 casino_mano: Que saca
+C 0xa92c b01 divide_8: A entre B
+C 0xa930 0xEBE4 lo que saca el del casino
+C 0xa934 casino_pierde: Pierde
+C 0xa939 casino_paga: Cobra o paga
+C 0xa93f casino_resta: Paga
+C 0xa942 0xEBE5 apuesta
+C 0xa945 casino_fin: 9Dh gana, 9Eh pierde
+C 0xa948 0xEBE5 apuesta
+C 0xa952 DE = HL
+C 0xa954 0xEBE3 quien juega
+C 0xa957 paga: Suma DE al dinero de A, y la ventana
+C 0xa961 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa96f mensaje 66: Pues es una pena.
+C 0xa971 mensaje 64: ¿Te preocupa algo? ¿Quieres que te lo adivine?
+C 0xa973 pregunta: Dice A y pregunta
+C 0xa976 que ha dicho?
+C 0xa97a paga_quien: Quien paga, y su dinero
+C 0xa97d 0xEBE7 quien paga
+C 0xa980 era FFh?
+C 0xa98a di_en: Lo mismo en la ventana que digan HL y DE
+C 0xa992 b02 elige: Menu de E lineas en HL
+C 0xa995 compara con 255
+C 0xa999 el indice, en 16 bits
+C 0xa99b x2: dos bytes por entrada
+C 0xa9a0 la palabra, en DE
+C 0xa9a4 0xEBE7 quien paga
+C 0xa9a7 le_llega: Si el personaje A tiene DE monedas
+C 0xa9b1 x2: dos bytes por entrada
+C 0xa9be 0xEBE7 quien paga
+C 0xa9c1 paga: Suma DE al dinero de A, y la ventana
+C 0xa9c4 0xE113 lugar
+C 0xa9c7 compara con 3
+C 0xa9c9 adivino_otro: En los demas sitios
+C 0xa9ce adivino_dice: C0h a C9h
+C 0xa9d4 recupera un solo byte
+C 0xa9dc b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa9df mensaje 69: Vuelve cuando te preocupe algo.
+C 0xa9e2 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xa9e6 mensaje 8E: Vaya, qué pena.
+C 0xa9e8 mensaje 8B: Esto es un establo. Tenemos caballos rápidos. ¿Compráis? Los cuatro, 800 GP.
+C 0xa9ea pregunta: Dice A y pregunta
+C 0xa9ed que ha dicho?
+C 0xa9ef 0xE10B tienen caballos
+C 0xa9f2 es cero?
+C 0xa9f3 establo_paga: Quien paga
+C 0xa9f6 mensaje 8D: Lo siento, ya no os puedo vender más.
+C 0xa9ff paga_quien: Quien paga, y su dinero
+C 0xaa02 0xEBE8 quien paga
+C 0xaa05 compara con 255
+C 0xaa0b le_llega: Si el personaje A tiene DE monedas
+C 0xaa0e que ha dicho?
+C 0xaa12 0xE10B tienen caballos
+C 0xaa15 0xEBE8 quien paga
+C 0xaa1b paga: Suma DE al dinero de A, y la ventana
+C 0xaa1e mensaje 8F: Son caballos rápidos. Cuidadlos.
+C 0xaa21 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xaa2d 0xE113 lugar
+C 0xaa32 0xEBE9 el templo
+C 0xaa36 el indice, en 16 bits
+C 0xaa3e dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xaa43 paga_quien: Quien paga, y su dinero
+C 0xaa46 0xEBEA quien paga
+C 0xaa49 era FFh?
+C 0xaa4b 0xEBEA quien paga
+C 0xaa51 le_llega: Si el personaje A tiene DE monedas
+C 0xaa54 que ha dicho?
+C 0xaa56 sonido 20: sube un atributo o de nivel
+C 0xaa58 0xC001 sonido que se pide
+C 0xaa5d b02 destello: La pantalla se pone blanca A veces
+C 0xaa60 0xEBE9 el templo
+C 0xaa6a 0xEBEA quien paga
+C 0xaa70 b01 sube_atributo: Suma C al atributo E del personaje A, sin pasar del tope de su raza, y
+C 0xaa77 paga: Suma DE al dinero de A, y la ventana
+C 0xaa7a mensaje A1: Es una pena.
+C 0xaa7c mensaje A0: Muchas gracias. Ya que son tan amables, ¿nos darían otros 100 GP?
+C 0xaa7e pregunta: Dice A y pregunta
+C 0xaa82 templo_paga: Cobra
+C 0xaa88 b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xaa8d era FFh?
+C 0xaa8f musica 9: la de empezar
+C 0xaa91 0xC000 musica que se pide
+C 0xaa98 x2
+C 0xaa99 x4
+C 0xaa9a x8
+C 0xaa9b x16
+C 0xaa9c x32
+C 0xaa9d x64
+C 0xaa9e x65: la ficha de un personaje
+C 0xaa9f 0xE12A personaje 1
+C 0xaaa2 el que toca
+C 0xaaa3 0xEBEB la ficha
+C 0xaaa7 ficha +0x3C: experiencia
+C 0xaaaa donde esta ese dato
+C 0xaaab experiencia
+C 0xaaae en HL
+C 0xaaaf 0xEBED la experiencia
+C 0xaab3 ficha +0x36: nivel
+C 0xaab6 donde esta ese dato
+C 0xaab9 0xEBEF el nivel
+C 0xaabe x2
+C 0xaabf x4
+C 0xaac0 BC = HL
+C 0xaac3 x4
+C 0xaac4 x8
+C 0xaac5 DE = HL
+C 0xaac7 x2: dos bytes por entrada
+C 0xaaca trae DE, por HL
+C 0xaacb 0xEBED la experiencia
+C 0xaacf compara dos parejas
+C 0xaad2 acarreo: la primera es menor
+C 0xaad3 british_puede: Le llega
+C 0xaad9 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xaadd 0xEBEF el nivel
+C 0xaae0 compara con 25
+C 0xaae2 british_sello: Del 5 no se pasa sin la marca del rey
+C 0xaae8 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xaaee british_sube: Sube
+C 0xaaf1 0xEBEB la ficha
+C 0xaaf4 ficha +0x3E: marcas
+C 0xaaf7 donde esta ese dato
+C 0xaaf8 marcas
+C 0xaafb british_sube: Sube
+C 0xaafe mensaje D0: {nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro. Lo has hecho de maravilla, pero 
+C 0xab01 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xab06 mensaje CB: {nombre}, me alegro de verte de vuelta. Este viaje habrá sido duro. Lo has hecho de maravilla, y com
+C 0xab09 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xab0c sonido 20: sube un atributo o de nivel
+C 0xab0e 0xC001 sonido que se pide
+C 0xab13 b02 destello: La pantalla se pone blanca A veces
+C 0xab1b b01 divide: HL = HL / DE
+C 0xab20 0xEBEF el nivel
+C 0xab23 compara con 6
+C 0xab25 british_pon: Su nivel, y la vida
+C 0xab28 0xEBEB la ficha
+C 0xab2b ficha +0x3E: marcas
+C 0xab2e donde esta ese dato
+C 0xab2f marcas
+C 0xab32 british_tope: Hasta 25
+C 0xab37 british_pon: Su nivel, y la vida
+C 0xab3a 0xEBEF el nivel
+C 0xab3d compara con 26
+C 0xab3f british_pon: Su nivel, y la vida
+C 0xab44 0xEBEB la ficha
+C 0xab48 ficha +0x36: nivel
+C 0xab4b donde esta ese dato
+C 0xab4c pone: nivel
+C 0xab4e el indice, en 16 bits
+C 0xab50 x2
+C 0xab51 x4
+C 0xab52 BC = HL
+C 0xab54 x2
+C 0xab55 x4
+C 0xab56 x8
+C 0xab57 DE = HL
+C 0xab59 x2: dos bytes por entrada
+C 0xab5c ficha +0x32: magia
+C 0xab5f donde esta ese dato
+C 0xab62 ficha +0x39: vida maxima
+C 0xab65 donde esta ese dato
+C 0xab66 pone: vida maxima
+C 0xab69 ficha +0x30: vida
+C 0xab6c donde esta ese dato
+C 0xab6d pone: vida
+C 0xab88 0xE113 lugar
+C 0xab8b compara con 3
+C 0xab8d medico_otro: Ese
+C 0xab90 0xE113 lugar
+C 0xab93 compara con 15
+C 0xab95 medico_normal: Los demas
+C 0xab9a medico_menu: 6Ah
+C 0xab9e 0xEBF2 es de los otros medicos
+C 0xaba1 mensaje 6A: Soy médico. ¿Qué le ocurre?
+C 0xaba5 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xabb5 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xabc0 b02 elige: Menu de E lineas en HL
+C 0xabc5 era FFh?
+C 0xabc7 0xEBF2 es de los otros medicos
+C 0xabca x2
+C 0xabcb x4
+C 0xabce el indice, en 16 bits
+C 0xabd7 medico_cura: Quien paga
+C 0xabdc b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xabe1 era FFh?
+C 0xabe4 el indice, en 16 bits
+C 0xabe8 x2
+C 0xabe9 x4
+C 0xabea x8
+C 0xabeb x16
+C 0xabec x32
+C 0xabed x64
+C 0xabee x65: la ficha de un personaje
+C 0xabef 0xE15A vida
+C 0xabf2 el que toca
+C 0xabfa medico_sangre: Cien de vida por treinta monedas
+C 0xac00 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xac05 el indice, en 16 bits
+C 0xac09 x2
+C 0xac0a x4
+C 0xac0b x8
+C 0xac0c x16
+C 0xac0d x32
+C 0xac0e x64
+C 0xac0f x65: la ficha de un personaje
+C 0xac10 0xE15A vida
+C 0xac13 el que toca
+C 0xac15 la palabra, en DE
+C 0xac23 el indice, en 16 bits
+C 0xac27 x2
+C 0xac28 x4
+C 0xac29 x8
+C 0xac2a x16
+C 0xac2b x32
+C 0xac2c x64
+C 0xac2d x65: la ficha de un personaje
+C 0xac2e 0xE12A personaje 1
+C 0xac31 el que toca
+C 0xac35 b02 suma_dinero: Lo mismo con el dinero
+C 0xac38 mensaje 73: Gracias por colaborar. Tenga, un zumo.
+C 0xac3b b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xac42 paga_quien_2: F9h
+C 0xac45 0xEBF4 quien paga
+C 0xac4a FFh: no hay, o se acaba
+C 0xac50 x2: dos bytes por entrada
+C 0xac55 la palabra, en DE
+C 0xac58 guarda DE, por HL
+C 0xac59 0xEBF0 el precio
+C 0xac5d le_llega: Si el personaje A tiene DE monedas
+C 0xac62 0xEBF0 el precio
+C 0xac65 BC = HL
+C 0xac6e medico_a_todos: Para resucitar, vale un muerto
+C 0xac73 medico_a_quien: A quien
+C 0xac78 b02 a_quien: A quien? A = 1, que este vivo
+C 0xac7d FFh: no hay, o se acaba
+C 0xac83 0xEBF3 lo que se le pide
+C 0xac8b 0xEBF3 lo que se le pide
+C 0xac90 x2: dos bytes por entrada
+C 0xac95 la palabra, en BC
+C 0xac9a el indice, en 16 bits
+C 0xac9e x2
+C 0xac9f x4
+C 0xaca0 x8
+C 0xaca1 x16
+C 0xaca2 x32
+C 0xaca3 x64
+C 0xaca4 x65: la ficha de un personaje
+C 0xaca5 0xE12A personaje 1
+C 0xaca8 el que toca
+C 0xacad medico_cobra: Cobra
+C 0xacb0 mensaje 75: Por lo que veo, no tiene usted nada.
+C 0xacb3 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xacbf 0xEBF4 quien paga
+C 0xacc2 paga: Suma DE al dinero de A, y la ventana
+C 0xacc8 mensaje EB: Ya está usted bien.
+C 0xaccb b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xacce mensaje 76: Cuídese. Vuelva si le ocurre algo.
+C 0xacd1 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xacde medico_resucita_si: Esta muerto
+C 0xace1 devuelve 1
+C 0xace5 mensaje 70: Creo que es demasiado tarde, pero haré todo lo que pueda.
+C 0xace8 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xaced b02 dado: Un numero al azar de 0 a A
+C 0xacf3 medico_resucita_vive: Vive
+C 0xacf6 0xE91A a que nombre apunta F3h
+C 0xacf9 mensaje 71: Era imposible. {nombre} se ha convertido en ceniza.
+C 0xacfd b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xad0a mensaje EC: La operación ha sido un éxito.
+C 0xad0e b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xad12 b01 resucita: Vuelve a la vida sin vida ni magia
+C 0xad15 devuelve 0
+C 0xad1e era 1?
+C 0xad1f medico_veneno_si: Lo tenia
+C 0xad22 devuelve 1
+C 0xad2b devuelve 0
+C 0xad36 medico_catarro_si: Lo tenia
+C 0xad39 devuelve 1
+C 0xad42 devuelve 0
+C 0xad44 mensaje 92: Esto es una iglesia. ¿Qué desea?
+C 0xad47 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xad52 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xad5a b02 elige: Menu de E lineas en HL
+C 0xad5d compara con 255
+C 0xad61 iglesia_alma: A un muerto o a unas cenizas
+C 0xad64 mensaje 94: Rezad. Oh, Dios, salva a estas pobres ovejas.
+C 0xad67 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xad6b mensaje FF: (vacío)
+C 0xad6d mensaje 96: Pedimos un donativo de 900 GP. ¿Está de acuerdo?
+C 0xad6f pregunta: Dice A y pregunta
+C 0xad72 que ha dicho?
+C 0xad76 paga_quien_2: F9h
+C 0xad79 0xEBF5 quien paga
+C 0xad7c compara con 255
+C 0xad82 le_llega: Si el personaje A tiene DE monedas
+C 0xad85 que ha dicho?
+C 0xad88 b02 a_quien: A quien? A = 1, que este vivo
+C 0xad8b compara con 255
+C 0xad8f el indice, en 16 bits
+C 0xad93 x2
+C 0xad94 x4
+C 0xad95 x8
+C 0xad96 x16
+C 0xad97 x32
+C 0xad98 x64
+C 0xad99 x65: la ficha de un personaje
+C 0xad9a 0xE12A personaje 1
+C 0xad9d el que toca
+C 0xada7 iglesia_alma_si: Vuelve
+C 0xadaa mensaje 75: Por lo que veo, no tiene usted nada.
+C 0xadad b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xadb2 0xEBF5 quien paga
+C 0xadb8 paga: Suma DE al dinero de A, y la ventana
+C 0xadbc b01 resucita: Vuelve a la vida sin vida ni magia
+C 0xadbf mensaje EA: El alma de {nombre} ha vuelto.
+C 0xadc2 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xadc6 mensaje 90: Esto es el Departamento de Guardar. ¿Guardáis la partida?
+C 0xadc9 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xadcf si_o_no: Menu de si y no
+C 0xadd2 que ha dicho?
+C 0xadd4 guarda_sram: Los 41 bytes y los cuatro personajes, a la SRAM
+C 0xadd7 mensaje 91: Guardado. Hasta la próxima.
+C 0xadda b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xadde 0xE101 la partida: el nombre
+C 0xade1 0xE256 partida en curso (0 a 2)
+C 0xade4 b01 guarda_partida: Y al reves, a la SRAM
+C 0xadec el indice, en 16 bits
+C 0xadee 0xE107 que personaje es cada uno del grupo
+C 0xadf1 el que toca
+C 0xadf5 el indice, en 16 bits
+C 0xadf9 x2
+C 0xadfa x4
+C 0xadfb x8
+C 0xadfc x16
+C 0xadfd x32
+C 0xadfe x64
+C 0xadff x65: la ficha de un personaje
+C 0xae00 0xE12A personaje 1
+C 0xae03 el que toca
+C 0xae04 BC = HL
+C 0xae06 0xE256 partida en curso (0 a 2)
+C 0xae09 b01 guarda_personaje: Y de BC a la SRAM
+C 0xae0e guarda_personajes: Uno
+C 0xae12 el indice, en 16 bits
+C 0xae16 x2
+C 0xae17 x4
+C 0xae18 x8
+C 0xae19 x16
+C 0xae1a x32
+C 0xae1b x64
+C 0xae1c x65: la ficha de un personaje
+C 0xae1d 0xE15D dinero
+C 0xae20 el que toca
+C 0xae26 le_llega_no: 68h
+C 0xae29 devuelve 1
+C 0xae2c mensaje 68: Lo siento, pero no te llega el dinero.
+C 0xae2f b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xae32 devuelve 0
+C 0xae34 delante: Quien hay delante del grupo
+C 0xae3a con_quien_nadie: Nadie
+C 0xae46 con_quien_nadie: Nadie
+C 0xae50 con_quien_si: Ese
+C 0xae53 mensaje 02: No hay nadie.
+C 0xae56 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xae5f delante: Quien hay delante del grupo
+C 0xae64 a_quien_ataca_no: Nadie
+C 0xae6e mensaje 02: No hay nadie.
+C 0xae71 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xae78 0xE231 Y del grupo, en puntos
+C 0xae7b BC = HL
+C 0xae7d 0xE22F X del grupo, en puntos
+C 0xae81 0xE234 rumbo
+C 0xae84 b02 busca_delante: La ficha de quien hay delante, o detras de un mostrador
+C 0xae88 delante: Quien hay delante del grupo
+C 0xae8d figura_delante_no: Nadie
+C 0xaeaa b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xaead compara con 255
+C 0xaeaf orden_objeto_quien: Ese
+C 0xaeb2 devuelve 0
+C 0xaeb5 el indice, en 16 bits
+C 0xaeb9 x2
+C 0xaeba x4
+C 0xaebb x8
+C 0xaebc x16
+C 0xaebd x32
+C 0xaebe x64
+C 0xaebf x65: la ficha de un personaje
+C 0xaec0 0xE12A personaje 1
+C 0xaec3 el que toca
+C 0xaec4 usa_objeto: Elige uno de los que lleva y lo usa
+C 0xaeda dos cambios que se anulan: cosa del compilador
+C 0xaedc 0xEBF6 la ficha
+C 0xaee0 0xE12A personaje 1
+C 0xaee3 resta de dos parejas
+C 0xaee5 la parte baja
+C 0xaee7 la alta, con lo que se lleve
+C 0xaeed b01 divide_signo: HL = HL / DE, con signo
+C 0xaef1 0xEBF8 el personaje
+C 0xaefa lista_objetos: Y la de sus objetos
+C 0xaefd 0xEBF9 el objeto
+C 0xaf00 compara con 255
+C 0xaf02 usa_objeto_nada: 30h
+C 0xaf05 devuelve 0
+C 0xaf09 usa_objeto_vale: Si vale aqui
+C 0xaf0f devuelve 0
+C 0xaf11 objeto_donde: Si el objeto A vale aqui
+C 0xaf14 que ha dicho?
+C 0xaf15 usa_objeto_gasta: Los cinco primeros y el iman se gastan
+C 0xaf18 mensaje F5: No se puede usar.
+C 0xaf1b b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xaf1e devuelve 0
+C 0xaf20 0xEBF9 el objeto
+C 0xaf23 0xEBF9 el objeto
+C 0xaf26 compara con 5
+C 0xaf28 usa_objeto_quita: Uno menos
+C 0xaf2d usa_objeto_hace: Lo usa
+C 0xaf31 0xEBF8 el personaje
+C 0xaf34 quita_objeto: Un objeto
+C 0xaf3b 0xEBF9 el objeto
+C 0xaf40 x2: dos bytes por entrada
+C 0xaf45 la palabra, en BC
+C 0xaf49 0xEBF6 la ficha
+C 0xaf50 b01 enciende_luz: Luz para A pasos
+C 0xaf53 devuelve 0
+C 0xaf55 b01 mira_gema: El mapa entero, con la gema
+C 0xaf58 devuelve 0
+C 0xaf5d 0xE12A personaje 1
+C 0xaf60 b01 cura: Suma DE a la vida y deja en F5h lo que de verdad ha subido
+C 0xaf66 0xE16B personaje 2
+C 0xaf69 b01 cura: Suma DE a la vida y deja en F5h lo que de verdad ha subido
+C 0xaf6f 0xE1AC personaje 3
+C 0xaf72 b01 cura: Suma DE a la vida y deja en F5h lo que de verdad ha subido
+C 0xaf78 0xE1ED personaje 4
+C 0xaf7b b01 cura: Suma DE a la vida y deja en F5h lo que de verdad ha subido
+C 0xaf7e mensaje 31: Habéis descansado en la tienda. Todos han recuperado fuerzas.
+C 0xaf81 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xaf84 devuelve 0
+C 0xaf86 b01 casilla_delante: La casilla de delante
+C 0xaf8b usa_llave_si: La hay
+C 0xaf8e mensaje F5: No se puede usar.
+C 0xaf91 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xaf94 devuelve 0
+C 0xaf96 pagina_0: La de jugar
+C 0xaf99 b01 pinta_grupo: Los cuatro en la pantalla
+C 0xaf9c sonido 4: abre, o para el tiempo
+C 0xaf9e 0xC001 sonido que se pide
+C 0xafa1 0xE234 rumbo
+C 0xafa5 en 16 bits
+C 0xafab 0xE10E Y
+C 0xafb0 0xE234 rumbo
+C 0xafb4 en 16 bits
+C 0xafba 0xE10D X
+C 0xafc0 b01 pon_mapa: Pone C en el mapa, y en la pantalla si se ve
+C 0xafc3 a_pagina_2: Copia lo que se ve a la pagina 2, letra a letra, para escribir encima
+C 0xafc9 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xafcc devuelve 0
+C 0xafd0 para_tiempo: El tiempo se para A cuadros del juego
+C 0xafd3 devuelve 0
+C 0xafd5 0xE113 lugar
+C 0xafd8 compara con 10
+C 0xafda usa_pico_plata_no: 5Fh
+C 0xafdd 0xE10D X
+C 0xafe0 compara con 32
+C 0xafe2 usa_pico_plata_no: 5Fh
+C 0xafe5 0xE10E Y
+C 0xafe8 compara con 3
+C 0xafea usa_pico_plata_no: 5Fh
+C 0xafed ficha +0x1C: arma 15, el Tenno Tsurugi
+C 0xaff0 donde esta ese dato
+C 0xaff1 pone: arma 15, el Tenno Tsurugi
+C 0xaff3 mensaje 5D: Al cavar con el pico de plata ha salido la espada del cielo.
+C 0xaff6 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xaff9 devuelve 0
+C 0xaffb mensaje 5F: Habéis cavado con el pico de plata, pero no ha salido nada.
+C 0xaffe b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb001 devuelve 0
+C 0xb003 0xE113 lugar
+C 0xb006 compara con 10
+C 0xb008 usa_pico_oro_no: 60h
+C 0xb00b 0xE10D X
+C 0xb00e compara con 19
+C 0xb010 usa_pico_oro_no: 60h
+C 0xb013 0xE10E Y
+C 0xb016 compara con 44
+C 0xb018 usa_pico_oro_no: 60h
+C 0xb01b ficha +0x24: armadura 7, la de la tierra
+C 0xb01e donde esta ese dato
+C 0xb01f pone: armadura 7, la de la tierra
+C 0xb021 mensaje 5E: Al cavar con el pico de oro ha salido la armadura de la tierra.
+C 0xb024 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb027 devuelve 0
+C 0xb029 mensaje 60: Habéis cavado con el pico de oro, pero no ha salido nada.
+C 0xb02c b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb02f devuelve 0
+C 0xb031 musica 11: el cuerno de plata
+C 0xb033 0xC000 musica que se pide
+C 0xb038 b01 espera_cuadros: Espera A cuadros
+C 0xb03b 0xE938 se esta en una pelea
+C 0xb03e es cero?
+C 0xb03f usa_cuerno_mapa: Alguien tiene que llevar la marca de la serpiente
+C 0xb042 mensaje 5C: Habéis tocado el cuerno de plata, pero no ha pasado nada.
+C 0xb048 musica 5: la pelea
+C 0xb04a 0xC000 musica que se pide
+C 0xb04d devuelve 0
+C 0xb04f hay_marca_serpiente: Si alguno de los cuatro la lleva
+C 0xb052 que ha dicho?
+C 0xb053 usa_cuerno_nada: 5Ch
+C 0xb056 0xE10D X
+C 0xb05b usa_cuerno_nada: 5Ch
+C 0xb05e 0xE10E Y
+C 0xb061 compara con 59
+C 0xb063 usa_cuerno_serpiente: La serpiente se hunde
+C 0xb066 0xE10E Y
+C 0xb069 compara con 56
+C 0xb06b usa_cuerno_nada: 5Ch
+C 0xb070 0xC3BB X = 10, Y = 59: la serpiente
+C 0xb073 0xC3BA X = 10, Y = 58
+C 0xb076 0xC3B9 X = 10, Y = 57
+C 0xb079 0xC3B8 el mapa en X = 10, Y = 56
+C 0xb07e 0xE935 hay que volver a pintar el sitio
+C 0xb081 0xE10E Y
+C 0xb084 compara con 59
+C 0xb086 usa_cuerno_fin: Vuelve la musica
+C 0xb089 mensaje F8: Al sonar el cuerno de plata, la serpiente roja se ha hundido en el fondo del mar.
+C 0xb08c b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb08f usa_cuerno_fin: Vuelve la musica
+C 0xb092 mensaje 5C: Habéis tocado el cuerno de plata, pero no ha pasado nada.
+C 0xb095 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb098 0xE113 lugar
+C 0xb09b b01 musica_de: La musica del lugar A
+C 0xb09e 0xC000 musica que se pide
+C 0xb0a1 devuelve 0
+C 0xb0a3 0xE168 marcas del 1
+C 0xb0a8 hay_marca_serpiente_si: Si
+C 0xb0ab 0xE1A9 marcas del 2
+C 0xb0b0 hay_marca_serpiente_si: Si
+C 0xb0b3 0xE1EA marcas del 3
+C 0xb0b8 hay_marca_serpiente_si: Si
+C 0xb0bb 0xE22B marcas del 4
+C 0xb0c0 hay_marca_serpiente_no: No
+C 0xb0c3 devuelve 1
+C 0xb0c6 devuelve 0
+C 0xb0c8 mensaje D3: Usáis el imán de corazones y volvéis al castillo de Lord British.
+C 0xb0cb b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb119 0xEBFA el objeto
+C 0xb11d b02 clase_sitio: Que columna de las tablas de hechizos y objetos toca
+C 0xb123 0xEBFA el objeto
+C 0xb128 x2
+C 0xb129 x4
+C 0xb12a x8
+C 0xb133 0xEBFB lo que dice la tabla
+C 0xb13b objeto_donde_fin: 0, 1 o 2
+C 0xb141 es cero?
+C 0xb147 x2
+C 0xb148 x4
+C 0xb149 x8
+C 0xb150 0xEBFB lo que dice la tabla
+C 0xb153 0xEBFB lo que dice la tabla
+C 0xb16b b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xb16e 0xEBFC quien da
+C 0xb171 compara con 255
+C 0xb173 dar_quien: Quien da
+C 0xb176 devuelve 0
+C 0xb179 figura_delante: Que figura es, o FFh
+C 0xb180 dar_que: 5Bh
+C 0xb188 x2
+C 0xb189 x4
+C 0xb18a x8
+C 0xb18b x16
+C 0xb18c x32
+C 0xb18d x64
+C 0xb18e x65: la ficha de un personaje
+C 0xb18f 0xE16A lleva la flor
+C 0xb192 el que toca
+C 0xb197 dar_flor: La flor
+C 0xb19a mensaje CE: No tienes nada que darle.
+C 0xb1a0 devuelve 0
+C 0xb1a9 x2
+C 0xb1aa x4
+C 0xb1ab x8
+C 0xb1ac x16
+C 0xb1ad x32
+C 0xb1ae x64
+C 0xb1af x65: la ficha de un personaje
+C 0xb1b0 0xE157 iman de corazones
+C 0xb1b3 el que toca
+C 0xb1b5 es cero?
+C 0xb1b6 dar_flor_primera: El primero
+C 0xb1bc dar_flor_dice: Lo que contesta
+C 0xb1c4 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb1cc x2
+C 0xb1cd x4
+C 0xb1ce x8
+C 0xb1cf x16
+C 0xb1d0 x32
+C 0xb1d1 x64
+C 0xb1d2 x65: la ficha de un personaje
+C 0xb1d3 0xE157 iman de corazones
+C 0xb1d6 el que toca
+C 0xb1d9 devuelve 0
+C 0xb1e4 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xb1ec b02 elige: Menu de E lineas en HL
+C 0xb1f0 FFh: no hay, o se acaba
+C 0xb1f2 dar_cual: Cual, que no lo lleve puesto
+C 0xb1f5 devuelve 0
+C 0xb1fa elige_cosa: Elige un objeto, arma o armadura de los que lleva
+C 0xb1fd 0xEBFD que cosa
+C 0xb20a b02 a_quien: A quien? A = 1, que este vivo
+C 0xb20e FFh: no hay, o se acaba
+C 0xb210 dar_da: Se lo da
+C 0xb213 devuelve 0
+C 0xb217 x2: dos bytes por entrada
+C 0xb218 BC = HL
+C 0xb21a x2: dos bytes por entrada
+C 0xb229 la palabra, en BC
+C 0xb22d guarda DE, por HL
+C 0xb22e 0xEBFE que clase de cosa
+C 0xb232 0xEBFD que cosa
+C 0xb236 0xEBFD que cosa
+C 0xb23f 0xEBFE que clase de cosa
+C 0xb247 la palabra, en BC
+C 0xb24b 0xEBFD que cosa
+C 0xb24f 0xEBFC quien da
+C 0xb253 mensaje F3: Entregado.
+C 0xb256 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb259 devuelve 0
+C 0xb25b 0xEC00 la clase de cosa
+C 0xb25f el indice, en 16 bits
+C 0xb262 x2: dos bytes por entrada
+C 0xb263 BC = HL
+C 0xb265 x2: dos bytes por entrada
+C 0xb26b 0xEC04 la clase de cosa
+C 0xb272 0xEC04 la clase de cosa
+C 0xb275 la palabra, en BC
+C 0xb27a el indice, en 16 bits
+C 0xb27e x2
+C 0xb27f x4
+C 0xb280 x8
+C 0xb281 x16
+C 0xb282 x32
+C 0xb283 x64
+C 0xb284 x65: la ficha de un personaje
+C 0xb285 0xE12A personaje 1
+C 0xb288 el que toca
+C 0xb289 0xEC02 la ficha
+C 0xb293 0xEC01 la cosa
+C 0xb299 era FFh?
+C 0xb29a elige_cosa_nada: FEh
+C 0xb2a3 elige_cosa_mira: Si es arma o armadura
+C 0xb2a6 dice_nada: 30h
+C 0xb2ac 0xEC00 la clase de cosa
+C 0xb2af es cero?
+C 0xb2b0 elige_cosa_fin: La que sea
+C 0xb2b4 era 1?
+C 0xb2b5 elige_cosa_armadura: Armadura
+C 0xb2b9 el indice, en 16 bits
+C 0xb2bb trae DE, por HL
+C 0xb2bc 0xEC02 la ficha
+C 0xb2c1 ficha +0x0D: armas que tiene
+C 0xb2c5 armas que tiene
+C 0xb2c6 elige_cosa_una: Solo tiene una
+C 0xb2ca el indice, en 16 bits
+C 0xb2cc trae DE, por HL
+C 0xb2cd 0xEC02 la ficha
+C 0xb2d2 ficha +0x1D: armaduras que tiene
+C 0xb2d5 donde esta ese dato
+C 0xb2d6 armaduras que tiene
+C 0xb2d8 era 1?
+C 0xb2d9 elige_cosa_fin: La que sea
+C 0xb2dc 0xEC00 la clase de cosa
+C 0xb2df era 1?
+C 0xb2e0 elige_cosa_puesta: La que lleva
+C 0xb2e3 ficha +0x37: arma puesta
+C 0xb2e6 donde esta ese dato
+C 0xb2e7 arma puesta
+C 0xb2e8 elige_cosa_compara: Es esa?
+C 0xb2eb ficha +0x38: armadura puesta
+C 0xb2ee donde esta ese dato
+C 0xb2ef armadura puesta
+C 0xb2f0 0xEC01 la cosa
+C 0xb2f5 elige_cosa_fin: La que sea
+C 0xb2fa b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb300 0xEC01 la cosa
+C 0xb306 mensaje 30: {nombre} no lleva nada.
+C 0xb309 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb331 esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xb334 b01 a_screen_5: Pasa a SCREEN 5
+C 0xb341 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb348 estado_uno: Uno
+C 0xb34f estado_uno: Uno
+C 0xb356 estado_uno: Uno
+C 0xb35d estado_uno: Uno
+C 0xb376 b01 menu: Un menu con cursor
+C 0xb379 suelta lo que se le ha pasado por la pila
+C 0xb37d FFh: no hay, o se acaba
+C 0xb37f estado_fin: Vuelve
+C 0xb382 cambia_ropa: Lo que lleva uno
+C 0xb385 borra_pagina: Rellena de negro la SCREEN 5
+C 0xb388 estado_pinta: Los cuatro
+C 0xb38b b01 a_screen_4: Vuelve a SCREEN 4
+C 0xb38e pagina_2: La de los mensajes
+C 0xb391 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xb394 b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0xb399 b01 pon_colores: De golpe
+C 0xb39c devuelve 0
+C 0xb3a0 el indice, en 16 bits
+C 0xb3a4 x2
+C 0xb3a5 x4
+C 0xb3a6 x8
+C 0xb3a7 x16
+C 0xb3a8 x32
+C 0xb3a9 x64
+C 0xb3aa x65: la ficha de un personaje
+C 0xb3ab 0xE12A personaje 1
+C 0xb3ae el que toca
+C 0xb3af 0xEC07 la ficha
+C 0xb3b7 0xEC06 la columna
+C 0xb3ba x2
+C 0xb3bb x4
+C 0xb3bc x8
+C 0xb3bf b02 pon_retrato: Copia el retrato del oficio C a la pantalla
+C 0xb3c8 0xEC06 la columna
+C 0xb3cf 0xEC07 la ficha
+C 0xb3d2 0xEC07 la ficha
+C 0xb3da el indice, en 16 bits
+C 0xb3e0 0xEC06 la columna
+C 0xb3e3 escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xb3ee 0xEC06 la columna
+C 0xb3f3 0xEC07 la ficha
+C 0xb3f6 0xEC07 la ficha
+C 0xb3fe el indice, en 16 bits
+C 0xb407 escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xb412 0xEC06 la columna
+C 0xb417 0xEC07 la ficha
+C 0xb41a 0xEC07 la ficha
+C 0xb422 el indice, en 16 bits
+C 0xb428 0xEC06 la columna
+C 0xb42b escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xb436 0xEC06 la columna
+C 0xb43b 0xEC07 la ficha
+C 0xb43e 0xEC07 la ficha
+C 0xb446 el indice, en 16 bits
+C 0xb44c 0xEC06 la columna
+C 0xb44f escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xb45a 0xEC06 la columna
+C 0xb462 0xEC07 la ficha
+C 0xb465 ficha +0x3B: magia maxima
+C 0xb468 donde esta ese dato
+C 0xb46a el indice, en 16 bits
+C 0xb470 0xEC06 la columna
+C 0xb473 escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xb47e 0xEC06 la columna
+C 0xb487 0xEC07 la ficha
+C 0xb48a ficha +0x39: vida maxima
+C 0xb48d donde esta ese dato
+C 0xb48e vida maxima
+C 0xb491 en HL
+C 0xb496 0xEC06 la columna
+C 0xb4a4 0xEC06 la columna
+C 0xb4a9 0xEC07 la ficha
+C 0xb4ac 0xEC07 la ficha
+C 0xb4af ficha +0x3C: experiencia
+C 0xb4b2 donde esta ese dato
+C 0xb4b3 experiencia
+C 0xb4b6 en HL
+C 0xb4bb 0xEC06 la columna
+C 0xb4be escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xb4ce 0xEC07 la ficha
+C 0xb4d1 ficha +0x33: dinero
+C 0xb4d4 donde esta ese dato
+C 0xb4d5 dinero
+C 0xb4d8 en HL
+C 0xb4dc escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xb4f6 el indice, en 16 bits
+C 0xb4fa x2
+C 0xb4fb x4
+C 0xb4fc x8
+C 0xb4fd x16
+C 0xb4fe x32
+C 0xb4ff x64
+C 0xb500 x65: la ficha de un personaje
+C 0xb501 0xE12A personaje 1
+C 0xb504 el que toca
+C 0xb505 0xEC09 la ficha
+C 0xb509 0xEC0B arma o armadura
+C 0xb50c compara con 2
+C 0xb50f borra_pagina: Rellena de negro la SCREEN 5
+C 0xb512 0xEC09 la ficha
+C 0xb51f b02 pon_retrato: Copia el retrato del oficio C a la pantalla
+C 0xb524 ropa_nombres: Su raza y su oficio
+C 0xb527 0xEC0B arma o armadura
+C 0xb52c 0xEC09 la ficha
+C 0xb530 ropa_marcas: Sus marcas
+C 0xb534 0xEC0B arma o armadura
+C 0xb539 ropa_titulo: Su titulo
+C 0xb544 es cero?
+C 0xb545 ropa_titulo: Su titulo
+C 0xb552 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb559 0xEC0B arma o armadura
+C 0xb55c es cero?
+C 0xb55d ropa_titulo_arma: Arma
+C 0xb563 ropa_elige: Elige
+C 0xb56d 0xEC0B arma o armadura
+C 0xb570 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb578 0xEC0B arma o armadura
+C 0xb57b es cero?
+C 0xb57c ropa_lista_arma: Las armas
+C 0xb582 ropa_lista_va: A la lista
+C 0xb589 0xEC09 la ficha
+C 0xb594 FFh: no hay, o se acaba
+C 0xb596 ropa_sigue: La otra lista
+C 0xb599 es cero?
+C 0xb59b ropa_pon_arma: Se pone el arma
+C 0xb59f 0xEC09 la ficha
+C 0xb5a4 b01 puede_armadura: Lo mismo con la armadura E
+C 0xb5ab ropa_otra: Una
+C 0xb5ae ficha +0x38: armadura puesta
+C 0xb5b1 donde esta ese dato
+C 0xb5b2 pone: armadura puesta
+C 0xb5b3 ropa_sigue: La otra lista
+C 0xb5b7 0xEC09 la ficha
+C 0xb5bc b01 puede_arma: Si el oficio de HL puede con el arma E
+C 0xb5c3 ropa_otra: Una
+C 0xb5c6 ficha +0x37: arma puesta
+C 0xb5c9 donde esta ese dato
+C 0xb5ca pone: arma puesta
+C 0xb5cb 0xEC0B arma o armadura
+C 0xb5cf 0xEC0B arma o armadura
+C 0xb5d2 ropa_dos: Las dos listas
+C 0xb5df di_raza: El nombre de la raza C
+C 0xb5ec di_oficio: El del oficio C
+C 0xb5f1 0xEC0C marcas o tablillas
+C 0xb5f4 es cero?
+C 0xb5f6 ropa_marcas_0: Las marcas
+C 0xb5f9 ficha +0x3F: tablillas
+C 0xb5fc donde esta ese dato
+C 0xb5fd tablillas
+C 0xb5fe ropa_marcas_ya: Los cuatro bits
+C 0xb601 ficha +0x3E: marcas
+C 0xb604 donde esta ese dato
+C 0xb605 marcas
+C 0xb606 0xEC0D los cuatro bits
+C 0xb60d 0xEC0E la fila
+C 0xb618 b01 por_2n_16: HL por 2 elevado a B
+C 0xb61c 0xEC0D los cuatro bits
+C 0xb620 ropa_marcas_sigue: El siguiente
+C 0xb623 0xEC0C marcas o tablillas
+C 0xb626 es cero?
+C 0xb627 ropa_marcas_marca: Una marca
+C 0xb62b 0xEC0E la fila
+C 0xb630 0xEC0E la fila
+C 0xb636 di_carta: El de la tablilla C
+C 0xb639 ropa_marcas_sigue: El siguiente
+C 0xb63d 0xEC0E la fila
+C 0xb642 0xEC0E la fila
+C 0xb648 di_senal: El de la marca C
+C 0xb64d ropa_marcas_bit: Uno
+C 0xb651 0xEC11 la columna
+C 0xb657 0xEC0F la ficha
+C 0xb65a ficha +0x37: arma puesta
+C 0xb65d donde esta ese dato
+C 0xb663 0xEC11 la columna
+C 0xb668 0xEC0F la ficha
+C 0xb66c ficha +0x0D: armas que tiene
+C 0xb66f donde esta ese dato
+C 0xb670 BC = HL
+C 0xb673 lista_cosas: Una lista de lo que tiene, con cuantas
+C 0xb676 suelta lo que se le ha pasado por la pila
+C 0xb67c 0xEC14 la columna
+C 0xb682 0xEC12 la ficha
+C 0xb685 ficha +0x38: armadura puesta
+C 0xb688 donde esta ese dato
+C 0xb68e 0xEC14 la columna
+C 0xb693 0xEC12 la ficha
+C 0xb697 ficha +0x1D: armaduras que tiene
+C 0xb69a donde esta ese dato
+C 0xb69b BC = HL
+C 0xb69e lista_cosas: Una lista de lo que tiene, con cuantas
+C 0xb6a1 suelta lo que se le ha pasado por la pila
+C 0xb6b3 ficha +0x25: objetos
+C 0xb6b6 donde esta ese dato
+C 0xb6b7 BC = HL
+C 0xb6ba lista_cosas: Una lista de lo que tiene, con cuantas
+C 0xb6bd suelta lo que se le ha pasado por la pila
+C 0xb6ce 0xEC15 la ficha
+C 0xb6d6 0xEC15 la ficha
+C 0xb6da HL = BC
+C 0xb6dc 0xEC17 puntero a las cuentas
+C 0xb6e0 0xEC15 la ficha
+C 0xb6e8 un sitio de la pila
+C 0xb6ed el indice, en 16 bits
+C 0xb6ef x2: dos bytes por entrada
+C 0xb6f4 la palabra, en BC
+C 0xb6f8 un sitio de la pila
+C 0xb6fd 0xEC15 la ficha
+C 0xb704 lista_ventana: La ventana
+C 0xb709 lista_fin: Suelta la pila
+C 0xb718 ventana: Dibuja una ventana
+C 0xb71f 0xEC1A la columna
+C 0xb723 0xEC1B la fila
+C 0xb727 0xEC1D cuantas lineas van
+C 0xb72a 0xEC1E la linea de la que lleva puesta
+C 0xb72e un sitio de la pila
+C 0xb732 lo que hay guardado ahi
+C 0xb733 0xEC19 la cosa
+C 0xb737 el indice, en 16 bits
+C 0xb739 trae DE, por HL
+C 0xb73a 0xEC17 puntero a las cuentas
+C 0xb73f 0xEC17 puntero a las cuentas
+C 0xb742 un sitio de la pila
+C 0xb747 lista_menu: Elige
+C 0xb74a 0xEC17 puntero a las cuentas
+C 0xb750 0xEC17 puntero a las cuentas
+C 0xb757 lista_sigue: La siguiente
+C 0xb75a 0xEC1B la fila
+C 0xb75f 0xEC1B la fila
+C 0xb762 0xEC19 la cosa
+C 0xb765 0xEC1D cuantas lineas van
+C 0xb76a en 16 bits
+C 0xb76c un sitio de la pila
+C 0xb772 un sitio de la pila
+C 0xb778 0xEC19 la cosa
+C 0xb77c 0xEC1B la fila
+C 0xb783 0xEC1B la fila
+C 0xb788 lista_escribe: Su nombre
+C 0xb790 0xEC1A la columna
+C 0xb794 pon_cursor: Donde va la letra siguiente
+C 0xb7a0 0xEC1D cuantas lineas van
+C 0xb7a8 un sitio de la pila
+C 0xb7ad el indice, en 16 bits
+C 0xb7af x2: dos bytes por entrada
+C 0xb7b4 la palabra, en BC
+C 0xb7b8 0xEC19 la cosa
+C 0xb7bc 0xEC1B la fila
+C 0xb7c0 0xEC1A la columna
+C 0xb7c6 es cero?
+C 0xb7c8 lista_cifra: Dos cifras
+C 0xb7cb un sitio de la pila
+C 0xb7cf lo que hay guardado ahi
+C 0xb7d2 lista_sigue: La siguiente
+C 0xb7d8 0xEC1B la fila
+C 0xb7dd 0xEC1A la columna
+C 0xb7e3 0xEC1C cuantas hay
+C 0xb7ea escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0xb7f1 0xEC19 la cosa
+C 0xb7f4 lista_otra: Una
+C 0xb7f7 0xEC1E la linea de la que lleva puesta
+C 0xb7fb 0xEC1D cuantas lineas van
+C 0xb803 b02 elige_desde: Menu de E lineas en HL, con el cursor en la C
+C 0xb806 compara con 255
+C 0xb808 lista_cual: Que cosa es esa linea
+C 0xb80d lista_fin: Suelta la pila
+C 0xb811 en 16 bits
+C 0xb813 un sitio de la pila
+C 0xb819 suelta lo que se le ha pasado por la pila
+C 0xb81f b01 hay_cofre: Si hay un cofre
+C 0xb822 que ha dicho?
+C 0xb823 abrir_flor: En Ambrosia, la casilla 1Bh es una flor
+C 0xb828 b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xb82b compara con 255
+C 0xb82d abrir_quien: Quien lo abre
+C 0xb830 devuelve 0
+C 0xb833 el indice, en 16 bits
+C 0xb837 x2
+C 0xb838 x4
+C 0xb839 x8
+C 0xb83a x16
+C 0xb83b x32
+C 0xb83c x64
+C 0xb83d x65: la ficha de un personaje
+C 0xb83e 0xE12A personaje 1
+C 0xb841 el que toca
+C 0xb844 b01 abre_cofre: Abre un cofre
+C 0xb847 devuelve 0
+C 0xb849 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xb84c era 1?
+C 0xb84d abrir_nada: 0Fh
+C 0xb850 b01 casilla_grupo: La casilla en que se esta
+C 0xb853 compara con 27
+C 0xb855 abrir_nada: 0Fh
+C 0xb85a b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xb85d compara con 255
+C 0xb85f abrir_flor_quien: Quien la coge
+C 0xb862 devuelve 0
+C 0xb865 el indice, en 16 bits
+C 0xb869 x2
+C 0xb86a x4
+C 0xb86b x8
+C 0xb86c x16
+C 0xb86d x32
+C 0xb86e x64
+C 0xb86f x65: la ficha de un personaje
+C 0xb870 0xE16A lleva la flor
+C 0xb873 el que toca
+C 0xb876 es cero?
+C 0xb877 abrir_flor_primera: Aun no llevaba
+C 0xb87d abrir_flor_ya: Solo una por persona
+C 0xb885 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb88a el indice, en 16 bits
+C 0xb88e x2
+C 0xb88f x4
+C 0xb890 x8
+C 0xb891 x16
+C 0xb892 x32
+C 0xb893 x64
+C 0xb894 x65: la ficha de un personaje
+C 0xb895 0xE16A lleva la flor
+C 0xb898 el que toca
+C 0xb89b devuelve 0
+C 0xb89d mensaje 0F: No hay nada.
+C 0xb8a0 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb8a3 devuelve 0
+C 0xb8a5 0xE199 comida del 2
+C 0xb8a9 0xE158 comida
+C 0xb8ae 0xE1DA comida del 3
+C 0xb8b3 0xE21B comida del 4
+C 0xb8b9 b01 parte_2n_16: HL entre 2 elevado a B
+C 0xb8bc 0xE21B comida del 4
+C 0xb8bf 0xE1DA comida del 3
+C 0xb8c2 0xE199 comida del 2
+C 0xb8c5 0xE158 comida
+C 0xb8c8 mensaje 12: Habéis repartido la comida entre todos.
+C 0xb8cb b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb8ce devuelve 0
+C 0xb8da paga_quien: Quien paga, y su dinero
+C 0xb8dd 0xEC1F quien da
+C 0xb8e0 era FFh?
+C 0xb8e1 dinero_cuanto: Cuanto
+C 0xb8e5 dinero_fin: Suelta la pila
+C 0xb8f0 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xb8f8 b02 elige: Menu de E lineas en HL
+C 0xb8fb compara con 255
+C 0xb8fd dinero_a_quien: A quien
+C 0xb901 dinero_fin: Suelta la pila
+C 0xb906 b02 a_quien: A quien? A = 1, que este vivo
+C 0xb90b FFh: no hay, o se acaba
+C 0xb90d dinero_pasa: Lo que tenga, si no le llega
+C 0xb911 dinero_fin: Suelta la pila
+C 0xb916 x2: dos bytes por entrada
+C 0xb91b la palabra, en DE
+C 0xb91e 0xEC1F quien da
+C 0xb925 0xEC1F quien da
+C 0xb92b x2
+C 0xb92c x4
+C 0xb92d x8
+C 0xb92e x16
+C 0xb92f x32
+C 0xb930 x64
+C 0xb931 x65: la ficha de un personaje
+C 0xb932 0xE15D dinero
+C 0xb935 el que toca
+C 0xb937 la palabra a la que apunta
+C 0xb93a en HL
+C 0xb93b compara dos parejas
+C 0xb93e acarreo: la primera es menor
+C 0xb93f dinero_pasa_ya: Resta y suma
+C 0xb94b 0xEC1F quien da
+C 0xb952 x2
+C 0xb953 x4
+C 0xb954 x8
+C 0xb955 x16
+C 0xb956 x32
+C 0xb957 x64
+C 0xb958 x65: la ficha de un personaje
+C 0xb959 0xE12A personaje 1
+C 0xb95c el que toca
+C 0xb95d b02 suma_dinero: Lo mismo con el dinero
+C 0xb963 el indice, en 16 bits
+C 0xb967 x2
+C 0xb968 x4
+C 0xb969 x8
+C 0xb96a x16
+C 0xb96b x32
+C 0xb96c x64
+C 0xb96d x65: la ficha de un personaje
+C 0xb96e 0xE12A personaje 1
+C 0xb971 el que toca
+C 0xb972 b02 suma_dinero: Lo mismo con el dinero
+C 0xb975 mensaje DE: Le ha dado {cosa} GP.
+C 0xb978 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb985 el indice, en 16 bits
+C 0xb989 x2
+C 0xb98a x4
+C 0xb98b x8
+C 0xb98c x16
+C 0xb98d x32
+C 0xb98e x64
+C 0xb98f x65: la ficha de un personaje
+C 0xb990 0xE15D dinero
+C 0xb993 el que toca
+C 0xb994 la palabra a la que apunta
+C 0xb997 en HL
+C 0xb99a b01 cifra_mensaje: Deja el numero HL como texto E de los mensajes
+C 0xb9a3 ventana: Dibuja una ventana
+C 0xb9b0 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0xb9b6 el indice, en 16 bits
+C 0xb9ba x2
+C 0xb9bb x4
+C 0xb9bc x8
+C 0xb9bd x16
+C 0xb9be x32
+C 0xb9bf x64
+C 0xb9c0 x65: la ficha de un personaje
+C 0xb9c1 0xE12A personaje 1
+C 0xb9c4 el que toca
+C 0xb9c6 b02 suma_dinero: Lo mismo con el dinero
+C 0xb9ca ventana_dinero: Una ventana con lo que tiene
+C 0xb9ce mensaje F9: ¿Quién paga?
+C 0xb9d2 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xb9d6 paga_quien: Quien paga, y su dinero
+C 0xb9da b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xb9de FFh: no hay, o se acaba
+C 0xb9e0 paga_quien_fin: Ese
+C 0xb9e3 ventana_dinero: Una ventana con lo que tiene
+C 0xb9ee b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xb9f1 compara con 255
+C 0xb9f3 rezar_quien: Quien reza
+C 0xb9f6 devuelve 0
+C 0xb9f9 sonido 15: reza
+C 0xb9fb 0xC001 sonido que se pide
+C 0xba00 b02 destello: La pantalla se pone blanca A veces
+C 0xba03 0xE113 lugar
+C 0xba0d 0xE10D X
+C 0xba10 compara con 48
+C 0xba12 rezar_nada: 57h
+C 0xba15 0xE10E Y
+C 0xba18 compara con 48
+C 0xba1a rezar_nada: 57h
+C 0xba21 x2
+C 0xba22 x4
+C 0xba23 x8
+C 0xba24 x16
+C 0xba25 x32
+C 0xba26 x64
+C 0xba27 x65: la ficha de un personaje
+C 0xba28 0xE156 cuerno de plata
+C 0xba2b el que toca
+C 0xba2e mensaje 56: Una voz ha sonado de no se sabe dónde: «{nombre}, bienvenido. En respuesta a tu oración, te concedo 
+C 0xba31 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xba34 devuelve 0
+C 0xba36 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xba39 compara con 5
+C 0xba3b rezar_exodus: Delante de los altares de Exodus, con las cuatro tablillas
+C 0xba3f figura_delante: Que figura es, o FFh
+C 0xba43 era 1?
+C 0xba44 rezar_exodus: Delante de los altares de Exodus, con las cuatro tablillas
+C 0xba48 0xEC20 quien reza
+C 0xba56 b01 por_2n_16: HL por 2 elevado a B
+C 0xba61 x2
+C 0xba62 x4
+C 0xba63 x8
+C 0xba64 x16
+C 0xba65 x32
+C 0xba66 x64
+C 0xba67 x65: la ficha de un personaje
+C 0xba68 0xE169 tablillas del 1
+C 0xba6b el que toca
+C 0xba70 rezar_exodus: Delante de los altares de Exodus, con las cuatro tablillas
+C 0xba74 0xEC20 quien reza
+C 0xba7b x2
+C 0xba7c x4
+C 0xba7d x8
+C 0xba7e x16
+C 0xba7f x32
+C 0xba80 x64
+C 0xba81 x65: la ficha de un personaje
+C 0xba82 0xE169 tablillas del 1
+C 0xba85 el que toca
+C 0xba93 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xba97 recupera un solo byte
+C 0xba9d b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xbaa0 devuelve 0
+C 0xbaa2 0xE113 lugar
+C 0xbaa5 es cero?
+C 0xbaa6 rezar_nada: 57h
+C 0xbaa9 tienen_cuatro: Si entre todos tienen las cuatro tablillas
+C 0xbaac que ha dicho?
+C 0xbaad rezar_nada: 57h
+C 0xbab5 rezar_nada: 57h
+C 0xbab8 0xE10D X
+C 0xbabf rezar_nada: 57h
+C 0xbac2 altares: Poner las cuatro tablillas
+C 0xbac6 mensaje 57: Eres una persona de mucha fe.
+C 0xbac9 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xbacc devuelve 0
+C 0xbace 0xE1AA tablillas del 2
+C 0xbad1 0xE169 tablillas del 1
+C 0xbad5 0xE1EB tablillas del 3
+C 0xbad9 0xE22C tablillas del 4
+C 0xbadf tienen_cuatro_no: No
+C 0xbae2 devuelve 1
+C 0xbae5 devuelve 0
+C 0xbaeb vacia_gente: Ya no hay nadie en el castillo
+C 0xbaf0 b01 espera_cuadros: Espera A cuadros
+C 0xbaf3 pagina_0: La de jugar
+C 0xbaf6 musica 13: silencio
+C 0xbaf8 0xC000 musica que se pide
+C 0xbafb paleta_exodus: La pone
+C 0xbb00 b01 pon_colores: De golpe
+C 0xbb05 b01 espera_cuadros: Espera A cuadros
+C 0xbb08 musica 12: los altares de Exodus
+C 0xbb0a 0xC000 musica que se pide
+C 0xbb12 b01 espera_cuadros: Espera A cuadros
+C 0xbb1a mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0xbb28 b01 cursor_nuevo: El cursor aun no esta puesto
+C 0xbb2c 0xEC21 alguna mal
+C 0xbb2f compara con 4
+C 0xbb31 altares_mira: Alguna mal
+C 0xbb39 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0xbb3e b01 espera_cuadros: Espera A cuadros
+C 0xbb57 b01 menu: Un menu con cursor
+C 0xbb5a suelta lo que se le ha pasado por la pila
+C 0xbb5e 0xEC22 la tablilla
+C 0xbb61 sonido 17: pone una tablilla
+C 0xbb63 0xC001 sonido que se pide
+C 0xbb68 b01 espera_cuadros: Espera A cuadros
+C 0xbb6d el indice, en 16 bits
+C 0xbb78 altares_sigue: El siguiente
+C 0xbb7d 0xEC21 alguna mal
+C 0xbb82 altares_otro: Uno
+C 0xbb87 b01 espera_cuadros: Espera A cuadros
+C 0xbb8a 0xEC21 alguna mal
+C 0xbb8d es cero?
+C 0xbb8e altares_bien: Todas bien
+C 0xbb94 pagina_0: La de jugar
+C 0xbb97 musica 13: silencio
+C 0xbb99 0xC000 musica que se pide
+C 0xbb9c sonido 18: se hunde el castillo
+C 0xbb9e 0xC001 sonido que se pide
+C 0xbba8 b01 espera_cuadros: Espera A cuadros
+C 0xbbab exodus_cae: Todos los altares cerrados
+C 0xbbae ankh: El castillo a la luz, y el Ankh
+C 0xbbb1 prepara_huida: Marca esas casillas en la copia del mapa
+C 0xbbb4 pagina_0: La de jugar
+C 0xbbba 0xE872 los que hay a la vista: doce fichas de doce bytes
+C 0xbbc1 es FFh, el final?
+C 0xbbc2 era FFh?
+C 0xbbc3 vacia_gente_fin: Ni por salir
+C 0xbbc7 es cero?
+C 0xbbc8 vacia_gente_otro: Otro
+C 0xbbcd vacia_gente_otro: Otro
+C 0xbbd2 0xE7EE la gente del lugar: 34 fichas de cuatro bytes
+C 0xbbd6 pagina_0: La de jugar
+C 0xbbd9 b01 pinta_grupo: Los cuatro en la pantalla
+C 0xbbe2 resta de dos parejas
+C 0xbbe4 la parte baja
+C 0xbbe6 la alta, con lo que se lleve
+C 0xbbe8 0xE25C X de lo que se ve, en puntos
+C 0xbbee resta de dos parejas
+C 0xbbf0 la parte baja
+C 0xbbf2 la alta, con lo que se lleve
+C 0xbbf6 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xbc01 pon_casilla_punto: La casilla C en el punto X = HL, Y = DE del mapa
+C 0xbc0c pon_casilla_punto: La casilla C en el punto X = HL, Y = DE del mapa
+C 0xbc17 pon_casilla_punto: La casilla C en el punto X = HL, Y = DE del mapa
+C 0xbc22 pon_casilla_punto: La casilla C en el punto X = HL, Y = DE del mapa
+C 0xbc25 a_pagina_2: Copia lo que se ve a la pagina 2, letra a letra, para escribir encima
+C 0xbc2a b01 enciende: Los colores, poco a poco
+C 0xbc2f b01 espera_cuadros: Espera A cuadros
+C 0xbc38 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xbc3d mensaje FA: De pronto, {nombre} tenía un ankh en la mano.
+C 0xbc40 mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0xbc45 mensaje E3: De repente, el castillo de Exodus ha empezado a derrumbarse.
+C 0xbc48 mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0xbc4d mensaje E4: Ha sonado una voz: «Salid del castillo con el ankh».
+C 0xbc50 mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0xbc55 b01 pon_colores: De golpe
+C 0xbc58 esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xbc5b pagina_2: La de los mensajes
+C 0xbc66 llena_vram: DE bytes de la VRAM desde HL con C
+C 0xbc6e 0xE276 la paleta del sitio
+C 0xbc71 borra_ram: DE bytes desde HL con C
+C 0xbc76 b01 enciende: Los colores, poco a poco
+C 0xbc7b mensaje 53: Todos los altares han quedado sellados, y se ha hecho el silencio.
+C 0xbc7e mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0xbc86 mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0xbc8b mensaje E2: Ha quedado encerrado en lo más hondo de la tierra.
+C 0xbc92 b01 enciende: Los colores, poco a poco
+C 0xbc95 paleta_exodus: La pone
+C 0xbc99 esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xbc9c b01 pinta_grupo: Los cuatro en la pantalla
+C 0xbc9f carga_exodus: Los dibujos de los cuatro altares de Exodus, y el del ankh
+C 0xbca2 0xE25C X de lo que se ve, en puntos
+C 0xbca8 resta de dos parejas
+C 0xbcaa la parte baja
+C 0xbcac la alta, con lo que se lleve
+C 0xbcaf 0xE25E Y de lo que se ve, en puntos
+C 0xbcb5 resta de dos parejas
+C 0xbcb7 la parte baja
+C 0xbcb9 la alta, con lo que se lleve
+C 0xbcbd 0xEC23 la X
+C 0xbcc1 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xbcc5 0xEC23 la X
+C 0xbccf pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xbcdb pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xbce5 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xbcf0 pon_casilla_punto: La casilla C en el punto X = HL, Y = DE del mapa
+C 0xbcfb pon_casilla_punto: La casilla C en el punto X = HL, Y = DE del mapa
+C 0xbd06 pon_casilla_punto: La casilla C en el punto X = HL, Y = DE del mapa
+C 0xbd11 pon_casilla_punto: La casilla C en el punto X = HL, Y = DE del mapa
+C 0xbd14 a_pagina_2: Copia lo que se ve a la pagina 2, letra a letra, para escribir encima
+C 0xbd3e 0xE276 la paleta del sitio
+C 0xbd44 copia: LDIR
+C 0xbe37 0xD100 el mismo mapa, sin tocar
+C 0xbe3a borra_ram: DE bytes desde HL con C
+C 0xbe42 era FFh?
+C 0xbe49 en 16 bits
+C 0xbe4f el indice, en 16 bits
+C 0xbe51 x2
+C 0xbe52 x4
+C 0xbe53 x8
+C 0xbe54 x16
+C 0xbe55 x32
+C 0xbe56 x64
+C 0xbe57 64 por columna: la casilla
+C 0xbe58 0xC100 el mapa: 64 x 64, por columnas
+C 0xbe5b el que toca
+C 0xbe5f prepara_huida_otra: Una
+C 0xbe62 guarda DE, por HL
+C 0xbe63 0xEC24 la Y
+C 0xbe68 0xE25C X de lo que se ve, en puntos
+C 0xbe6d resta de dos parejas
+C 0xbe6f la parte baja
+C 0xbe71 la alta, con lo que se lleve
+C 0xbe79 b01 parte_2n_16: HL entre 2 elevado a B
+C 0xbe7d 0xE25E Y de lo que se ve, en puntos
+C 0xbe80 trae DE, por HL
+C 0xbe81 0xEC24 la Y
+C 0xbe85 resta de dos parejas
+C 0xbe87 la parte baja
+C 0xbe89 la alta, con lo que se lleve
+C 0xbe8b x2
+C 0xbe8c x4
+C 0xbe94 x2
+C 0xbe95 x4
+C 0xbe97 pon_casilla: Cuatro letras seguidas desde E en la tabla de nombres, en HL

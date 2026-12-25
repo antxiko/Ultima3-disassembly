@@ -1,0 +1,8 @@
+B 0xA000 ===== BANCO 06, en 0xA000: mapas: Death Gulch, Royal City, Sosaria y Devil Guard =====
+D 0xA000 0xA008 t_mapas_6  Donde empieza cada mapa
+F 0xA000 2
+D 0xA008 0xA6AD mapa_death_gulch  Mapa de Death Gulch: 64 x 64 casillas, por filas, en rachas
+D 0xA6AD 0xAEC8 mapa_royal_city  Mapa de Royal City: 64 x 64 casillas, por filas, en rachas
+D 0xAEC8 0xB6FE mapa_sosaria  Mapa de Sosaria: 64 x 64 casillas, por filas, en rachas
+D 0xB6FE 0xBE4F mapa_devil_guard  Mapa de Devil Guard: 64 x 64 casillas, por filas, en rachas
+D 0xBE4F 0xC000 sobras_mapas_6  Restos: rachas de otros mapas y codigo del banco 0 (5F06 a 5FFF, montado una vez para otro sitio). No lo lee nadie

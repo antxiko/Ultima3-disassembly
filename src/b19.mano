@@ -1,0 +1,301 @@
+B 0xA000 ===== BANCO 19: la portada, las partidas guardadas y la creacion de personajes =====
+D 0xA000 0xA004 t_rutinas_19  Las dos rutinas que se llaman desde fuera: el principio y una que no hace nada
+F 0xA000 2
+L 0xA004 empieza  Letreros, portada, eleccion de partida, personajes y la escena de salida
+C 0xA00A la musica 9
+C 0xA00F la partida elegida
+D 0xA01C 0xA094 t_letreros  Los tres letreros del principio: Origin, Pony Canyon y Newtopia Planning
+D 0xA094 0xA09A t_letreros_donde  Sus direcciones
+F 0xA094 2
+L 0xA09A letreros  Los ensena uno detras de otro, 90 cuadros cada uno
+L 0xA0A2 letreros_otro  Uno
+C 0xA0A5 blanco sobre negro
+C 0xA0DB un segundo y medio
+L 0xA0B3 letreros_2  La columna del segundo
+L 0xA0BE letreros_3  La del tercero
+L 0xA0C1 letreros_pon  Lo escribe en la fila 9
+L 0xA0EA portada_y_sram  La portada, hasta que se apriete el boton; y prepara la SRAM si no lleva la firma
+C 0xA0ED la musica 1
+C 0xA10A las tres partidas, vacias
+L 0xA0F2 portada_espera  Espera el boton
+L 0xA11B escena_salida  Los cuatro andan hacia el castillo, y se van con el mensaje D1
+C 0xA128 el juego de letras y las casillas
+L 0xA141 escena_fila  Una fila de casillas
+L 0xA148 escena_casilla  Una casilla
+L 0xA176 escena_casilla_fin  La siguiente
+L 0xA17E escena_andan  Entran de uno en uno
+L 0xA18A escena_uno  Uno
+C 0xA1A3 su oficio
+L 0xA1C3 escena_paso  32 pasos
+L 0xA1DF escena_despacio  Uno de cada dos cuadros
+L 0xA1E2 escena_suma  Cuanto lleva
+L 0xA1EE escena_deprisa  Cada cuadro
+L 0xA1F3 escena_sitio  Donde esta
+L 0xA206 escena_derecha  Hacia la derecha
+L 0xA207 escena_pon  A la pantalla
+L 0xA218 escena_sigue  El siguiente
+L 0xA220 escena_mensaje  "Los cuatro valientes..."
+L 0xA237 escena_suelta  Que suelte el boton
+L 0xA23E escena_espera  Y que lo apriete
+D 0xA246 0xA24F t_bienvenida  "いらっしゃいませ" (bienvenidos)
+L 0xA24F da_paso_a_partida  Partida nueva: la escena; si no, la bienvenida
+C 0xA253 ya no es nueva
+L 0xA269 bienvenida  La bienvenida, un segundo
+L 0xA28D salida_fin  Vuelve a SCREEN 4
+L 0xA298 prepara_partida  Los colores de los once oficios, y el menu si no hay grupo
+L 0xA299 prepara_colores  Uno
+L 0xA2AA prepara_menu  Seguir, o personajes
+L 0xA2AC prepara_menu_otra  Seguir la partida?
+L 0xA2B4 menu_personajes  Ver, crear, borrar, formar el grupo o volver
+L 0xA2C2 personajes_0  0: ver
+L 0xA2CC personajes_1  1: crear
+L 0xA2DB personajes_2  2: borrar
+L 0xA2E6 personajes_3  3: formar el grupo
+L 0xA2ED prepara_menu_vuelve  4: atras
+L 0xA2F7 prepara_sigue  A jugar
+L 0xA302 carga_grupo  Trae los cuatro personajes de la SRAM
+L 0xA30C carga_grupo_uno  Uno
+D 0xA335 0xA34E t_menu_seguir  "Crear y ver personajes / Seguir la partida"
+L 0xA34E pregunta_seguir  1 si se sigue
+L 0xA351 pregunta_seguir_otra  La ventana y los once oficios andando
+L 0xA37E pregunta_seguir_menu  El menu
+L 0xA3A1 pregunta_seguir_si  Hacen falta cuatro
+D 0xA3AC 0xA3CA t_numeros_1  Los numeros del 01 al 10
+D 0xA3CA 0xA3E8 t_numeros_2  Del 11 al 20
+D 0xA3E8 0xA3EC t_fin  "おわり" (fin)
+L 0xA3EC lista_personajes  La lista de los veinte; E = 1, con "fin"
+C 0xA412 el titulo
+L 0xA405 lista_personajes_titulo  Los numeros
+L 0xA430 lista_personaje  Uno
+C 0xA463 los diez primeros a la izquierda
+C 0xA47F su nombre
+C 0xA487 su estado, raza y oficio
+L 0xA46E lista_derecha  A la derecha
+L 0xA471 lista_nombre  Lo escribe
+L 0xA4A4 lista_letras_derecha  A la derecha
+L 0xA4A7 lista_letras  Las escribe
+L 0xA4B0 lista_personaje_sigue  El siguiente
+L 0xA4B7 lista_personajes_fin  Suelta la pila
+D 0xA4BB 0xA4C9 t_titulo_lista  "Lista de personajes"
+L 0xA4C9 ver_personajes  Ver la lista
+L 0xA4D4 ver_personajes_suelta  Que suelte los botones
+L 0xA4E2 ver_personajes_espera  Hasta que apriete
+L 0xA4F0 ver_personajes_fin  Fuera
+D 0xA4F4 0xA4FE t_titulo_borra  "Borrar personajes"
+L 0xA4FE borrar_personajes  Borrar
+L 0xA504 borrar_otro  Cual
+L 0xA51B borrar_pregunta  Seguro?
+C 0xA575 fuera de la SRAM, y del grupo
+L 0xA57F borrar_sigue  Otro
+L 0xA585 borrar_fin  Ya
+D 0xA589 0xA596 t_titulo_grupo  "Formar el grupo"
+L 0xA596 formar_grupo  Forma el grupo, si hay cuatro personajes
+L 0xA5A0 formar_grupo_si  Los elige
+L 0xA5BF cuantos_en_grupo  Cuantos hay en el grupo
+L 0xA5C2 cuantos_otro  Uno
+L 0xA5D5 cuantos_sigue  Vacio
+L 0xA5DA cuantos_fin  Tantos
+L 0xA5DC mete_en_grupo  Mete a A, si cabe y no estaba: 1
+L 0xA5E3 mete_mira  Si ya estaba
+L 0xA5F9 mete_mira_sigue  Otro
+L 0xA5FD mete_hueco  Un hueco
+L 0xA5FF mete_hueco_otro  Otro
+L 0xA61F mete_hueco_sigue  Ocupado
+L 0xA623 mete_no  No cabe
+L 0xA625 vacia_grupo  Los cuatro huecos, libres
+L 0xA631 saca_de_grupo  Saca a A: 1 si estaba
+L 0xA634 saca_otro  Uno
+L 0xA654 saca_sigue  No es
+L 0xA658 saca_no  No estaba
+L 0xA65A marca_grupo  Un cursor al lado de cada uno de los del grupo
+L 0xA65D marca_grupo_uno  Uno
+L 0xA68D marca_izquierda  A la izquierda
+L 0xA690 marca_pon  Lo pone
+L 0xA696 marca_sigue  El siguiente
+L 0xA69B marca_grupo_fin  Ya
+L 0xA69D elige_personaje  Elige de la lista: A = 0 uno, A = 1 marca hasta cuatro
+L 0xA6A1 elige_personaje_suelta  Que suelte los botones
+L 0xA6B9 elige_personaje_mira  La fila 10 es "fin"
+L 0xA6D7 elige_personaje_fin  FFh: fin
+L 0xA6DC elige_personaje_sube  De "fin" a la lista
+L 0xA6ED elige_personaje_9  A la ultima
+L 0xA6F5 elige_personaje_boton  Un boton?
+L 0xA70D elige_personaje_cual  Cual es
+C 0xA724 no hay nadie ahi
+L 0xA73B elige_personaje_mete  Al grupo
+L 0xA74E elige_personaje_saca  Fuera del grupo, con el segundo boton
+L 0xA787 elige_personaje_mueve  El mando
+L 0xA7AB elige_personaje_no_fin  No va a "fin"
+L 0xA7BB elige_personaje_baja  Abajo
+L 0xA7CF elige_personaje_izq  A la izquierda
+L 0xA7DE elige_personaje_arriba  Arriba
+L 0xA7ED elige_personaje_cursor  El cursor
+L 0xA806 elige_personaje_lista  En la lista
+L 0xA809 elige_personaje_pon  Lo pone
+L 0xA81B elige_personaje_sale  Suelta la pila
+D 0xA81D 0xA857 t_menu_personajes  Las cinco opciones: ver, crear, borrar, formar el grupo y volver
+L 0xA857 pregunta_personajes  El menu de las cinco
+D 0xA894 0xA8C3 t_menu_crear  Las tres maneras: crear, elegir uno hecho y volver
+L 0xA8C3 crear_personajes  Crear
+L 0xA906 crear_cual  A mano o de los hechos
+C 0xA916 con 17 o mas no caben cuatro
+L 0xA91C crear_a_mano  A mano, si queda sitio
+D 0xA92B 0xA93A t_pide_nombre  "Escribe el nombre del personaje"
+L 0xA93A pide_nombre  Su retrato y el nombre
+C 0xA950 el retrato
+D 0xA96C 0xA977 t_titulo_crear  "Creacion de personaje"
+D 0xA977 0xA999 t_menu_raza  Las cinco razas
+D 0xA999 0xA9EE t_menu_oficio  Los once oficios
+D 0xA9EE 0xAA21 t_menu_atributos  Los cuatro atributos y los 50 puntos
+D 0xAA21 0xAA33 t_asi  "Lo creo asi?"
+L 0xAA33 crear_uno  Raza, oficio, atributos y nombre
+L 0xAA37 crear_uno_empieza  Desde cero
+C 0xAA8A la raza
+C 0xAAC4 el oficio
+C 0xAAE0 los atributos
+C 0xAAFC se queda asi
+C 0xAB06 la magia
+C 0xAB10 el nombre
+C 0xAB17 y a la SRAM
+L 0xAB1B reparte_puntos  50 puntos entre los cuatro, de cinco en cinco y hasta 25
+L 0xAB20 reparte_suelta  Que suelte el boton
+L 0xAB48 reparte_vuelta  Una vuelta
+C 0xAB53 el boton solo vale con los 50 puestos
+C 0xAB64 los cuatro, a la ficha
+L 0xAB6B reparte_mando  El mando
+L 0xAB86 reparte_izquierda  A la izquierda
+L 0xAB99 reparte_arriba  Arriba: cinco mas
+L 0xABF8 reparte_abajo  Abajo: cinco menos
+L 0xAC4C reparte_cursor  El cursor
+L 0xAC5D reparte_fin  Suelta la pila
+D 0xAC60 0xACB8 t_nombres_faciles  Las razas y los oficios, sueltos
+D 0xACB8 0xACCE t_oficios_faciles  Donde esta cada oficio
+F 0xACB8 2
+D 0xACCE 0xACD8 t_razas_faciles  Y cada raza
+F 0xACCE 2
+D 0xACD8 0xACEF t_titulo_facil  "Elige personaje, modo facil"
+D 0xACEF 0xAD1A t_rotulos_facil  Los rotulos: oficio, raza y atributos
+L 0xAD1A crear_facil  Cuatro personajes de los once hechos, de dos en dos
+L 0xAD36 facil_otro  Otro
+L 0xAD65 facil_dos  Dos en pantalla
+L 0xAD7C facil_vuelta  Detras del ultimo, el primero
+L 0xAD8D facil_elige  Cual de los dos; pasar pagina ensena otros
+L 0xADCD facil_apunta  Los cuatro elegidos
+L 0xADCE facil_apunta_uno  Uno
+L 0xADEA facil_fin  Suelta la pila
+D 0xADF2 0xAE3F t_hechos  Los once hechos, siete bytes: dos letras, raza, fuerza, destreza, inteligencia y sabiduria
+F 0xADF2 7
+D 0xAE3F 0xAE44 t_letra_raza  La letra de cada raza: H, E, D, B y F
+D 0xAE44 0xAE49 t_letra_estado  La de cada estado: G, P, C, D y A
+L 0xAE49 letras_personaje  Las cuatro letras: estado, raza y oficio
+L 0xAE9C crea_hecho  Crea el oficio A de los hechos, y lo mete en el grupo
+C 0xAEC8 su raza
+C 0xAED6 y sus atributos
+L 0xAEF7 pinta_hecho  Uno de los once: retrato y numeros
+L 0xAF07 pinta_hecho_izq  A la izquierda
+L 0xAF0A pinta_hecho_retrato  El retrato
+C 0xAF3B el oficio
+C 0xAF4D la raza
+C 0xAF6E la fuerza
+C 0xAF9F la destreza
+C 0xAFC1 la inteligencia
+C 0xAFE9 la sabiduria
+L 0xAF26 pinta_hecho_col_izq  Su columna
+L 0xAF29 pinta_hecho_oficio  Lo escribe
+L 0xAF89 pinta_hecho_num_izq  La columna de los numeros
+L 0xAF8C pinta_hecho_num  Los escribe
+D 0xB008 0xB013 t_fila_oficios  La X de cada uno de los once oficios andando
+L 0xB013 pon_oficios  Los once, andando en tres filas
+L 0xB014 pon_oficios_uno  Uno
+L 0xB040 elige_partida  Cual de las tres partidas, y sus ordenes: poner nombre y borrar
+L 0xB065 partida_borra  Borrar
+L 0xB07C partida_nombra  Nombrar
+C 0xB082 y otra vez al menu
+L 0xB085 partida_juega  Esa: sus 41 bytes
+D 0xB097 0xB0A7 t_partidas  "Registrar nombre / Borrar nombre"
+L 0xB0A7 menu_partidas  Las tres partidas, con un caballero delante de cada una
+C 0xB0BE los tres
+C 0xB110 las dos ordenes
+L 0xB119 menu_partidas_suelta  Que suelte el boton
+L 0xB12A menu_partidas_mira  Una vuelta
+C 0xB13E las tres primeras son partidas
+L 0xB14F menu_partidas_llena  Que tenga nombre
+L 0xB15D menu_partidas_ordenes  Las ordenes
+C 0xB167 si queda alguna vacia
+L 0xB17C menu_partidas_3  3: registrar
+L 0xB17F menu_partidas_borra  Si hay alguna
+L 0xB199 menu_partidas_4  4: borrar
+L 0xB19C menu_partidas_no  El segundo boton lo deja
+L 0xB1AD menu_partidas_mando  El mando
+L 0xB1CA menu_partidas_tope  Cuantas opciones hay
+L 0xB1CD menu_partidas_baja  Abajo
+L 0xB1DE menu_partidas_sube  Arriba
+L 0xB1F3 menu_partidas_cursor  El cursor
+D 0xB1FC 0xB201 t_filas_partidas  La fila de cada opcion
+L 0xB201 cursor_partidas  Lo pone
+L 0xB20F nombres_partidas  Los tres nombres
+D 0xB260 0xB276 t_pide_tu_nombre  "Registra tu nombre"
+L 0xB276 nombra_partida  Pide el nombre y prepara la partida
+D 0xB294 0xB2A2 t_borra_linea  Espacios
+L 0xB2A2 borra_partida  Pregunta y la vacia
+L 0xB2CE borra_partida_no  No
+D 0xB2D0 0xB2DE t_seguro  "Lo borro? si / no"
+L 0xB2DE pregunta_si_no  Escribe la pregunta y elige: 1, si
+L 0xB30E elige_si_no  Si o no
+L 0xB31C elige_si_no_1  Con el cursor en el segundo
+L 0xB31F elige_si_no_ya  El menu
+L 0xB343 elige_si_no_0  No
+L 0xB345 personaje_nuevo  La ficha de un personaje nuevo: 100 de comida, 150 de vida, 100 de dinero, nivel 1, daga y ropa
+C 0xB359 la comida
+C 0xB365 la vida maxima
+C 0xB36E la vida
+C 0xB379 el dinero
+C 0xB382 el nivel
+C 0xB385 una armadura 1
+C 0xB389 sin armadura siempre se puede
+C 0xB38F una daga
+C 0xB395 sin arma, tambien
+C 0xB39B lleva la armadura 1
+C 0xB3A1 y el arma 1
+L 0xB3A4 apunta_personaje  Lo guarda en el primer hueco libre
+L 0xB3B4 apunta_personaje_si  Hay sitio
+L 0xB3BE hueco_personaje  El primero libre, o FFh
+L 0xB3C3 hueco_personaje_otro  Otro
+L 0xB3D7 hueco_personaje_sigue  Ocupado
+L 0xB3DB hueco_personaje_no  Ninguno
+L 0xB3DE cuantos_personajes  Cuantos tiene la partida
+L 0xB3E2 cuantos_personajes_otro  Otro
+L 0xB3FB cuantos_personajes_fin  Tantos
+L 0xB3FF partida_vacia  Prepara la partida A vacia: en Sosaria, al lado del castillo, y sin barco
+C 0xB41E el lugar: el mundo
+C 0xB428 X = 45, Y = 19
+C 0xB43B y saliendo, por el castillo
+C 0xB443 sin barco
+C 0xB44F a la SRAM, y sin personajes
+D 0xB458 0xB4D7 t_silabario  El silabario que se ve al escribir un nombre
+D 0xB4D7 0xB513 t_silabas  La letra de cada casilla: 6 filas de 10; A4h borra y FFh acaba
+F 0xB4D7 10
+L 0xB513 escribe_nombre  Escribe un nombre de hasta cinco letras, eligiendolas
+C 0xB539 cinco rayas
+L 0xB550 nombre_suelta  Que suelte el boton
+L 0xB557 nombre_mira  Una vuelta
+C 0xB573 la letra que se senala
+C 0xB57D el fin
+C 0xB580 no se acepta vacio
+L 0xB584 nombre_acaba  Lo que falta, con FFh
+L 0xB59B nombre_fin  Ya
+L 0xB59F nombre_borra  La vuelta atras
+L 0xB5BE nombre_letra  Una letra, si quedan huecos
+L 0xB5D8 nombre_pinta  Lo escribe
+L 0xB5E9 nombre_mando  El mando
+C 0xB5F0 a la derecha
+L 0xB60E nombre_derecha  Salta los huecos
+L 0xB630 nombre_izquierda  A la izquierda
+L 0xB663 nombre_arriba  Arriba
+L 0xB698 nombre_abajo  Abajo
+L 0xB6D4 nombre_abajo_dos  Dos filas, si hay un hueco
+L 0xB6D8 nombre_cursor  El cursor
+L 0xB6EB nada  La rutina 1 de la tabla: devuelve 0. Se la llama en cada vuelta de espera
+L 0xB6ED cura_a_todos  DE de vida a los cuatro. No la llama nadie
+L 0xB70E magia_a_todos  A de magia a los cuatro. No la llama nadie
+D 0xB72F 0xC000 hueco_19  Ceros hasta el final del banco

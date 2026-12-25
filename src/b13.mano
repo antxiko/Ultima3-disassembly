@@ -1,0 +1,65 @@
+B 0xA000 ===== BANCO 13, en 0xA000: los calabozos 1 a 4 =====
+D 0xA000 0xA100 calabozo_1_piso_1  Calabozo 1: las llamas, piso 1: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA000 16
+D 0xA100 0xA200 calabozo_1_piso_2  Calabozo 1: las llamas, piso 2: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA100 16
+D 0xA200 0xA300 calabozo_1_piso_3  Calabozo 1: las llamas, piso 3: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA200 16
+D 0xA300 0xA400 calabozo_1_piso_4  Calabozo 1: las llamas, piso 4: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA300 16
+D 0xA400 0xA500 calabozo_1_piso_5  Calabozo 1: las llamas, piso 5: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA400 16
+D 0xA500 0xA600 calabozo_1_piso_6  Calabozo 1: las llamas, piso 6: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA500 16
+D 0xA600 0xA700 calabozo_1_piso_7  Calabozo 1: las llamas, piso 7: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA600 16
+D 0xA700 0xA800 calabozo_1_piso_8  Calabozo 1: las llamas, piso 8: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA700 16
+D 0xA800 0xA900 calabozo_2_piso_1  Calabozo 2: la locura, piso 1: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA800 16
+D 0xA900 0xAA00 calabozo_2_piso_2  Calabozo 2: la locura, piso 2: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xA900 16
+D 0xAA00 0xAB00 calabozo_2_piso_3  Calabozo 2: la locura, piso 3: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAA00 16
+D 0xAB00 0xAC00 calabozo_2_piso_4  Calabozo 2: la locura, piso 4: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAB00 16
+D 0xAC00 0xAD00 calabozo_2_piso_5  Calabozo 2: la locura, piso 5: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAC00 16
+D 0xAD00 0xAE00 calabozo_2_piso_6  Calabozo 2: la locura, piso 6: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAD00 16
+D 0xAE00 0xAF00 calabozo_2_piso_7  Calabozo 2: la locura, piso 7: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAE00 16
+D 0xAF00 0xB000 calabozo_2_piso_8  Calabozo 2: la locura, piso 8: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xAF00 16
+D 0xB000 0xB100 calabozo_3_piso_1  Calabozo 3: la cueva de oro, piso 1: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB000 16
+D 0xB100 0xB200 calabozo_3_piso_2  Calabozo 3: la cueva de oro, piso 2: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB100 16
+D 0xB200 0xB300 calabozo_3_piso_3  Calabozo 3: la cueva de oro, piso 3: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB200 16
+D 0xB300 0xB400 calabozo_3_piso_4  Calabozo 3: la cueva de oro, piso 4: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB300 16
+D 0xB400 0xB500 calabozo_3_piso_5  Calabozo 3: la cueva de oro, piso 5: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB400 16
+D 0xB500 0xB600 calabozo_3_piso_6  Calabozo 3: la cueva de oro, piso 6: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB500 16
+D 0xB600 0xB700 calabozo_3_piso_7  Calabozo 3: la cueva de oro, piso 7: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB600 16
+D 0xB700 0xB800 calabozo_3_piso_8  Calabozo 3: la cueva de oro, piso 8: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB700 16
+D 0xB800 0xB900 calabozo_4_piso_1  Calabozo 4: la cueva de la muerte, piso 1: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB800 16
+D 0xB900 0xBA00 calabozo_4_piso_2  Calabozo 4: la cueva de la muerte, piso 2: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xB900 16
+D 0xBA00 0xBB00 calabozo_4_piso_3  Calabozo 4: la cueva de la muerte, piso 3: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xBA00 16
+D 0xBB00 0xBC00 calabozo_4_piso_4  Calabozo 4: la cueva de la muerte, piso 4: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xBB00 16
+D 0xBC00 0xBD00 calabozo_4_piso_5  Calabozo 4: la cueva de la muerte, piso 5: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xBC00 16
+D 0xBD00 0xBE00 calabozo_4_piso_6  Calabozo 4: la cueva de la muerte, piso 6: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xBD00 16
+D 0xBE00 0xBF00 calabozo_4_piso_7  Calabozo 4: la cueva de la muerte, piso 7: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xBE00 16
+D 0xBF00 0xC000 calabozo_4_piso_8  Calabozo 4: la cueva de la muerte, piso 8: 16 x 16. 0 muro, 1 puerta, 2 puerta disimulada, 3 sube, 4 baja, 5 las dos, 6 marca, 7 fuente, 8 letrero, 9 viento, 0A gremlins, 0B cofre, 0C trampa, 0D suelo
+F 0xBF00 16

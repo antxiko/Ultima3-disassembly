@@ -1,0 +1,5 @@
+B 0xA000 ===== BANCO 0D, en 0xA000: el plano de Ambrosia =====
+D 0xA000 0xA002 t_plano_ambrosia  Donde empieza
+F 0xA000 2
+D 0xA002 0xB2D8 plano_ambrosia  El plano de Ambrosia, 128 x 128 a 16 colores, en rachas
+D 0xB2D8 0xC000 sobras_d  Restos: el final del plano de Sosaria y los mismos textos del banco 0C. No lo lee nadie

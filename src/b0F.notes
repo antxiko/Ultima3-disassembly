@@ -1,0 +1,320 @@
+B 0xA000 ===== BANCO 0F, en 0xA000: los textos, segunda parte, y los nombres de los monstruos =====
+D 0xA000 0xA200 t_mensajes_1  Donde empieza cada una de las 256 frases de la gente (las que faltan apuntan a "todavia no")
+F 0xA000 2
+D 0xA200 0xA202 sobra_texto_2  Restos de textos: ninguna tabla apunta aqui
+D 0xA202 0xA223 m1_00  Frase 00: ¿Eh? ¿Que vais a acabar con Exodus? Hay que tener valor.
+D 0xA223 0xA246 m1_01  Frase 01: Este es un buen pueblo. Podríais quedaros para siempre… ¿Ya os vais?
+D 0xA246 0xA25F m1_02  Frase 02: ¡Ah, si sois vosotros! Cuánto nos encontramos.
+D 0xA25F 0xA279 m1_03  Frase 03: Estoy deseando que volvamos a vernos.
+D 0xA279 0xA292 m1_04  Frase 04: Cuando sea mayor, dejadme ir con vosotros.
+D 0xA292 0xA2AA m1_05  Frase 05: No os olvidéis de mí, ¿eh? Me lo prometéis.
+D 0xA2AA 0xA2CB m1_06  Frase 06: ¿Así que vais a derrotar a Exodus? No volveréis vivos.
+D 0xA2CB 0xA2DF m1_07  Frase 07: Qué buen tiempo hace. Un día perfecto para lavar la ropa.
+D 0xA2DF 0xA2F4 m1_08  Frase 08: Esto es el hospital. Pasen, por favor.
+D 0xA2F4 0xA312 m1_09  Frase 09: Si falla la resurrección, se quedan en cenizas.
+D 0xA312 0xA32B m1_0a  Frase 0A: ¡Bienvenidos! Este es el castillo de Lord British.
+D 0xA32B 0xA352 m1_0b  Frase 0B: ¡Deprisa, valientes! ¡Exodus está a punto de despertar!
+D 0xA352 0xA363 m1_0c  Frase 0C: Yo protejo el castillo.
+D 0xA363 0xA380 m1_0d  Frase 0D: Las cuatro tablillas, en los cuatro altares. No lo olvidéis.
+D 0xA380 0xA398 m1_0e  Frase 0E: Para seguir adelante hay que estar preparado para todo.
+D 0xA398 0xA3AF m1_0f  Frase 0F: Cuando acabéis lo que habéis venido a hacer, marchaos.
+D 0xA3AF 0xA3C6 m1_10  Frase 10: ¿Habéis oído hablar de Dawn?
+D 0xA3C6 0xA3DC m1_11  Frase 11: Es un pueblo de lo más misterioso.
+D 0xA3DC 0xA3F9 m1_12  Frase 12: Ocho hacia el oeste y treinta y cinco hacia el sur. Esperad allí el amanecer.
+D 0xA3F9 0xA417 m1_13  Frase 13: Si os quedáis sin comida, igual os morís de hambre.
+D 0xA417 0xA42B m1_14  Frase 14: Dicen que los cofres tienen trampas.
+D 0xA42B 0xA442 m1_15  Frase 15: ¿Vosotros también habéis venido a ver al rey?
+D 0xA442 0xA456 m1_16  Frase 16: ¿No seréis los descendientes de Loto? (Loto es el héroe de Dragon Quest.)
+D 0xA456 0xA469 m1_17  Frase 17: ¡No me digas! ¿Pero seguíais vivos?
+D 0xA469 0xA474 m1_18  Frase 18: No, claro, no puede ser.
+D 0xA474 0xA489 m1_19  Frase 19: Volved sin falta, ¿eh?
+D 0xA489 0xA4A7 m1_1a  Frase 1A: Cuando ganéis experiencia, venid a ver al rey.
+D 0xA4A7 0xA4B6 m1_1b  Frase 1B: El rey es muy bueno.
+D 0xA4B6 0xA4D0 m1_1c  Frase 1C: Seguro que el rey os dará ánimos.
+D 0xA4D0 0xA4EF m1_1d  Frase 1D: Si os cansáis por el camino, usad una tienda de campaña.
+D 0xA4EF 0xA511 m1_1e  Frase 1E: Las puertas de la luna llevan a otra dimensión. Es todo lo que sé.
+D 0xA511 0xA52B m1_1f  Frase 1F: Encerrad a Exodus sin falta.
+D 0xA52B 0xA554 m1_20  Frase 20: Se rumorea que en la tienda de objetos de algún pueblo tienen un pico.
+D 0xA554 0xA566 m1_21  Frase 21: Este es el pueblo de Royal City.
+D 0xA566 0xA578 m1_22  Frase 22: Id al pueblo de Dawn.
+D 0xA578 0xA58B m1_23  Frase 23: Exodus. Un monstruo terrible.
+D 0xA58B 0xA5A9 m1_24  Frase 24: Eso es. Exodus está más allá de la serpiente roja.
+D 0xA5A9 0xA5D4 m1_25  Frase 25: Si despierta Exodus, ¿qué será de nosotros? ¡Ay, qué miedo!
+D 0xA5D4 0xA5E4 m1_26  Frase 26: He venido a comprar una armadura.
+D 0xA5E4 0xA600 m1_27  Frase 27: Sin la armadura de la tierra no hay victoria.
+D 0xA600 0xA61D m1_28  Frase 28: Dicen que sin la espada del cielo no se puede ganar.
+D 0xA61D 0xA639 m1_29  Frase 29: Hay que encontrar la Ambrosia perdida.
+D 0xA639 0xA64D m1_2a  Frase 2A: En este pueblo hay cuatro tiendas.
+D 0xA64D 0xA66A m1_2b  Frase 2B: ¿Me ayudáis a doblar grullas de papel? ¿No? ¡Tacaños!
+D 0xA66A 0xA68B m1_2c  Frase 2C: ¿Cuándo cayó Mondain? A mí nadie me ha dicho nada.
+D 0xA68B 0xA6A6 m1_2d  Frase 2D: Si tenéis hambre, id a la tienda de comida.
+D 0xA6A6 0xA6EA m1_2e  Frase 2E: Dicen que al nordeste de este pueblo hay una cueva. Pero nadie ha vuelto vivo de ella. Es una cueva espantosa.
+D 0xA6EA 0xA726 m1_2f  Frase 2F: Cuentan que en las cuevas sopla un viento extraño, y que cuando sopla llega la oscuridad.
+D 0xA726 0xA747 m1_30  Frase 30: Dicen que en las cuevas viven monstruos muy fuertes.
+D 0xA747 0xA75C m1_31  Frase 31: He oído que en las cuevas hay fuentes.
+D 0xA75C 0xA775 m1_32  Frase 32: Soy Mackie, la famosa gal chiflada.
+D 0xA775 0xA78A m1_33  Frase 33: Ji, ji. Bienvenidos a la Royal Post.
+D 0xA78A 0xA7B8 m1_34  Frase 34: ¿Vais a derrotar a Exodus? Pues lo primero es conseguir la marca del rey.
+D 0xA7B8 0xA7DD m1_e0  Frase E0: Se rumorea que en algún sitio hay otro rey.
+D 0xA7DD 0xA817 m1_e3  Frase E3: Antes este era un país en paz. Pero los monstruos han vuelto y ahora da miedo.
+D 0xA817 0xA833 m1_35  Frase 35: Yew está rodeado de bosque. Es un pueblo muy bonito.
+D 0xA833 0xA856 m1_36  Frase 36: Yew está en medio del bosque. La primera vez igual cuesta encontrarlo.
+D 0xA856 0xA865 m1_37  Frase 37: Bienvenidos a la plaza de la luz.
+D 0xA865 0xA888 m1_38  Frase 38: Se rumorea que en las montañas del sudoeste hay otro pueblo.
+D 0xA888 0xA893 m1_39  Frase 39: Tengo hambre.
+D 0xA893 0xA8B8 m1_3b  Frase 3B: Soy Goto. La música de Ultima la he hecho yo.
+D 0xA8B8 0xA8E7 m1_3c  Frase 3C: Me encanta Noriko Hidaka. Ahora voy a verla, a llevarle flores.
+D 0xA8E7 0xA8FE m1_3d  Frase 3D: Es que estoy un poco sordo. Perdonad.
+D 0xA8FE 0xA91D m1_3e  Frase 3E: No malgastéis el dinero: comprad armas buenas.
+D 0xA91D 0xA93F m1_3f  Frase 3F: Al oeste de este pueblo está Moon. Vale la pena ir.
+D 0xA93F 0xA95F m1_40  Frase 40: En la iglesia se me tranquiliza el alma. ¿Y a vosotros?
+D 0xA95F 0xA97E m1_41  Frase 41: Robar es lo mismo que coger. Pero hay que tener cuidado.
+D 0xA97E 0xA9A6 m1_42  Frase 42: Cuando me cure iré a ver a Noriko Hidaka y le llevaré flores.
+D 0xA9A6 0xA9C2 m1_e4  Frase E4: Rezad. La oración despierta la voz de Dios.
+D 0xA9C2 0xA9E3 m1_43  Frase 43: No confiéis solo en las armas: haceos fuertes vosotros.
+D 0xA9E3 0xA9FB m1_44  Frase 44: Hay que ofrecer las tablillas en los altares.
+D 0xA9FB 0xAA0A m1_45  Frase 45: Bienvenidos a Montor East.
+D 0xAA0A 0xAA2C m1_46  Frase 46: En el castillo de Exodus solo sirve la espada del cielo.
+D 0xAA2C 0xAA47 m1_47  Frase 47: Tenéis que conseguir la espada del cielo, esté donde esté.
+D 0xAA47 0xAA74 m1_48  Frase 48: Las cuatro marcas os salvarán. No hay nada que temer. Tened valor.
+D 0xAA74 0xAA92 m1_49  Frase 49: ¡Una isla volcánica en mitad del mar! Este mundo se acaba.
+D 0xAA92 0xAAA2 m1_4a  Frase 4A: Esto es Montor East.
+D 0xAAA2 0xAAC1 m1_4b  Frase 4B: Montor East y Montor West son pueblos gemelos.
+D 0xAAC1 0xAB13 m1_4c  Frase 4C: Se rumorea que unos valientes han salido de viaje para derrotar a Exodus. ¿Eh? ¿Que sois vosotros? Perdonad mis modales.
+D 0xAB13 0xAB2E m1_4d  Frase 4D: Soy Eiji, esa enfermedad tan terrible de la que se habla. (Juego de palabras: «Eiji», nombre de chico, suena como «eizu», sida.)
+D 0xAB2E 0xAB43 m1_4e  Frase 4E: ¿Habéis ido al pueblo de Montor West?
+D 0xAB43 0xAB4D m1_4f  Frase 4F: Es bonito, ¿verdad?
+D 0xAB4D 0xAB5D m1_50  Frase 50: Recuerdos al hombre de la cárcel.
+D 0xAB5D 0xAB6F m1_51  Frase 51: Sí, sí. Qué buen tiempo hace.
+D 0xAB6F 0xAB81 m1_52  Frase 52: Si queréis un barco, quitádselo a otro.
+D 0xAB81 0xAB9B m1_54  Frase 54: La arena del tiempo tiene el poder de parar el tiempo.
+D 0xAB9B 0xABA5 m1_53  Frase 53: Vamos a jugar, vamos a jugar.
+D 0xABA5 0xABBB m1_55  Frase 55: Me gustaría ir con vosotros.
+D 0xABBB 0xABD7 m1_56  Frase 56: Os lo diré: las marcas os ayudarán.
+D 0xABD7 0xAC11 m1_de  Frase DE: Si tenéis la espada del sol, la fuerza del sol brotará en vosotros y podréis con cualquier monstruo.
+D 0xAC11 0xAC25 m1_57  Frase 57: Este es el pueblo de Montor West.
+D 0xAC25 0xAC43 m1_58  Frase 58: Me gustas, pero seamos amigos.
+D 0xAC43 0xAC76 m1_59  Frase 59: ¡Uy! ¡Hip! ¡Dejaos ya de Famicom y a dormir, que mañana no habrá quien os levante!
+D 0xAC76 0xAC96 m1_5a  Frase 5A: El abuelo se ha muerto. El abuelo se ha muerto.
+D 0xAC96 0xACBD m1_5b  Frase 5B: Ya sé que estáis ocupados con lo de Exodus, pero pasaos por la prisión.
+D 0xACBD 0xACD3 m1_5c  Frase 5C: Parece que un preso sabe un secreto.
+D 0xACD3 0xACE3 m1_5d  Frase 5D: Vaya, qué gente tan guapa.
+D 0xACE3 0xACF7 m1_5e  Frase 5E: A vosotros os hace falta maquillaje.
+D 0xACF7 0xAD09 m1_5f  Frase 5F: ¡Eh! ¡Eh! ¡Fuera! ¡Fuera!
+D 0xAD09 0xAD27 m1_60  Frase 60: ¡Sacadme de aquí antes de que se acabe el mundo!
+D 0xAD27 0xAD3F m1_61  Frase 61: Que hayan cogido a alguien como yo… Qué vergüenza.
+D 0xAD3F 0xAD61 m1_62  Frase 62: Os diré una cosa: si rezáis en los templos, pasará algo bueno.
+D 0xAD61 0xAD93 m1_63  Frase 63: El de la tienda de armas del pueblo de al lado es tonto. Aunque a mí el robo me salió mal.
+D 0xAD93 0xADA8 m1_64  Frase 64: ¿Sabéis quién soy yo?
+D 0xADA8 0xADCB m1_65  Frase 65: ¡Sorpresa! Soy Richard Garriott.
+D 0xADCB 0xADE0 m1_66  Frase 66: El que ha hecho Ultima soy yo.
+D 0xADE0 0xAE08 m1_69  Frase 69: Con un amuleto protector es más difícil que os roben.
+D 0xAE08 0xAE22 m1_67  Frase 67: Llevar una gema de gitana es muy útil.
+D 0xAE22 0xAE36 m1_68  Frase 68: ¡Es una maldición! ¡La maldición de Minax!
+D 0xAE36 0xAE43 m1_6a  Frase 6A: ¿Vosotros quiénes sois?
+D 0xAE43 0xAE65 m1_6b  Frase 6B: Enseñad las marcas al rey. El rey os ayudará.
+D 0xAE65 0xAE9A m1_df  Frase DF: La armadura de dragón está hecha de escamas de dragón. Aguanta los ataques de cualquier monstruo.
+D 0xAE9A 0xAEBA m1_6c  Frase 6C: Este es el pueblo de Moon. Es el más animado de por aquí.
+D 0xAEBA 0xAEE3 m1_6d  Frase 6D: Yo he estado al otro lado del remolino. Era un sitio aterrador.
+D 0xAEE3 0xAEF8 m1_6e  Frase 6E: Que Dios os proteja.
+D 0xAEF8 0xAF0C m1_6f  Frase 6F: Buscad el verdadero templo.
+D 0xAF0C 0xAF21 m1_70  Frase 70: ¿Sabéis lo de la armadura poderosa?
+D 0xAF21 0xAF36 m1_71  Frase 71: Pues conseguidla cuanto antes.
+D 0xAF36 0xAF53 m1_72  Frase 72: Dicen que en algún sitio está la armadura de la tierra.
+D 0xAF53 0xAF75 m1_73  Frase 73: Exodus es muy fuerte, ¿no? ¿De verdad podréis con él?
+D 0xAF75 0xAF94 m1_74  Frase 74: Yo sé más de Ultima que vosotros.
+D 0xAF94 0xAFBA m1_75  Frase 75: En Sosaria hay unas puertas misteriosas que se abren con las fases de la luna.
+D 0xAFBA 0xAFD5 m1_76  Frase 76: Con la diarrea y la fiebre me he quedado en los huesos.
+D 0xAFD5 0xAFF3 m1_77  Frase 77: Mis hijos no estudian nada.
+D 0xAFF3 0xB00A m1_78  Frase 78: Soy Mariko. Estoy a dieta.
+D 0xB00A 0xB01B m1_79  Frase 79: ¡Qué alegría! ¡Siete kilos menos!
+D 0xB01B 0xB028 m1_7a  Frase 7A: ¿Vosotros quiénes sois?
+D 0xB028 0xB046 m1_7b  Frase 7B: No lo olvidéis: hay que poner la marca en la mano con hierro candente.
+D 0xB046 0xB05E m1_7e  Frase 7E: ¿Habéis ido ya al pueblo de Death Gulch?
+D 0xB05E 0xB074 m1_7f  Frase 7F: El guardia de ese pueblo es un caradura, ¿verdad?
+D 0xB074 0xB090 m1_80  Frase 80: En Death Gulch hay una entrada secreta.
+D 0xB090 0xB0A7 m1_7c  Frase 7C: ¿Dawn? No me suena de nada.
+D 0xB0A7 0xB0D0 m1_7d  Frase 7D: No se lo digáis a nadie: Dawn es un pueblo misterioso que aparece dentro del bosque.
+D 0xB0D0 0xB0FA m1_e5  Frase E5: ¿Sabéis una cosa? Con la marca del fuego se puede andar por sitios que queman.
+D 0xB0FA 0xB118 m1_81  Frase 81: Este es el pueblo de Grey. No alteréis la paz.
+D 0xB118 0xB138 m1_82  Frase 82: El alcohol es la vida. ¿Qué tiene de malo estar borracho?
+D 0xB138 0xB156 m1_83  Frase 83: Vais por ahí ligando con todas las chicas, ¿verdad?
+D 0xB156 0xB184 m1_84  Frase 84: Si os cansáis por el camino, usad una tienda de campaña. Las venden en esa tienda.
+D 0xB184 0xB197 m1_85  Frase 85: ¿Conocéis la armadura de la tierra?
+D 0xB197 0xB1A9 m1_86  Frase 86: Es la que protege del demonio.
+D 0xB1A9 0xB1B9 m1_87  Frase 87: La pista está en Dawn.
+D 0xB1B9 0xB1DD m1_88  Frase 88: Si venís del castillo, contadme algo del rey.
+D 0xB1DD 0xB1F8 m1_89  Frase 89: La abuela todavía no ha comido.
+D 0xB1F8 0xB20C m1_8a  Frase 8A: ¿Habéis visto a mi mujer?
+D 0xB20C 0xB217 m1_8b  Frase 8B: ¿Dónde estaba?
+D 0xB217 0xB22E m1_8c  Frase 8C: Sin comer ni nada… ¿Adónde se habrá ido?
+D 0xB22E 0xB24A m1_8d  Frase 8D: Yo Catherine. Yo no entender bien idioma.
+D 0xB24A 0xB26A m1_8e  Frase 8E: Dicen que al otro lado del mar también hay pueblos. Llevadme, anda.
+D 0xB26A 0xB28C m1_8f  Frase 8F: Mi padre también se fue a por Exodus y no ha vuelto.
+D 0xB28C 0xB2A9 m1_93  Frase 93: Más vale llevar muchas velas, así no pasaréis apuros.
+D 0xB2A9 0xB2C7 m1_90  Frase 90: No bebáis de las fuentes de las cuevas.
+D 0xB2C7 0xB2EA m1_91  Frase 91: Si os cansáis en una cueva, bebed de una fuente.
+D 0xB2EA 0xB305 m1_92  Frase 92: Soy yo, mujer. ¡Qué fuerte! Pero si nos hemos visto antes.
+D 0xB305 0xB322 m1_94  Frase 94: Las puertas de la luna te llevan lejísimos en un instante.
+D 0xB322 0xB340 m1_95  Frase 95: Bienvenidos a Devil Guard. Estaréis cansados.
+D 0xB340 0xB357 m1_96  Frase 96: Dicen que la serpiente se asusta al ver la marca.
+D 0xB357 0xB36A m1_97  Frase 97: ¿Tomamos algo juntos?
+D 0xB36A 0xB383 m1_98  Frase 98: Dicen que en algún sitio hay una cueva de llamas.
+D 0xB383 0xB397 m1_99  Frase 99: He venido a comprar una tinaja.
+D 0xB397 0xB3B5 m1_9a  Frase 9A: Si queréis las marcas, id a las cuevas.
+D 0xB3B5 0xB3D9 m1_9b  Frase 9B: Según la tradición de este pueblo, a la serpiente la puede el sonido de una flauta.
+D 0xB3D9 0xB3E4 m1_9c  Frase 9C: ¡S-s-socorro, un sobón!
+D 0xB3E4 0xB3F9 m1_9d  Frase 9D: ¿Otra vez vosotros? Voy a llamar a alguien.
+D 0xB3F9 0xB419 m1_9e  Frase 9E: Últimamente hay muchos terremotos. ¿Ha pasado algo?
+D 0xB419 0xB43E m1_9f  Frase 9F: Si habéis llegado hasta este pueblo, ya sabréis lo que son las puertas de la luna.
+D 0xB43E 0xB454 m1_a0  Frase A0: Parece que hay un catarro muy malo.
+D 0xB454 0xB471 m1_a1  Frase A1: A los guardias, un detallito en la mano. Es lo mejor.
+D 0xB471 0xB48E m1_a2  Frase A2: Las puertas de la luna salen con las fases de las dos lunas.
+D 0xB48E 0xB4A2 m1_a3  Frase A3: Este es Death Gulch, un pueblo entre montañas.
+D 0xB4A2 0xB4B3 m1_a4  Frase A4: Eh, vosotros: por aquí no se pasa.
+D 0xB4B3 0xB4C7 m1_a5  Frase A5: No vendréis con las manos vacías, ¿verdad?
+D 0xB4C7 0xB4E9 m1_a6  Frase A6: El guardia de este pueblo es un caradura. Tened cuidado.
+D 0xB4E9 0xB501 m1_a7  Frase A7: Con las manos vacías no os digo nada.
+D 0xB501 0xB51D m1_a8  Frase A8: Encerrad a Exodus con las cuatro tablillas.
+D 0xB51D 0xB536 m1_a9  Frase A9: ¡Leed libros, leed libros! ¡Hay que leer!
+D 0xB536 0xB54E m1_aa  Frase AA: Compradme un libro de poemas que he escrito yo.
+D 0xB54E 0xB56C m1_ab  Frase AB: ¿N-no seréis periodistas de «Fraitē»? (Suena a «Friday», una revista de escándalos.)
+D 0xB56C 0xB57D m1_ac  Frase AC: ¡S-sin violencia, por favor!
+D 0xB57D 0xB593 m1_ad  Frase AD: ¿Entonces sois de «Fōsuka»? (Suena a «Focus», otra revista igual.)
+D 0xB593 0xB5BF m1_ae  Frase AE: Según la leyenda, muy cerca de este pueblo está la cueva de la luna.
+D 0xB5BF 0xB5D6 m1_af  Frase AF: Soy Noriko. Voy a la guardería.
+D 0xB5D6 0xB5F3 m1_b0  Frase B0: El pan de aquí está muy rico. ¿Tú también has venido a comprar?
+D 0xB5F3 0xB60A m1_b2  Frase B2: Dicen que en algún sitio hay un pico de plata.
+D 0xB60A 0xB61C m1_b1  Frase B1: Ahora mismo las patatas están de oferta.
+D 0xB61C 0xB632 m1_b3  Frase B3: Para pasar por aquí hace falta una marca.
+D 0xB632 0xB662 m1_b4  Frase B4: A partir de aquí hay lava, es muy peligroso. Si apreciáis la vida, no os acerquéis.
+D 0xB662 0xB682 m1_b6  Frase B6: Dicen que Dawn aparece cuando coinciden las dos lunas nuevas.
+D 0xB682 0xB6A2 m1_b5  Frase B5: Para conseguir la armadura poderosa hace falta una herramienta.
+D 0xB6A2 0xB6C3 m1_e2  Frase E2: Para derrotar a Exodus hay que ir a Ambrosia.
+D 0xB6C3 0xB6DC m1_b7  Frase B7: Bienvenidos a Fawn. Habréis venido cansados.
+D 0xB6DC 0xB6F1 m1_b8  Frase B8: ¿Buscáis una espada poderosa?
+D 0xB6F1 0xB710 m1_b9  Frase B9: Pues dicen que está en alguna parte del ancho mar.
+D 0xB710 0xB733 m1_ba  Frase BA: Lo siento, pero de la armadura poderosa no sé nada.
+D 0xB733 0xB74E m1_bb  Frase BB: Es un secreto, pero aquí también hay casino.
+D 0xB74E 0xB767 m1_bc  Frase BC: Maldita sea. Hoy también he perdido el dinero.
+D 0xB767 0xB779 m1_bd  Frase BD: Ahora voy a la iglesia.
+D 0xB779 0xB78C m1_be  Frase BE: Rezar a Dios es muy importante.
+D 0xB78C 0xB7A1 m1_bf  Frase BF: ¿Habéis ido ya a la plaza de la luz?
+D 0xB7A1 0xB7BD m1_c0  Frase C0: Si rezáis en la plaza de la luz, pasa algo bueno.
+D 0xB7BD 0xB7D9 m1_c1  Frase C1: Contra la serpiente roja sirve la marca de la serpiente.
+D 0xB7D9 0xB7ED m1_c2  Frase C2: Ya va siendo hora de dejar la Famicom e irse a dormir.
+D 0xB7ED 0xB80B m1_c3  Frase C3: ¡Columnas de fuego en el mar! Es el fin del mundo.
+D 0xB80B 0xB833 m1_c4  Frase C4: ¿Es verdad que Exodus va a atacarnos muy pronto?
+D 0xB833 0xB84A m1_c5  Frase C5: De los picos no sé nada.
+D 0xB84A 0xB868 m1_c8  Frase C8: Es un secreto, pero el pico de plata está en la cueva de la muerte.
+D 0xB868 0xB884 m1_c6  Frase C6: La comida de aquí es suave y con mucho cuerpo.
+D 0xB884 0xB8A0 m1_e1  Frase E1: Hay que darse prisa o Exodus despertará.
+D 0xB8A0 0xB8B2 m1_c9  Frase C9: Esto es Dawn, el pueblo del amanecer.
+D 0xB8B2 0xB8DD m1_ca  Frase CA: Ambrosia está al otro lado del remolino. Llevad muchas llaves.
+D 0xB8DD 0xB8FB m1_cb  Frase CB: Soy minero. Estoy buscando el pico de oro.
+D 0xB8FB 0xB923 m1_cc  Frase CC: Podéis quedaros aquí. Hasta aquí no llegará ni Exodus.
+D 0xB923 0xB93E m1_cd  Frase CD: La espada del cielo está bajo tierra. Buscadla con cuidado.
+D 0xB93E 0xB951 m1_ce  Frase CE: ¡Cavad aquí, guau, guau! Era broma.
+D 0xB951 0xB961 m1_cf  Frase CF: Compradme uno a mí también.
+D 0xB961 0xB990 m1_d0  Frase D0: He cavado en un montón de sitios buscando la espada del cielo y ya estoy harto.
+D 0xB990 0xB9AF m1_d1  Frase D1: Acabaos Ultima antes de que me haga mayor.
+D 0xB9AF 0xB9D3 m1_d2  Frase D2: El cuerno de plata tiene el poder de dormir a la serpiente.
+D 0xB9D3 0xB9EF m1_d3  Frase D3: Por cierto, Yasushi Akimoto se está haciendo rico con los derechos de autor.
+D 0xB9EF 0xBA14 m1_d4  Frase D4: Je, je, je. Pronto amanecerá. Marchaos cuanto antes.
+D 0xBA14 0xBA3B m1_d5  Frase D5: Para conseguir un barco, venced a los piratas y quitádselo.
+D 0xBA3B 0xBA5B m1_d6  Frase D6: Para conseguir un arma poderosa hace falta una herramienta.
+D 0xBA5B 0xBA77 m1_d7  Frase D7: ¡Ay, qué monas! ¿Dónde os habéis comprado esa ropa?
+D 0xBA77 0xBA9C m1_d8  Frase D8: Sin el pico de oro no encontraréis la armadura de la tierra.
+D 0xBA9C 0xBABF sobra_texto_3  Restos de textos: ninguna tabla apunta aqui
+D 0xBABF 0xBAD2 m1_d9  Frase D9: Esto es Ambrosia.
+D 0xBAD2 0xBB00 m1_da  Frase DA: Recorred cada rincón del mundo: bajo la tierra, dentro de los bosques y hasta las islas del confín del mar.
+D 0xBB00 0xBB15 m1_db  Frase DB: Con Saramando se vuelve de la muerte.
+D 0xBB15 0xBB2C m1_dc  Frase DC: Si os quedáis en cenizas, resucitad con Rīnka.
+D 0xBB2C 0xBB31 m1_dd  Frase DD: ¡Hiiiii!
+D 0xBB31 0xBB39 m1_e6  Frase E6: Todavía no.
+D 0xBB39 0xBB5B m0_e6  Mensaje E6: ¿Será esto el otro mundo? Entonces ha sonado una voz que te llamaba:
+D 0xBB5B 0xBB5E m0_e7  Mensaje E7: ¡{nombre}!
+D 0xBB5E 0xBB6C m0_e8  Mensaje E8: Y te has despertado.
+D 0xBB6C 0xBB75 m0_e9  Mensaje E9: Bienvenidos.
+D 0xBB75 0xBB88 m0_ea  Mensaje EA: El alma de {nombre} ha vuelto.
+D 0xBB88 0xBB99 m0_eb  Mensaje EB: Ya está usted bien.
+D 0xBB99 0xBBA9 m0_ec  Mensaje EC: La operación ha sido un éxito.
+D 0xBBA9 0xBBC8 m0_ed  Mensaje ED: Lo siento, pero lo lleva puesto y no se lo puedo comprar.
+D 0xBBC8 0xBBD8 m0_ee  Mensaje EE: El barco se ha hundido en el remolino.
+D 0xBBD8 0xBBEF m0_ef  Mensaje EF: ¿Cuánto tiempo habrá pasado?
+D 0xBBEF 0xBC09 m0_f0  Mensaje F0: Al volver en ti, estabas tirado en una costa desconocida.
+D 0xBC09 0xBC2B m0_f1  Mensaje F1: Lo siento, pero con eso no trabajamos aquí.
+D 0xBC2B 0xBC35 m0_f2  Mensaje F2: Han aparecido: {cifra}.
+D 0xBC35 0xBC3C m0_f3  Mensaje F3: Entregado.
+D 0xBC3C 0xBC43 m0_f4  Mensaje F4: No se puede dar.
+D 0xBC43 0xBC4A m0_f5  Mensaje F5: No se puede usar.
+D 0xBC4A 0xBC52 m0_f6  Mensaje F6: Ha fallado.
+D 0xBC52 0xBC58 m0_f7  Mensaje F7: Os han descubierto.
+D 0xBC58 0xBC82 m0_f8  Mensaje F8: Al sonar el cuerno de plata, la serpiente roja se ha hundido en el fondo del mar.
+D 0xBC82 0xBC95 m0_f9  Mensaje F9: ¿Quién paga?
+D 0xBC95 0xBCB3 m0_fa  Mensaje FA: De pronto, {nombre} tenía un ankh en la mano.
+D 0xBCB3 0xBCB4 m0_fb  Mensaje FB: (vacío)
+D 0xBCB4 0xBD00 sobra_texto_4  Restos de textos: ninguna tabla apunta aqui
+D 0xBD00 0xBD7A t_nombres  Donde empieza el nombre de cada uno de los 61 monstruos y personajes
+F 0xBD00 2
+D 0xBD7A 0xBD7E nombre_00  00h, 17h, 18h, 19h, 1Ah, 1Bh, 1Ch, 1Dh: Orco
+D 0xBD7E 0xBD85 nombre_01  01h: Goblin
+D 0xBD85 0xBD8B nombre_02  02h: Esqueleto
+D 0xBD8B 0xBD90 nombre_03  03h: Ghoul
+D 0xBD90 0xBD98 nombre_04  04h: Gigante
+D 0xBD98 0xBD9E nombre_05  05h: Gólem
+D 0xBD9E 0xBDA3 nombre_06  06h: Titán
+D 0xBDA3 0xBDA6 nombre_07  07h: Carterista
+D 0xBDA6 0xBDB0 nombre_08  08h: Bandolero
+D 0xBDB0 0xBDB7 nombre_09  09h: Pincher
+D 0xBDB7 0xBDBF nombre_0a  0Ah: Bradle
+D 0xBDBF 0xBDC4 nombre_0b  0Bh: Snatch
+D 0xBDC4 0xBDCC nombre_0c  0Ch: Gárgola
+D 0xBDCC 0xBDD2 nombre_0d  0Dh: Manes
+D 0xBDD2 0xBDD8 nombre_0e  0Eh: Demonio
+D 0xBDD8 0xBDDF nombre_0f  0Fh: Grifo
+D 0xBDDF 0xBDE6 nombre_10  10h: Wyvern
+D 0xBDE6 0xBDED nombre_11  11h: Dragón
+D 0xBDED 0xBDF3 nombre_12  12h: Diablo
+D 0xBDF3 0xBDF9 nombre_13  13h: Balron
+D 0xBDF9 0xBE02 nombre_14  14h: Serpiente marina
+D 0xBE02 0xBE0B nombre_15  15h: Man-o-war
+D 0xBE0B 0xBE11 nombre_16  16h: Piratas
+D 0xBE11 0xBE16 nombre_1e  1Eh: El rey
+D 0xBE16 0xBE1B nombre_1f  1Fh: Sacerdote
+D 0xBE1B 0xBE1F nombre_20  20h: Soldado
+D 0xBE1F 0xBE25 nombre_21  21h: Mercader
+D 0xBE25 0xBE2B nombre_22  22h: Mercader
+D 0xBE2B 0xBE2F nombre_23  23h: Suelo
+D 0xBE2F 0xBE35 nombre_24  24h: Mercader
+D 0xBE35 0xBE3B nombre_25  25h: Mercader
+D 0xBE3B 0xBE41 nombre_26  26h: Adivino
+D 0xBE41 0xBE45 nombre_27  27h: Hombre
+D 0xBE45 0xBE4B nombre_28  28h: Niño
+D 0xBE4B 0xBE50 nombre_29  29h: Payaso
+D 0xBE50 0xBE54 nombre_2a  2Ah: Mujer
+D 0xBE54 0xBE5B nombre_2b  2Bh: Niña
+D 0xBE5B 0xBE60 nombre_2c  2Ch: Guardia
+D 0xBE60 0xBE65 nombre_2d  2Dh: Anciana
+D 0xBE65 0xBE6B nombre_2e  2Eh: Anciano
+D 0xBE6B 0xBE71 nombre_2f  2Fh: Camarero
+D 0xBE71 0xBE77 nombre_30  30h: Camarero
+D 0xBE77 0xBE7A nombre_31  31h: Caballo
+D 0xBE7A 0xBE7E nombre_32  32h: Médico
+D 0xBE7E 0xBE84 nombre_33  33h: Sombra (しゃどう: suena a «shadow»; es una suposición)
+D 0xBE84 0xBE8A nombre_34  34h: Sombra (しゃどう: suena a «shadow»; es una suposición)
+D 0xBE8A 0xBE90 nombre_35  35h: Sombra (しゃどう: suena a «shadow»; es una suposición)
+D 0xBE90 0xBE96 nombre_36  36h: Sombra (しゃどう: suena a «shadow»; es una suposición)
+D 0xBE96 0xBE9C nombre_37  37h: Sombra (しゃどう: suena a «shadow»; es una suposición)
+D 0xBE9C 0xBEA2 nombre_38  38h: Sombra (しゃどう: suena a «shadow»; es una suposición)
+D 0xBEA2 0xBEA8 nombre_39  39h: Sombra (しゃどう: suena a «shadow»; es una suposición)
+D 0xBEA8 0xBEAE nombre_3a  3Ah: Sombra (しゃどう: suena a «shadow»; es una suposición)
+D 0xBEAE 0xBEB6 nombre_3b  3Bh: Noriko Hidaka
+D 0xBEB6 0xBEBA nombre_3c  3Ch: Remolino
+D 0xBEBA 0xBFA0 sobra_texto_5  Relleno
+D 0xBFA0 0xBFD0 arranque_famicom  Restos de la version de Famicom: 48 bytes de codigo de 6502. Pone a cero 2000h, espera dos veces a 2002h, escribe el banco en 9FFFh bit a bit (el mapper MMC1) y salta a C000h
+F 0xBFA0 16
+D 0xBFD0 0xBFF0 sobra_texto_6  Relleno
+D 0xBFF0 0xC000 vectores_famicom  Y sus vectores: RTI en FFF0h, y NMI, RESET e IRQ (FFF0h, FFA0h y FFF0h); el juego corria en 8000h a BFFFh, igual que aqui
+F 0xBFF0 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

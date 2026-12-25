@@ -1,0 +1,90 @@
+B 0xA000 ===== BANCO 0C, en 0xA000: vistas fijas, letreros de los calabozos, un retrato, el plano de Sosaria y los campos de batalla =====
+D 0xA000 0xA080 t_varios  Las ocho primeras, vistas, campos, plano y retrato; de A010 en adelante, el letrero de cada piso de cada calabozo
+F 0xA000 2
+D 0xA080 0xA140 escena_salida_casillas  La escena de salida: 16 x 12 casillas
+F 0xA080 16
+D 0xA140 0xA240 vista_marca  La vista de una marca: 16 x 16 letras
+F 0xA140 16
+D 0xA240 0xA340 vista_fuente  La de una fuente
+F 0xA240 16
+D 0xA340 0xA34F letrero_4_1  Calabozo 4, piso 1. Pone: «Cueva de la muerte».
+D 0xA34F 0xA35E letrero_4_2  Calabozo 4, piso 2. Pone: «Camino secreto».
+D 0xA35E 0xA37A letrero_4_3  Calabozo 4, piso 3. Pone: «Lo que se ve no siempre es verdad».
+D 0xA37A 0xA38D letrero_4_4  Calabozo 4, piso 4. Pone: «No desfallezcáis».
+D 0xA38D 0xA3A6 letrero_4_5  Calabozo 4, piso 5. Pone: «Cuidado con los gremlins».
+D 0xA3A6 0xA3BB letrero_4_6  Calabozo 4, piso 6. Pone: «Cuidado con las trampas».
+D 0xA3BB 0xA3CF letrero_4_7  Calabozo 4, piso 7. Pone: «Camino de oro y trampas».
+D 0xA3CF 0xA3E1 letrero_4_8  Calabozo 4, piso 8. Pone: «Trampas hacia el oro».
+D 0xA3E1 0xA3F5 letrero_3_1  Calabozo 3, piso 1. Pone: «Cueva de oro».
+D 0xA3F5 0xA406 letrero_3_2  Calabozo 3, piso 2. Pone: «¡Volved atrás!».
+D 0xA406 0xA415 letrero_3_3  Calabozo 3, piso 3. Pone: «Aquí no está».
+D 0xA415 0xA423 letrero_3_4  Calabozo 3, piso 4. Pone: «Cuatro salas».
+D 0xA423 0xA434 letrero_3_5  Calabozo 3, piso 5. Pone: «La muerte os espera».
+D 0xA434 0xA446 letrero_3_6  Calabozo 3, piso 6. Pone: «Mirad bien el mapa».
+D 0xA446 0xA45F letrero_3_7  Calabozo 3, piso 7. Pone: «Cuidado con los gremlins».
+D 0xA45F 0xA46F letrero_3_8  Calabozo 3, piso 8. Pone: «Volved atrás».
+D 0xA46F 0xA480 letrero_7_1  Calabozo 7, piso 1. Pone: «El tiempo espera».
+D 0xA480 0xA492 letrero_7_2  Calabozo 7, piso 2. Pone: «Gremlins y tesoros».
+D 0xA492 0xA4A1 letrero_7_3  Calabozo 7, piso 3. Pone: «¡Montañas de tesoros!».
+D 0xA4A1 0xA4B6 letrero_7_4  Calabozo 7, piso 4. Pone: «Escalera hacia el oro».
+D 0xA4B6 0xA4C6 letrero_7_5  Calabozo 7, piso 5. Pone: «El tiempo es oro».
+D 0xA4C6 0xA4D9 letrero_7_6  Calabozo 7, piso 6. Pone: «No os dejéis engañar».
+D 0xA4D9 0xA4EE letrero_7_7  Calabozo 7, piso 7. Pone: «Cuidado con las trampas».
+D 0xA4EE 0xA501 letrero_7_8  Calabozo 7, piso 8. Pone: «El tiempo está a tu lado».
+D 0xA501 0xA512 letrero_1_1  Calabozo 1, piso 1. Pone: «Llamas ardientes».
+D 0xA512 0xA522 letrero_1_2  Calabozo 1, piso 2. Pone: «Puertas peligrosas».
+D 0xA522 0xA533 letrero_1_3  Calabozo 1, piso 3. Pone: «Laberinto enredado».
+D 0xA533 0xA546 letrero_1_4  Calabozo 1, piso 4. Pone: «Andad como el viento».
+D 0xA546 0xA557 letrero_1_5  Calabozo 1, piso 5. Pone: «Pueblo de los gremlins».
+D 0xA557 0xA566 letrero_1_6  Calabozo 1, piso 6. Pone: «Morada del demonio».
+D 0xA566 0xA57C letrero_1_7  Calabozo 1, piso 7. Pone: «¡Es una trampa! Volved atrás».
+D 0xA57C 0xA58A letrero_1_8  Calabozo 1, piso 8. Pone: «Sala de las llamas».
+D 0xA58A 0xA5A5 letrero_5_1  Calabozo 5, piso 1. Pone: «Necios, os estaba esperando».
+D 0xA5A5 0xA5B8 letrero_5_2  Calabozo 5, piso 2. Pone: «Esquina misteriosa».
+D 0xA5B8 0xA5C8 letrero_5_3  Calabozo 5, piso 3. Pone: «Tesoros y trampas».
+D 0xA5C8 0xA5DD letrero_5_4  Calabozo 5, piso 4. Pone: «Cuidado con la oscuridad».
+D 0xA5DD 0xA5EA letrero_5_5  Calabozo 5, piso 5. Pone: «¡¡Peligro!!».
+D 0xA5EA 0xA5FC letrero_5_6  Calabozo 5, piso 6. Pone: «Mirad bien el mapa».
+D 0xA5FC 0xA60A letrero_5_7  Calabozo 5, piso 7. Pone: «Muy cerca».
+D 0xA60A 0xA61D letrero_5_8  Calabozo 5, piso 8. Pone: «El secreto está en la oscuridad».
+D 0xA61D 0xA62E letrero_2_1  Calabozo 2, piso 1. Pone: «Cueva de la locura».
+D 0xA62E 0xA643 letrero_2_2  Calabozo 2, piso 2. Pone: «Encrucijada del terror».
+D 0xA643 0xA656 letrero_2_3  Calabozo 2, piso 3. Pone: «No os dejéis engañar».
+D 0xA656 0xA665 letrero_2_4  Calabozo 2, piso 4. Pone: «Camino cortado».
+D 0xA665 0xA676 letrero_2_5  Calabozo 2, piso 5. Pone: «Cueva de la locura».
+D 0xA676 0xA68C letrero_2_6  Calabozo 2, piso 6. Pone: «Gremlins, trampas y tesoros».
+D 0xA68C 0xA69B letrero_2_7  Calabozo 2, piso 7. Pone: «Sala de las tinieblas».
+D 0xA69B 0xA6AA letrero_2_8  Calabozo 2, piso 8. Pone: «Sala reseca».
+D 0xA6AA 0xA6B9 letrero_6_1  Calabozo 6, piso 1. Pone: «Haced lo que se os ha enseñado».
+D 0xA6B9 0xA6C8 letrero_6_2  Calabozo 6, piso 2. Pone: «Rezad en el castillo».
+D 0xA6C8 0xA6DB letrero_6_3  Calabozo 6, piso 3. Pone: «Rezad en el templo».
+D 0xA6DB 0xA6DC letrero_6_4  Calabozo 6, piso 4. (vacío)
+D 0xA6DC 0xA6EB letrero_6_5  Calabozo 6, piso 5. Pone: «¡No bebáis!».
+D 0xA6EB 0xA6FA letrero_6_6  Calabozo 6, piso 6. Pone: «¡No bebáis!».
+D 0xA6FA 0xA713 letrero_6_7  Calabozo 6, piso 7. Pone: «Cuidado con los gremlins».
+D 0xA713 0xA724 letrero_6_8  Calabozo 6, piso 8. Pone: «Oscuridad y oro».
+D 0xA724 0xA824 vista_tiempo  La vista del Rey del Tiempo
+F 0xA724 16
+D 0xA824 0xAB41 retrato_bruja  Retrato: bruja, 48 x 48, en rachas
+D 0xAB41 0xB92E plano_sosaria  El plano de Sosaria que se ve con la gema: 128 x 128 a 16 colores, en rachas
+D 0xB92E 0xB99A campo_0  Campo de batalla 0 (hierba contra hierba): 9 x 12 casillas
+F 0xB92E 9
+D 0xB99A 0xBA06 campo_1  Campo de batalla 1 (el monte): 9 x 12 casillas
+F 0xB99A 9
+D 0xBA06 0xBA72 campo_2  Campo de batalla 2 (el bosque): 9 x 12 casillas
+F 0xBA06 9
+D 0xBA72 0xBADE campo_3  Campo de batalla 3 (el suelo de los castillos): 9 x 12 casillas
+F 0xBA72 9
+D 0xBADE 0xBB4A campo_4  Campo de batalla 4 (los calabozos y lo demas): 9 x 12 casillas
+F 0xBADE 9
+D 0xBB4A 0xBBB6 campo_5  Campo de batalla 5 (en tierra, contra los del mar): 9 x 12 casillas
+F 0xBB4A 9
+D 0xBBB6 0xBC22 campo_6  Campo de batalla 6 (en barco, contra los del mar): 9 x 12 casillas
+F 0xBBB6 9
+D 0xBC22 0xBC8E campo_7  Campo de batalla 7 (en tierra, contra piratas): 9 x 12 casillas
+F 0xBC22 9
+D 0xBC8E 0xBCFA campo_8  Campo de batalla 8 (en barco, contra los de tierra): 9 x 12 casillas
+F 0xBC8E 9
+D 0xBCFA 0xBD66 campo_9  Campo de batalla 9 (en barco, contra piratas): 9 x 12 casillas
+F 0xBCFA 9
+D 0xBD66 0xC000 sobras_c  Restos: un trozo de los textos del banco 0E en otra version. No lo lee nadie

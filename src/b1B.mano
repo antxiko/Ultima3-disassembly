@@ -1,0 +1,88 @@
+B 0xA000 ===== BANCO 1B: entrar y salir de los sitios, la voz tras la muerte, la carga del principio y los creditos =====
+D 0xA000 0xA012 t_rutinas_1B  Las rutinas que se llaman desde fuera: salir, entrar, el iman, viajar, la muerte, los creditos y la carga
+F 0xA000 2
+D 0xA012 0xA033 t_linea_vacia  32 espacios
+L 0xA033 creditos  Los creditos, subiendo
+C 0xA03B sin temblor
+C 0xA047 limpia la pagina 3
+C 0xA058 SCREEN 5, en azul
+C 0xA063 la musica 2
+L 0xA070 creditos_punto  Un punto mas arriba cada seis cuadros
+C 0xA079 cada 16, una linea nueva
+C 0xA08F borra la fila que entra
+C 0xA09E el primer byte es la columna
+L 0xA0AC creditos_salta  Busca el final de la linea
+C 0xA0B9 F3h: no hay mas
+L 0xA0BE creditos_quieto  Se queda aqui para siempre
+L 0xA0C1 creditos_espera  Seis cuadros
+C 0xA0D1 R#23
+L 0xA0D9 letras_creditos  La letra de los creditos, en SCREEN 5: A a Z y 0 a 9 son otras
+L 0xA0DB letras_creditos_otra  De la A a la Z
+L 0xA0FE letras_creditos_cifras  Y las cifras
+L 0xA100 letras_creditos_cifra  Una
+L 0xA121 pinta_letra_creditos  Pasa la letra A a puntos, en la fila C y la columna E de la pagina 3
+C 0xA14D una cifra
+C 0xA16B una mayuscula
+L 0xA168 letra_creditos_mayuscula  De la A a la Z
+L 0xA183 letra_creditos_normal  Las demas, la corriente
+L 0xA18F letra_creditos_filas  Ocho filas
+L 0xA191 letra_creditos_fila  Una
+L 0xA1CC sale_de  Se sale del sitio en que se esta
+C 0xA1CF del mundo: a Ambrosia
+C 0xA1D3 de Ambrosia: al mundo
+L 0xA1ED sale_a_ambrosia  A Ambrosia, en X = 32, Y = 50, y sin barco
+L 0xA225 sale_a_mundo  Al mundo
+L 0xA22A sale_a_mundo_ya  Donde se dejo
+L 0xA245 sale_a_ambrosia_ya  Lo mismo en Ambrosia, desde un templo
+L 0xA261 usa_iman_viaje  El iman de corazones: al lado del castillo de Lord British
+L 0xA277 iman_sin_barco  Desde Ambrosia se pierde el barco
+L 0xA27F iman_barco  Si no, el barco va a X = 47, Y = 17
+L 0xA289 iman_ya  X = 45, Y = 19
+L 0xA2A1 otro_sitio  A una casilla de hierba del mundo, al azar
+L 0xA2C3 tras_la_muerte  La voz en la oscuridad, y despiertan en el castillo de Lord British
+C 0xA2EE DAh: han muerto todos
+C 0xA2FF E5h: que ha pasado?
+C 0xA304 E6h: el otro mundo?
+C 0xA30C E7h: una voz le llama
+C 0xA314 E8h: despierta
+C 0xA323 el lugar 5
+C 0xA339 la vida, por si estuvieran vivos
+C 0xA361 solo el primero vuelve a la vida
+C 0xA36A cien de comida
+L 0xA371 entra_en  Entra en el sitio que se pisa: guarda donde se esta
+L 0xA393 entra_en_ambrosia  En Ambrosia
+L 0xA3B2 entra_en_clase  Que clase de sitio es
+L 0xA3CF entra_en_pueblo  Pueblo o castillo: por la X
+L 0xA3E1 entra_en_templo  Templo: por la X
+L 0xA3FC entra_en_calabozo  Calabozo: por la Y
+L 0xA414 entra_en_ya  Por la entrada
+D 0xA41B 0xA435 t_pueblos  Los doce pueblos y castillos: su X en el mundo y su numero
+F 0xA41B 2
+L 0xA435 que_pueblo  El de la X = A
+L 0xA43C que_pueblo_otro  Otro
+D 0xA454 0xA45E t_templos  Los cuatro templos: su X en Ambrosia y su numero
+F 0xA454 2
+L 0xA45E que_templo  El de la X = A
+L 0xA465 que_templo_otro  Otro
+D 0xA47D 0xA485 t_calabozos  La Y de los siete calabozos
+L 0xA485 que_calabozo  El de la Y = E, desde el 14h
+L 0xA488 que_calabozo_otro  Otro
+D 0xA49F 0xA4A9 t_entradas  Las cinco entradas: arriba, abajo, izquierda...
+F 0xA49F 2
+L 0xA4A9 pon_entrada  Pone al grupo en la entrada del lugar A
+L 0xA4BE carga_todo  Al arrancar: SCREEN 4, y a la VRAM el recuadro de las lunas, los retratos, los planos y la letra
+C 0xA4F3 y otra vez SCREEN 4
+C 0xA503 los nombres, por orden
+D 0xA540 0xA6C0 t_recuadro  Los doce sprites del recuadro de las lunas
+F 0xA540 16
+L 0xA6C0 carga_recuadro  A las dos tablas de dibujos
+L 0xA6E6 letras_5  Toda la letra, en SCREEN 5
+L 0xA6E7 letras_5_otra  Una
+L 0xA708 pinta_letra_5  Pasa la letra A a puntos, en la pagina 3
+L 0xA742 letra_5_fila  Una fila
+D 0xA77D 0xAC38 t_creditos  Los creditos: la columna y el texto de cada linea; F3h al final
+D 0xAC38 0xAC98 t_cifras_creditos  Las cifras y dos letras mas, de los creditos
+F 0xAC38 8
+D 0xAC98 0xAD68 t_letra_creditos  Las mayusculas de los creditos
+F 0xAC98 8
+D 0xAD68 0xC000 hueco_1B  Ceros hasta el final del banco

@@ -1,0 +1,9 @@
+B 0xA000 ===== BANCO 04, en 0xA000: mapas: castillo de Exodus, Montor East, Dawn y uno sin uso =====
+D 0xA000 0xA008 t_mapas_4  Donde empieza cada mapa
+F 0xA000 2
+D 0xA008 0xA864 mapa_exodus  Mapa de el castillo de Exodus: 64 x 64 casillas, por filas, en rachas
+D 0xA864 0xB104 mapa_montor_east  Mapa de Montor East: 64 x 64 casillas, por filas, en rachas
+D 0xB104 0xB991 mapa_ambrosia_vieja  Mapa de una Ambrosia anterior, sin uso: 64 x 64 casillas, por filas, en rachas
+D 0xB991 0xBEDE mapa_dawn  Mapa de Dawn: 64 x 64 casillas, por filas, en rachas
+D 0xBEDE 0xC000 sobras_mapas_4  Restos: rachas de otros mapas y codigo del banco 0 (5F06 a 5FFF, montado una vez para otro sitio). No lo lee nadie
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,1937 @@
+B 0xA000 ===== BANCO 18: la pelea y los hechizos =====
+D 0xA000 0xA004 t_rutinas_18  Las dos rutinas que se llaman desde fuera: la pelea y la orden de magia
+F 0xA000 2
+L 0xA004 pelea_entera  Una pelea, de principio a fin: 0 si se gana, 7 si mueren todos
+C 0xA00A a oscuras
+C 0xA013 guarda el juego de letras del sitio
+C 0xA01D el campo de batalla
+C 0xA02C los cuatro, en su sitio
+C 0xA032 que monstruo es
+C 0xA03C los enemigos
+C 0xA045 F2h: han aparecido
+C 0xA058 los turnos
+C 0xA061 un segundo y a oscuras
+C 0xA075 si no se ha ganado, se acabo
+C 0xA07B los personajes del mapa no dejan cofre
+L 0xA086 pelea_ganada  Se ha ganado
+C 0xA08E el suelo de los altares sigue ahi
+L 0xA09C pelea_ganada_pinta  Vuelve a pintar a los que quedan
+L 0xA09F pelea_ganada_fin  0
+L 0xA0A1 quita_vencido  Lo quita del mapa; si era un pirata, deja el barco
+C 0xA0AC 1Ch: los piratas
+C 0xA0C0 su barco, para el grupo
+L 0xA0D4 quita_vencido_barco  El barco, a la vista
+L 0xA0DB quita_vencido_otro  No era un barco
+C 0xA0E5 en Ambrosia, el que hace el tipo 0Fh se queda
+L 0xA0ED quita_vencido_ya  Fuera
+C 0xA104 los monstruos no enfadan a nadie
+C 0xA10A ni la gente del pueblo de Yew
+C 0xA10C los demas si: ahora les persiguen
+L 0xA111 quita_barcos  Quita el barco que hubiera
+L 0xA114 quita_barcos_otro  Otro
+L 0xA12D quita_barcos_sigue  El siguiente
+D 0xA131 0xA141 t_monstruos  Que monstruos salen de cada figura del mapa: el primero y cuantos mas
+F 0xA131 2
+L 0xA141 que_monstruo  El monstruo de la figura E93B
+C 0xA146 1Eh: el suelo de los altares, el 23h
+L 0xA14C que_monstruo_gente  La gente del mapa, desde el 1Eh
+L 0xA159 que_monstruo_azar  Los demas, al azar entre unos cuantos
+L 0xA171 repinta_gente  Vuelve a cargar los dibujos de los que habia en el mapa
+L 0xA174 repinta_gente_otro  Otro
+L 0xA1AC repinta_gente_sigue  El siguiente
+L 0xA1B0 pinta_campo  El campo de batalla: 9 x 12 casillas con un borde
+C 0xA1B9 la fila de casillas
+L 0xA1C0 pinta_campo_fila  Una fila
+L 0xA1C7 pinta_campo_casilla  Una casilla
+L 0xA1E3 pinta_campo_borde  El borde
+L 0xA1E5 pinta_campo_pon  La pone
+L 0xA202 pinta_campo_sigue  La siguiente
+L 0xA20A pinta_campo_fin  Y la ventana de estado
+L 0xA210 turnos  Los turnos de la pelea
+L 0xA233 turnos_grupo  Primero los cuatro
+L 0xA238 turnos_uno  Uno
+C 0xA247 lo que hace: 1, ha ganado; 4, escapa
+C 0xA254 2Ah: los ha vencido a todos
+L 0xA259 turnos_escapa  Se han ido
+L 0xA261 turnos_sigue  El siguiente
+L 0xA265 turnos_enemigos  Luego los enemigos, si el tiempo no esta parado
+L 0xA26F turnos_enemigo  Uno
+C 0xA286 han muerto todos
+L 0xA289 turnos_fin  Pasa un turno
+L 0xA296 turnos_otra  Otra ronda
+D 0xA29E 0xA2A7 t_dx_pelea  Lo que suma a la X cada rumbo
+D 0xA2A7 0xA2B0 t_dy_pelea  Y a la Y
+L 0xA2B0 pinta_enemigos  Los enemigos; los del suelo de los altares no se ven
+C 0xA2BE cada ocho turnos cambian de paso
+L 0xA2C6 pinta_enemigos_todos  Los ocho
+L 0xA2CB pinta_enemigo  Uno
+L 0xA305 pinta_enemigo_sitio  Donde esta
+L 0xA326 pinta_enemigo_sigue  El siguiente
+L 0xA32C golpe_dibujo  El dibujo del golpe, en X = A, Y = E: parpadea cuatro veces
+L 0xA33E golpe_parpadea  Una vez
+L 0xA35E carga_tiro  El dibujo del golpe o del tiro, en el hueco 8
+L 0xA36B pon_tiro  El tiro, en su sitio
+L 0xA379 quita_tiro  Fuera
+L 0xA387 turno_enemigo  Lo que hace un enemigo
+C 0xA391 lanza rayos, la mitad de las veces
+L 0xA3A2 enemigo_pega  Si tiene a alguien al lado, le pega
+L 0xA3B4 enemigo_dispara  Si dispara, la mitad de las veces
+L 0xA3CD enemigo_anda  Si no, se acerca
+L 0xA3D3 enemigo_fin  Medio segundo; 1 si no queda nadie
+L 0xA3E2 enemigo_fin_0  Quedan
+L 0xA3E4 acerca  Se acerca al mas cercano; si no puede, por el otro lado
+C 0xA3FC hay otro enemigo ahi
+L 0xA40E acerca_otro  Por el otro lado
+L 0xA41B acerca_lados  Iba arriba o abajo
+L 0xA421 acerca_arriba  Iba a los lados
+L 0xA424 acerca_prueba  Prueba
+L 0xA450 acerca_no  No puede
+L 0xA453 acerca_anda  Anda 16 puntos
+L 0xA455 acerca_punto  Un punto
+L 0xA492 acerca_punto_fin  Otro
+L 0xA49D pisa_enemigo  Si el enemigo puede pisar ahi: los del mar, solo agua
+L 0xA4B4 pisa_si  Puede
+L 0xA4B6 pisa_tierra  Los de tierra
+L 0xA4BE pisa_tierra_si  Puede
+L 0xA4C0 hacia_quien  Hacia donde ir para llegar al mas cercano del grupo
+C 0xA4CA de momento, lejisimos
+C 0xA529 la suma de los cuadrados
+L 0xA4EE hacia_quien_otro  Uno
+L 0xA535 hacia_quien_sigue  El siguiente
+L 0xA539 hacia_quien_ya  El mas cercano
+C 0xA56C el eje en que este mas lejos
+L 0xA576 hacia_x  E = 2: por el otro
+L 0xA57C hacia_x_ya  A los lados
+L 0xA58A hacia_derecha  A la derecha
+L 0xA58D hacia_x_fin  Ese
+L 0xA58F hacia_y  Arriba o abajo
+L 0xA59D hacia_abajo  Abajo
+L 0xA5A0 hacia_y_fin  Ese
+L 0xA5A2 cuadrado  A por A
+L 0xA5A7 absoluto  A sin signo
+L 0xA5B1 absoluto_ya  Positivo
+L 0xA5B3 rayo_enemigo  Un rayo que no falla, a uno al azar
+L 0xA5B4 rayo_enemigo_tira  Que este vivo
+L 0xA5DE pega_enemigo  Pega a DE: le da si un numero de 0 a la armadura mas 10 sale menor que 8
+C 0xA609 en Ambrosia
+C 0xA616 y en el castillo de Exodus, sin la armadura 7 no falla nunca
+L 0xA613 pega_enemigo_exodus  Lleva la 7?
+L 0xA61D pega_enemigo_tira  Tira
+L 0xA62C pega_enemigo_da  Le da
+L 0xA637 pega_enemigo_falla  Falla
+L 0xA642 dispara_enemigo  Un tiro en linea recta
+D 0xA665 0xA66B t_dano_sitio  Lo que se suma al dano por clase de sitio: 0 el mundo, 30 Ambrosia y los castillos (el de Exodus tambien), 10 los calabozos, 20 los pueblos
+L 0xA66B hiere_grupo  Le hace dano: 6 mas un numero de 0 al nivel mas la vida del monstruo entre 8; el doble si es de los grandes
+C 0xA6B0 el nivel
+C 0xA6D8 muerto
+L 0xA6E2 hiere_vivo  Sigue vivo
+C 0xA6EB 1: roba
+L 0xA6F7 hiere_veneno  2: envenena
+L 0xA705 hiere_fin  Y la ventana de estado
+L 0xA710 envenena  Una de cada cuatro veces
+L 0xA730 roba  Le quita un arma o una armadura que no lleve puesta: 15 de cada 16 veces
+C 0xA744 un arma o una armadura
+L 0xA75C roba_arma  Un arma
+L 0xA773 roba_armadura  Una armadura
+C 0xA779 15 de cada 16
+L 0xA77F roba_armadura_si  Le quita una
+L 0xA794 roba_armadura_cual  Cual
+L 0xA7A8 roba_avisa  D7h: le han robado algo
+L 0xA7BA quita_una  Deja a cero una de las que tenga, menos la que lleva
+L 0xA7C6 quita_una_tira  Busca
+L 0xA7F3 muere_en_pelea  Muerto: fuera de la pantalla
+D 0xA804 0xA80D t_ocho_x  Las ocho casillas de alrededor, en X
+D 0xA80D 0xA816 t_ocho_y  Y en Y
+L 0xA816 alguien_al_lado  Quien del grupo esta al lado de este enemigo; 0, nadie
+L 0xA81B alguien_al_lado_otro  Una de las ocho
+L 0xA876 alguien_al_lado_no  Nadie
+D 0xA87A 0xA880 t_en_pelea  Pelear, magia y objeto
+F 0xA87A 2
+L 0xA880 turno_personaje  El turno de uno: andar, pasar o el menu
+C 0xA89A se le marca en blanco
+L 0xA89D personaje_suelta  Que suelte los botones
+L 0xA8B2 personaje_espera  Espera
+C 0xA8C9 hacia donde
+C 0xA8D3 da un paso
+L 0xA8DD personaje_pasa  El segundo boton: pasa
+L 0xA8E7 personaje_menu  El primero: el menu
+C 0xA8EE 21h: pelear, magia, objeto
+L 0xA92A personaje_vuelve  Vuelve de lo que haya hecho
+L 0xA932 personaje_ventana  Si no era magia, la ventana de estado
+L 0xA941 personaje_quieto  No ha hecho nada
+L 0xA947 personaje_fin  Fin del turno
+C 0xA963 1 si no quedan enemigos
+L 0xA970 personaje_gana  Quedan
+D 0xA97B 0xA99B t_armas_pelea  Las 16 armas: lo que suman al dano y si alcanzan lejos
+F 0xA97B 2
+L 0xA99B pelea_objeto  Usa un objeto
+L 0xA9A9 pelea_magia  Hace un hechizo
+L 0xA9B5 pelea_vuelve  Vuelve a la pantalla de la pelea
+L 0xA9BF pelea_ataca  Ataca con el arma que lleva
+C 0xA9CB en el castillo de Exodus solo vale el Tenno Tsurugi
+C 0xA9D7 F5h: no se puede usar
+L 0xA9E0 ataca_si  Hacia donde
+C 0xAA1F el arma
+C 0xAA38 la daga se tira si no hay nadie al lado
+L 0xAA50 ataca_lejos  De lejos o de cerca
+L 0xAA61 ataca_cerca  De cerca
+L 0xAA64 ataca_da  Si hay alguien
+L 0xAA8B ataca_hiere  Le da
+L 0xAA9D ataca_daga  La daga tirada se pierde
+C 0xAABA y si era la ultima, se queda sin arma
+L 0xAABC ataca_fin  Medio segundo
+L 0xAAC2 hacia_donde  Pide un rumbo: FFh si se deja
+C 0xAAD8 26h: hacia donde?
+L 0xAAC3 hacia_donde_suelta  Que suelte los botones
+L 0xAAE3 hacia_donde_espera  Espera
+L 0xAAED hacia_donde_mira  El rumbo
+L 0xAAF8 dano_personaje  Lo que hace un golpe: (5 a 15) por la fuerza entre 10, mas el arma; la mitad a los grandes
+C 0xAB09 la fuerza
+C 0xAB16 entre 10
+C 0xAB1C mas lo del arma
+L 0xAB28 pasa_cuadro  Un cuadro de la pelea
+L 0xAB32 pasa_cuadro_ya  Las letras que se mueven
+L 0xAB3F hiere_enemigo  Quita C de vida al enemigo HL; si muere, su experiencia va para DE
+C 0xAB62 1Eh: al rey no se le hiere
+L 0xAB6F enemigo_muere  Muere
+C 0xABA4 su experiencia
+L 0xABBF enemigo_vive  Aguanta
+L 0xABDE da_cerca  El enemigo de la casilla de delante
+C 0xABF1 2: no hay nadie
+L 0xABF5 acierta  La mitad de las veces; si no, cuando un numero de 0 a 98 no llega a la destreza
+L 0xAC0C acierta_si  Si
+L 0xAC0F acierta_no  No
+L 0xAC11 tiro  Un tiro en linea recta desde HL: a quien da de la lista DE, o 0
+L 0xAC35 tiro_casilla  Otra casilla
+L 0xAC36 tiro_paso  Cuatro puntos
+L 0xAC80 tiro_mira  Si se puede pasar
+L 0xACB1 tiro_da  Si da a alguien
+L 0xACD5 anda_personaje  Da un paso en la pelea, si puede
+L 0xACFA anda_no  2Ch: por ahi no
+L 0xAD07 anda_si  16 puntos
+L 0xAD09 anda_punto  Un punto
+L 0xAD46 pisa  Que hay delante: 0 se pisa, 1 el borde, 2 agua
+L 0xAD87 pisa_en  Que hay en X = A, Y = E del campo
+L 0xAD97 pisa_borde  El borde
+L 0xAD9A pisa_casilla  La casilla
+L 0xADB6 pisa_no  El bit 7
+L 0xADBA pinta_cuatro  Los cuatro, en la pantalla
+L 0xADD3 pinta_del_grupo  Uno
+L 0xAE01 choca_delante  Quien de la lista DE esta en la casilla de delante de HL
+L 0xAE46 choca  Quien de la lista DE toca el cuadro X = C; el tamano, en la pila
+L 0xAE4D choca_otro  Uno
+L 0xAE61 choca_mismo  El mismo no
+L 0xAE73 choca_chico  15 puntos
+L 0xAE76 choca_grande  Los grandes, 31
+L 0xAE89 choca_margen  Con el de los grandes
+L 0xAE8F choca_margen_chico  30
+L 0xAE92 choca_mide  La distancia en X y en Y
+L 0xAEB8 choca_sigue  El siguiente
+L 0xAEC0 choca_nadie  Nadie
+D 0xAEC4 0xAF0A t_puestos  Donde empieza cada uno en cada campo de batalla, siete bytes por campo: cuatro X y tres Y (la ultima se solapa)
+F 0xAEC4 7
+L 0xAF0A coloca_cuatro  Los cuatro, en los puestos del campo A
+L 0xAF31 coloca_cuatro_uno  Uno
+L 0xAF66 coloca_cuatro_vivo  Vivo
+L 0xAFAA coloca_cuatro_mira  Mirando arriba
+D 0xAFCD 0xB00D t_formaciones  Las cuatro formaciones de los enemigos: ocho X y ocho Y cada una
+F 0xAFCD 8
+D 0xB00D 0xB0F8 t_monstruo  Los 47 monstruos, cinco bytes: vida, grande, lanza rayos, que mas hace (1 roba, 2 envenena, 3 dispara) y experiencia
+F 0xB00D 5
+D 0xB0F8 0xB139 t_monstruo_sobra  Trece fichas mas, todas iguales, sin nombre en la lista del banco 0F
+F 0xB0F8 5
+L 0xB139 coloca_enemigos  Prepara los enemigos: el monstruo E en el campo A
+C 0xB16B los grandes, en la formacion 3
+C 0xB187 lo que hace
+C 0xB193 el banco 1Eh en adelante, la gente: uno solo
+L 0xB170 coloca_formacion  La del campo
+L 0xB175 coloca_formacion_ya  Su direccion
+L 0xB1AB coloca_grandes  Los grandes, dos
+L 0xB1B8 coloca_chicos  Los pequenos, ocho
+L 0xB1BB coloca_cuantos  Los soldados y el suelo, ocho tambien
+L 0xB1D3 coloca_seguro  Y no falta ninguno
+L 0xB1D8 coloca_no_seguro  Los demas
+L 0xB1D9 coloca_seguro_ya  Lo apunta
+L 0xB1E2 coloca_todos  Uno a uno
+L 0xB1E6 coloca_enemigo  Cada uno sale 71 de cada 101 veces
+L 0xB203 coloca_enemigo_si  Sale
+C 0xB254 el dano: la vida entre 8
+C 0xB267 la experiencia
+L 0xB27E coloca_enemigo_sigue  El siguiente
+L 0xB289 coloca_enemigos_fin  Que salga al menos uno
+L 0xB29B que_campo  Que campo de batalla toca, segun lo que pisan los dos
+C 0xB2A3 4: el calabozo
+C 0xB2BA el grupo, en el agua
+L 0xB2A6 que_campo_mapa  Fuera
+L 0xB2C8 que_campo_barco  En barco contra tierra
+L 0xB2D6 que_campo_piratas  Contra los piratas
+L 0xB2D9 que_campo_fin_1  Ese
+L 0xB2DB que_campo_tierra  En tierra
+L 0xB2F1 que_campo_playa_piratas  Contra los piratas, desde la playa
+L 0xB2F4 que_campo_fin_2  Ese
+L 0xB2F6 que_campo_hierba  La hierba
+L 0xB2FD que_campo_monte  El monte
+L 0xB305 que_campo_bosque  El bosque
+L 0xB30E que_campo_suelo  El suelo 9
+L 0xB317 que_campo_otro  Lo demas
+L 0xB31A avisa  El mensaje A en la ventana de la pelea
+L 0xB325 copia_campo  Pasa el campo a la pagina 2, con los personajes, para escribir encima
+L 0xB33E copia_campo_fila  Una fila
+L 0xB34C copia_campo_letra  Una letra
+L 0xB3D4 copia_campo_resto  Lo que queda
+L 0xB46E copia_campo_fin  Y la ensena
+L 0xB474 orden_magia  La orden de magia: quien la hace
+L 0xB480 orden_magia_quien  Ese
+D 0xB494 0xB4D4 t_hechizos  Los 32 hechizos: 16 de fe (ほうりき) y 16 de magia (まりょく)
+F 0xB494 2
+D 0xB4D4 0xB4DF t_que_magia  Que sabe cada oficio: 0 nada, 1 fe, 2 magia, 3 las dos
+L 0xB4DF hechizo  Elige un hechizo, lo paga y lo hace
+C 0xB4EA no sabe
+C 0xB500 25h: no puede hacer magia
+L 0xB500 hechizo_no  No puede
+L 0xB508 hechizo_cual  Los que saben las dos eligen
+C 0xB515 19h: fe o magia
+L 0xB529 hechizo_lista  Los que puede: uno por cada cinco puntos de magia
+C 0xB53A 16 como mucho
+L 0xB53F hechizo_elige  La lista
+L 0xB54F hechizo_vale  Si vale en este sitio: 0 no, 1 no y lo pierde, 2 si
+C 0xB561 cinco puntos por el numero del hechizo
+L 0xB570 hechizo_nada  17h: no ha hecho nada
+L 0xB578 hechizo_hace  Lo hace
+L 0xB593 hechizo_vuelve  FEh: se ha dejado
+L 0xB59B hechizo_paga  Lo paga
+C 0xB5B2 FFh: ha fallado
+L 0xB5BA hechizo_otra_vez  80h: el hechizo que deja hacer uno de fe
+L 0xB5C2 lista_hechizos  La lista, de ocho en ocho: A que magia, E cuantos
+L 0xB5D3 lista_hechizos_1  Una pagina
+L 0xB5D4 lista_hechizos_ya  La apunta
+L 0xB5DB lista_pagina  Pinta la pagina
+L 0xB5E8 lista_pagina_1  La primera
+L 0xB5F2 lista_pagina_pon  La ventana
+L 0xB612 lista_linea  Una linea
+L 0xB635 lista_elige  Elige
+L 0xB637 lista_elige_otra  Otra vez
+L 0xB67A lista_deja  Se deja
+L 0xB682 lista_cambia  Cambia de pagina
+L 0xB695 lista_misma  La misma
+D 0xB699 0xB799 t_donde_vale  Donde vale cada hechizo: 32 filas de ocho sitios (mundo, barco, pueblo, castillo, calabozo, Ambrosia, Exodus y pelea)
+F 0xB699 8
+L 0xB799 hechizo_donde  Si el hechizo A vale aqui
+C 0xB7BA en la pelea, la ultima columna
+L 0xB7C4 hechizo_donde_fin  0, 1 o 2
+L 0xB7C6 fe_0  0: contra esqueletos y ghouls, la mitad de las veces
+L 0xB7DC fe_0_no  No son esos
+L 0xB7DF fe_0_si  A todos
+L 0xB7EC fe_1  1: abre un cofre sin caer en la trampa, tres de cada cuatro veces
+L 0xB805 fe_1_abre  Hay uno?
+L 0xB816 fe_1_no  0Fh: ahi no hay nada
+L 0xB81C fe_1_fin  Hecho
+L 0xB81E fe_2  2: cura de 20 a 50
+L 0xB826 fe_3  3: luz, 70 pasos
+L 0xB82A fe_4  4: sube un piso
+L 0xB82E fe_5  5: baja un piso
+L 0xB832 fe_6  6: lleva a otro sitio del mismo piso
+L 0xB842 fe_7  7: quita el veneno y el catarro
+L 0xB84F fe_7_a  A quien
+L 0xB876 fe_7_cura  Le cura
+L 0xB881 fe_8  8: sale del calabozo
+L 0xB88E fe_9  9: mucha luz, 230 pasos
+L 0xB892 fe_10  10: cura de 50 a 120
+L 0xB89A fe_11  11: el mapa, como con una gema
+L 0xB8A4 fe_12  12: 255 de dano a uno
+L 0xB8A8 fe_13  13: devuelve la vida, tres de cada cuatro veces; si no, a cenizas
+L 0xB8B4 fe_13_a  A quien
+L 0xB8DA fe_13_tira  Prueba
+L 0xB8F2 fe_13_cenizas  A cenizas
+L 0xB8FE fe_13_fin  Hecho
+L 0xB900 fe_14  14: 255 de dano a tres de cada cuatro, y tiembla la tierra
+L 0xB904 fe_15  15: devuelve la vida a unas cenizas
+L 0xB910 fe_15_a  A quien
+L 0xB936 fe_15_si  Vuelve
+L 0xB941 conjuro_0  0: contra orcos y goblins, la mitad de las veces
+L 0xB955 conjuro_0_no  No son esos
+L 0xB958 conjuro_0_si  A todos
+L 0xB965 conjuro_1  1: de 16 a 64 de dano a uno
+L 0xB974 conjuro_2  2: luz, 70 pasos
+L 0xB97F conjuro_3  3: baja un piso
+L 0xB98A conjuro_3_baja  Al azar en el de abajo
+L 0xB99E conjuro_4  4: sube un piso
+L 0xB9A9 conjuro_4_sube  Al azar en el de arriba
+L 0xB9BD conjuro_5  5: 75 de dano a uno
+L 0xB9C4 conjuro_6  6: lleva a otro sitio del mundo
+L 0xB9CC conjuro_7  7: el doble de la inteligencia de dano a uno
+L 0xB9DA conjuro_8  8: mucha luz, 230 pasos
+L 0xB9E5 conjuro_9  9: deja hacer un hechizo de fe
+L 0xB9ED conjuro_10  10: 75 de dano a tres de cada cuatro
+L 0xB9FA conjuro_11  11: 255 de dano a uno
+L 0xBA01 conjuro_12  12: para el tiempo
+L 0xBA0D conjuro_13  13: el doble de la inteligencia a tres de cada cuatro
+L 0xBA21 conjuro_14  14: a todos les deja con menos de seis puntos de vida
+L 0xBA2E conjuro_15  15: 255 de dano a tres de cada cuatro, y tiembla la tierra
+L 0xBA47 cura_con  Cura a uno: A mas un numero de 0 a E
+L 0xBA59 cura_con_a  A quien
+L 0xBA89 efecto  El sonido y el destello de un hechizo, flojo o fuerte
+L 0xBA93 efecto_flojo  El 6
+L 0xBA96 efecto_suena  Suena
+L 0xBAA6 efecto_2  Dos destellos
+L 0xBAA9 efecto_destella  Destella
+L 0xBAAE a_todos  Dano a todos los enemigos: E la probabilidad sobre 99 y C el dano (0, quitarles casi todo)
+L 0xBAD4 a_todos_empieza  El efecto
+L 0xBAE0 a_todos_vuelta  Vuelve a empezar por el primero
+L 0xBAE3 a_todos_otro  Uno
+C 0xBB03 el bit 7: a este ya le ha tocado
+L 0xBB25 a_todos_casi  Le deja cinco
+L 0xBB2B a_todos_da  Le da
+L 0xBB34 a_todos_sigue  Mira hasta ocho en total
+L 0xBB42 a_uno  E de dano al primero que haya en linea recta
+C 0xBB6B pide el rumbo
+L 0xBB95 a_uno_flojo  El efecto flojo
+L 0xBB96 a_uno_efecto  El efecto
+L 0xBBA6 a_uno_chico  El tiro pequeno
+L 0xBBA7 a_uno_tira  Tira
+L 0xBBC1 a_uno_fin  Medio segundo
+L 0xBBC7 piso_al_azar  Un sitio libre al azar en este piso
+D 0xBBE3 0xC000 hueco_18  Ceros hasta el final del banco
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xa006 0xE938 se esta en una pelea
+C 0xa00d esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xa010 colores_grupo: Los colores de los cuatro del grupo
+C 0xa016 0xEC4C juego de letras de antes
+C 0xa01a pon_letras: Pone el juego de letras del sitio A, si no estaba
+C 0xa020 0xE93E campo de batalla
+C 0xa023 trae_campo: El campo de batalla A
+C 0xa026 pinta_campo: El campo de batalla
+C 0xa029 0xE93E campo de batalla
+C 0xa02f que_monstruo: El monstruo de la figura E93B
+C 0xa035 0xE93E campo de batalla
+C 0xa039 0xE940 monstruo
+C 0xa03f 0xE940 monstruo
+C 0xa042 nombre_monstruo: Deja en E928 el nombre del monstruo A, para los mensajes
+C 0xa047 avisa: El mensaje A en la ventana de la pelea
+C 0xa04b b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0xa04e musica 5: la pelea
+C 0xa050 0xC000 musica que se pide
+C 0xa055 b01 pon_colores: De golpe
+C 0xa05e b01 espera_cuadros: Espera A cuadros
+C 0xa062 b01 pon_colores: De golpe
+C 0xa065 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa068 b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0xa06b esconde_todos: Los 32 sprites, fuera, en las dos tablas
+C 0xa06f 0xE938 se esta en una pelea
+C 0xa072 0xEC4C juego de letras de antes
+C 0xa080 pelea_ganada: Se ha ganado
+C 0xa083 b01 pon_cofre: Deja un cofre donde se ha ganado la pelea
+C 0xa086 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa089 compara con 3
+C 0xa08b pelea_ganada_fin: 0
+C 0xa093 pelea_ganada_pinta: Vuelve a pintar a los que quedan
+C 0xa096 0xE9B3 ficha del que ha chocado
+C 0xa099 quita_vencido: Lo quita del mapa
+C 0xa09c repinta_gente: Vuelve a cargar los dibujos de los que habia en el mapa
+C 0xa09f devuelve 0
+C 0xa0a2 0xE9B6 van en barco
+C 0xa0a5 es cero?
+C 0xa0a6 quita_vencido_otro: No era un barco
+C 0xa0b0 quita_vencido_otro: No era un barco
+C 0xa0b4 quita_barcos: Quita el barco que hubiera
+C 0xa0bd 0xE87C X del barco (FFh, no hay)
+C 0xa0c5 0xE87D Y del barco
+C 0xa0c8 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa0ce quita_vencido_barco: El barco, a la vista
+C 0xa0d1 b02 guarda_barco: Donde se queda
+C 0xa0d7 b02 mete_barco: Mete el barco, echando a otro si hace falta
+C 0xa0db 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa0de era 1?
+C 0xa0df quita_vencido_ya: Fuera
+C 0xa0e9 quita_vencido_ya: Fuera
+C 0xa0f9 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0xa107 0xE113 lugar
+C 0xa10d b02 enfada: Desde ahora todos persiguen al grupo, y salen guardias
+C 0xa111 0xE872 los que hay a la vista: doce fichas de doce bytes
+C 0xa118 es FFh, el final?
+C 0xa119 era FFh?
+C 0xa11e quita_barcos_sigue: El siguiente
+C 0xa127 quita_barcos_sigue: El siguiente
+C 0xa12a b02 borra_ficha: Lo borra del todo
+C 0xa12e quita_barcos_otro: Otro
+C 0xa141 0xE93B contra quien es la pelea
+C 0xa144 compara con 30
+C 0xa150 que_monstruo_azar: Los demas, al azar entre unos cuantos
+C 0xa153 0xE93B contra quien es la pelea
+C 0xa15d el indice, en 16 bits
+C 0xa164 b02 dado: Un numero al azar de 0 a A
+C 0xa169 el indice, en 16 bits
+C 0xa171 0xE872 los que hay a la vista: doce fichas de doce bytes
+C 0xa179 FFh: no hay, o se acaba
+C 0xa17e repinta_gente_sigue: El siguiente
+C 0xa181 0xEC4D la ficha
+C 0xa187 0xEC4D la ficha
+C 0xa18f 0xEC4F la figura
+C 0xa193 0xEC50 el hueco
+C 0xa196 color_personaje: Los colores de alguien del mapa
+C 0xa1a2 0xEC4F la figura
+C 0xa1a6 0xEC50 el hueco
+C 0xa1a9 dibujo_personaje: Lleva a la VRAM el dibujo de alguien del mapa
+C 0xa1ad repinta_gente_otro: Otro
+C 0xa1b3 numera_tercio: Escribe 0, 1, 2... 255 en la VRAM desde HL
+C 0xa1b6 0xE6C5 las casillas que se ven
+C 0xa1bd 0xEC54 la fila
+C 0xa1c0 compara con 12
+C 0xa1c2 pinta_campo_fin: Y la ventana de estado
+C 0xa1c9 pinta_campo_sigue: La siguiente
+C 0xa1cc 0xEC53 la columna
+C 0xa1d3 pinta_campo_borde: El borde
+C 0xa1d6 0xEC51 puntero al campo
+C 0xa1db 0xEC51 puntero al campo
+C 0xa1de los seis bits bajos: de 0 a 63
+C 0xa1e0 pinta_campo_pon: La pone
+C 0xa1e6 0xEC54 la fila
+C 0xa1e9 x2
+C 0xa1ea x4
+C 0xa1eb x8
+C 0xa1f0 0xEC53 la columna
+C 0xa1f3 x2
+C 0xa1f4 x4
+C 0xa1f5 x8
+C 0xa1f8 el indice, en 16 bits
+C 0xa1fa b01 pon_casilla_en: Pone la casilla C en el punto X = HL, Y = DE de la pantalla
+C 0xa1ff pinta_campo_casilla: Una casilla
+C 0xa204 0xEC54 la fila
+C 0xa207 pinta_campo_fila: Una fila
+C 0xa20c ventana_grupo: Abre
+C 0xa211 0xE268 cuenta de turnos
+C 0xa214 pinta_enemigos: Los enemigos
+C 0xa219 0xE24D dibujo puesto del 4
+C 0xa21c 0xE245 dibujo puesto del 3
+C 0xa21f 0xE23D dibujo puesto del 2
+C 0xa222 0xE235 dibujo puesto
+C 0xa225 dibuja_grupo: El dibujo de los cuatro del grupo, si han cambiado de postura
+C 0xa228 b02 boton: El primer boton
+C 0xa22b que ha dicho?
+C 0xa22c turnos_grupo: Primero los cuatro
+C 0xa22f b02 boton_no: El segundo boton
+C 0xa235 0xE983 una ficha antes de la primera
+C 0xa23c es FFh, el final?
+C 0xa23d era FFh?
+C 0xa23e turnos_enemigos: Luego los enemigos, si el tiempo no esta parado
+C 0xa242 es cero?
+C 0xa243 turnos_sigue: El siguiente
+C 0xa248 turno_personaje: El turno de uno
+C 0xa24f turnos_escapa: Se han ido
+C 0xa252 mensaje 2A: Habéis aniquilado a: {cifra}.
+C 0xa257 devuelve 0
+C 0xa25b turnos_sigue: El siguiente
+C 0xa262 turnos_uno: Uno
+C 0xa265 0xE272 pasos que quedan con el tiempo parado
+C 0xa268 es cero?
+C 0xa269 turnos_fin: Pasa un turno
+C 0xa26c 0xE93B contra quien es la pelea
+C 0xa273 es FFh, el final?
+C 0xa274 era FFh?
+C 0xa275 turnos_fin: Pasa un turno
+C 0xa279 es cero?
+C 0xa27a turnos_enemigo: Uno
+C 0xa27e turno_enemigo: Lo que hace un enemigo
+C 0xa283 turnos_enemigo: Uno
+C 0xa289 b02 pasa_turno: Un turno
+C 0xa28c 0xE933 cuantos quedan vivos
+C 0xa28f es cero?
+C 0xa290 turnos_otra: Otra ronda
+C 0xa298 ventana_grupo: Abre
+C 0xa29b turnos_grupo: Primero los cuatro
+C 0xa2b0 0xE940 monstruo
+C 0xa2b3 compara con 35
+C 0xa2b6 0xE268 cuenta de turnos
+C 0xa2bb pinta_enemigos_todos: Los ocho
+C 0xa2c3 0xE942 paso con que se pinta
+C 0xa2c8 0xE93B contra quien es la pelea
+C 0xa2cf es FFh, el final?
+C 0xa2d0 era FFh?
+C 0xa2d6 pinta_enemigo_sigue: El siguiente
+C 0xa2d9 0xE268 cuenta de turnos
+C 0xa2de 0xEC55 la ficha
+C 0xa2e1 0xEC57 el hueco
+C 0xa2e6 pinta_enemigo_sitio: Donde esta
+C 0xa2e9 0xE941 es de los grandes
+C 0xa2ee 0xE942 paso con que se pinta
+C 0xa2f2 0xE940 monstruo
+C 0xa2f5 0xEC57 el hueco
+C 0xa2fb 0xEC57 el hueco
+C 0xa301 dibujo_combate: Lleva a la VRAM el dibujo de un enemigo de la pelea
+C 0xa305 0xE941 es de los grandes
+C 0xa30a 0xEC55 la ficha
+C 0xa31c 0xEC57 el hueco
+C 0xa322 pon_enemigo: Un enemigo de la pelea en la pantalla
+C 0xa329 pinta_enemigo: Uno
+C 0xa32c 0xEC58 la X
+C 0xa32f 0xEC59 la Y
+C 0xa333 sonido 10: golpe
+C 0xa335 0xC001 sonido que se pide
+C 0xa33a carga_tiro: El dibujo del golpe o del tiro, en el hueco 8
+C 0xa342 0xEC59 la Y
+C 0xa346 0xEC58 la X
+C 0xa349 pon_tiro: El tiro, en su sitio
+C 0xa34e b01 espera_cuadros: Espera A cuadros
+C 0xa351 quita_tiro: Fuera
+C 0xa356 b01 espera_cuadros: Espera A cuadros
+C 0xa35b golpe_parpadea: Una vez
+C 0xa366 dibujo_combate: Lleva a la VRAM el dibujo de un enemigo de la pelea
+C 0xa374 pon_enemigo: Un enemigo de la pelea en la pantalla
+C 0xa382 pon_enemigo: Un enemigo de la pelea en la pantalla
+C 0xa387 0xEC5A la ficha
+C 0xa38a 0xE939 el enemigo lanza rayos
+C 0xa38d es cero?
+C 0xa38e enemigo_pega: Si tiene a alguien al lado, le pega
+C 0xa392 azar: Un byte al azar
+C 0xa399 enemigo_pega: Si tiene a alguien al lado, le pega
+C 0xa39c rayo_enemigo: Un rayo que no falla, a uno al azar
+C 0xa39f enemigo_fin: Medio segundo
+C 0xa3a2 alguien_al_lado: Quien del grupo esta al lado de este enemigo
+C 0xa3a7 enemigo_dispara: Si dispara, la mitad de las veces
+C 0xa3ab 0xEC5A la ficha
+C 0xa3ae pega_enemigo: Pega a DE
+C 0xa3b1 enemigo_fin: Medio segundo
+C 0xa3b4 0xE93A que mas hace el enemigo
+C 0xa3b7 compara con 3
+C 0xa3b9 enemigo_anda: Si no, se acerca
+C 0xa3bc azar: Un byte al azar
+C 0xa3c1 enemigo_anda: Si no, se acerca
+C 0xa3c4 0xEC5A la ficha
+C 0xa3c7 dispara_enemigo: Un tiro en linea recta
+C 0xa3ca enemigo_fin: Medio segundo
+C 0xa3cd 0xEC5A la ficha
+C 0xa3d0 acerca: Se acerca al mas cercano
+C 0xa3d5 b01 espera_cuadros: Espera A cuadros
+C 0xa3d8 0xE933 cuantos quedan vivos
+C 0xa3db es cero?
+C 0xa3dc enemigo_fin_0: Quedan
+C 0xa3df devuelve 1
+C 0xa3e2 devuelve 0
+C 0xa3e6 0xEC5C ficha del enemigo
+C 0xa3ea hacia_quien: Hacia donde ir para llegar al mas cercano del grupo
+C 0xa3ed 0xEC5C ficha del enemigo
+C 0xa3f5 0xEC5E rumbo
+C 0xa3f9 0xE943 los ocho enemigos: fichas de ocho bytes
+C 0xa401 acerca_otro: Por el otro lado
+C 0xa404 0xEC5C ficha del enemigo
+C 0xa407 pisa_enemigo: Si el enemigo puede pisar ahi
+C 0xa40a que ha dicho?
+C 0xa40b acerca_anda: Anda 16 puntos
+C 0xa40e 0xEC5E rumbo
+C 0xa411 compara con 1
+C 0xa413 acerca_lados: Iba arriba o abajo
+C 0xa418 acerca_arriba: Iba a los lados
+C 0xa41e acerca_prueba: Prueba
+C 0xa425 0xEC5C ficha del enemigo
+C 0xa428 0xEC5C ficha del enemigo
+C 0xa42c hacia_quien: Hacia donde ir para llegar al mas cercano del grupo
+C 0xa42f 0xEC5C ficha del enemigo
+C 0xa437 0xEC5E rumbo
+C 0xa43b 0xE943 los ocho enemigos: fichas de ocho bytes
+C 0xa43e choca_delante: Quien de la lista DE esta en la casilla de delante de HL
+C 0xa443 acerca_no: No puede
+C 0xa446 0xEC5C ficha del enemigo
+C 0xa449 pisa_enemigo: Si el enemigo puede pisar ahi
+C 0xa44c que ha dicho?
+C 0xa44d acerca_anda: Anda 16 puntos
+C 0xa450 devuelve 1
+C 0xa456 0xEC5C ficha del enemigo
+C 0xa45d 0xEC5E rumbo
+C 0xa464 0xEC5E rumbo
+C 0xa474 0xEC5E rumbo
+C 0xa482 b01 espera_cuadros: Espera A cuadros
+C 0xa485 pinta_enemigos: Los enemigos
+C 0xa48c acerca_punto_fin: Otro
+C 0xa48f mueve_letras: Cada 30 cuadros cambia el dibujo de las letras que se mueven
+C 0xa492 0xE268 cuenta de turnos
+C 0xa497 era 1?
+C 0xa498 acerca_punto: Un punto
+C 0xa49b devuelve 0
+C 0xa49d pisa: Que hay delante
+C 0xa4a1 0xE940 monstruo
+C 0xa4a8 pisa_tierra: Los de tierra
+C 0xa4ae pisa_si: Puede
+C 0xa4b1 devuelve 1
+C 0xa4b4 devuelve 0
+C 0xa4b6 es cero?
+C 0xa4b8 pisa_tierra_si: Puede
+C 0xa4bb devuelve 1
+C 0xa4be devuelve 0
+C 0xa4c0 BC = HL
+C 0xa4c2 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xa4c5 0xEC61 el mas cercano
+C 0xa4d3 entre 2
+C 0xa4d4 entre 4
+C 0xa4d5 entre 8
+C 0xa4d6 entre 16
+C 0xa4d7 de puntos a casillas
+C 0xa4d9 0xEC64 su X, en casillas
+C 0xa4e2 entre 2
+C 0xa4e3 entre 4
+C 0xa4e4 entre 8
+C 0xa4e5 entre 16
+C 0xa4e6 de puntos a casillas
+C 0xa4e8 0xE983 una ficha antes de la primera
+C 0xa4eb 0xEC65 su Y, en casillas
+C 0xa4f2 es FFh, el final?
+C 0xa4f3 era FFh?
+C 0xa4f4 hacia_quien_ya: El mas cercano
+C 0xa4fa hacia_quien_sigue: El siguiente
+C 0xa4fd 0xEC5F la ficha del grupo
+C 0xa502 entre 2
+C 0xa503 entre 4
+C 0xa504 entre 8
+C 0xa505 entre 16
+C 0xa506 de puntos a casillas
+C 0xa508 0xEC64 su X, en casillas
+C 0xa50c cuadrado: A por A
+C 0xa510 0xEC5F la ficha del grupo
+C 0xa516 entre 2
+C 0xa517 entre 4
+C 0xa518 entre 8
+C 0xa519 entre 16
+C 0xa51a de puntos a casillas
+C 0xa51c 0xEC65 su Y, en casillas
+C 0xa520 cuadrado: A por A
+C 0xa525 0xEC63 distancia del mas cercano
+C 0xa52c 0xEC63 distancia del mas cercano
+C 0xa52f 0xEC5F la ficha del grupo
+C 0xa532 0xEC61 el mas cercano
+C 0xa536 hacia_quien_otro: Uno
+C 0xa539 0xEC61 el mas cercano
+C 0xa53c 0xEC61 el mas cercano
+C 0xa541 entre 2
+C 0xa542 entre 4
+C 0xa543 entre 8
+C 0xa544 entre 16
+C 0xa545 de puntos a casillas
+C 0xa54a 0xEC67 distancia en X
+C 0xa54d absoluto: A sin signo
+C 0xa551 0xEC61 el mas cercano
+C 0xa55a entre 2
+C 0xa55b entre 4
+C 0xa55c entre 8
+C 0xa55d entre 16
+C 0xa55e de puntos a casillas
+C 0xa560 0xEC65 su Y, en casillas
+C 0xa564 0xEC66 distancia en Y
+C 0xa567 absoluto: A sin signo
+C 0xa56d hacia_x: E = 2
+C 0xa573 hacia_x_ya: A los lados
+C 0xa579 hacia_y: Arriba o abajo
+C 0xa57c 0xEC67 distancia en X
+C 0xa581 hacia_derecha: A la derecha
+C 0xa587 hacia_x_fin: Ese
+C 0xa58f 0xEC66 distancia en Y
+C 0xa594 hacia_abajo: Abajo
+C 0xa59a hacia_y_fin: Ese
+C 0xa5a3 b01 multiplica_8: A = A * B
+C 0xa5ab absoluto_ya: Positivo
+C 0xa5b6 b02 dado: Un numero al azar de 0 a A
+C 0xa5ba el indice, en 16 bits
+C 0xa5bc x2
+C 0xa5bd x4
+C 0xa5be x8
+C 0xa5bf 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xa5c2 el que toca
+C 0xa5c4 es cero?
+C 0xa5c5 rayo_enemigo_tira: Que este vivo
+C 0xa5c8 sonido 8: el enemigo lanza un rayo
+C 0xa5ca 0xC001 sonido que se pide
+C 0xa5d0 b02 destello: La pantalla se pone blanca A veces
+C 0xa5d5 b01 espera_cuadros: Espera A cuadros
+C 0xa5da hiere_grupo: Le hace dano
+C 0xa5de 0xEC68 la ficha del enemigo
+C 0xa5e1 guarda DE, por HL
+C 0xa5e2 0xEC6A la ficha del que recibe
+C 0xa5e6 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xa5e9 resta de dos parejas
+C 0xa5eb la parte baja
+C 0xa5ed la alta, con lo que se lleve
+C 0xa5f2 b01 divide_signo: HL = HL / DE, con signo
+C 0xa5f9 x2
+C 0xa5fa x4
+C 0xa5fb x8
+C 0xa5fc x16
+C 0xa5fd x32
+C 0xa5fe x64
+C 0xa5ff x65: la ficha de un personaje
+C 0xa600 0xE12A personaje 1
+C 0xa603 el que toca
+C 0xa605 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa608 era 1?
+C 0xa60c 0xE113 lugar
+C 0xa60f es cero?
+C 0xa610 pega_enemigo_tira: Tira
+C 0xa613 ficha +0x38: armadura puesta
+C 0xa617 armadura puesta
+C 0xa61a pega_enemigo_da: Le da
+C 0xa61d ficha +0x38: armadura puesta
+C 0xa620 donde esta ese dato
+C 0xa621 armadura puesta
+C 0xa624 b02 dado: Un numero al azar de 0 a A
+C 0xa627 compara con 8
+C 0xa629 pega_enemigo_falla: Falla
+C 0xa62c 0xEC6A la ficha del que recibe
+C 0xa630 0xEC68 la ficha del enemigo
+C 0xa633 hiere_grupo: Le hace dano
+C 0xa637 sonido 11: falla
+C 0xa639 0xC001 sonido que se pide
+C 0xa63c mensaje 24: El ataque ha fallado.
+C 0xa63e avisa: El mensaje A en la ventana de la pelea
+C 0xa642 0xEC6C la ficha del enemigo
+C 0xa648 hacia_quien: Hacia donde ir para llegar al mas cercano del grupo
+C 0xa652 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xa657 tiro: Un tiro en linea recta desde HL
+C 0xa65e 0xEC6C la ficha del enemigo
+C 0xa661 pega_enemigo: Pega a DE
+C 0xa66b BC = DE
+C 0xa66d sonido 10: golpe
+C 0xa66f 0xC001 sonido que se pide
+C 0xa672 0xEC6E la ficha del enemigo
+C 0xa680 golpe_dibujo: El dibujo del golpe, en X = A, Y = E
+C 0xa683 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xa687 resta de dos parejas
+C 0xa689 la parte baja
+C 0xa68b la alta, con lo que se lleve
+C 0xa691 b01 divide_signo: HL = HL / DE, con signo
+C 0xa698 x2
+C 0xa699 x4
+C 0xa69a x8
+C 0xa69b x16
+C 0xa69c x32
+C 0xa69d x64
+C 0xa69e x65: la ficha de un personaje
+C 0xa69f 0xE12A personaje 1
+C 0xa6a2 el que toca
+C 0xa6a3 0xEC70 el personaje
+C 0xa6a7 0xEC6E la ficha del enemigo
+C 0xa6b1 ficha +0x36: nivel
+C 0xa6b4 donde esta ese dato
+C 0xa6b6 b02 dado: Un numero al azar de 0 a A
+C 0xa6bc 0xE941 es de los grandes
+C 0xa6c1 b01 por_2n: A por 2 elevado a B
+C 0xa6c4 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xa6c8 en 16 bits
+C 0xa6d0 el indice, en 16 bits
+C 0xa6d4 b01 quita_vida: Quita DE a la vida de HL
+C 0xa6d9 hiere_vivo: Sigue vivo
+C 0xa6dc muere_en_pelea: Muerto
+C 0xa6df hiere_fin: Y la ventana de estado
+C 0xa6e2 mensaje 22: {nombre} ha recibido {cosa} de daño.
+C 0xa6e4 avisa: El mensaje A en la ventana de la pelea
+C 0xa6e7 0xE93A que mas hace el enemigo
+C 0xa6ea era 1?
+C 0xa6ee 0xEC70 el personaje
+C 0xa6f1 roba: Le quita un arma o una armadura que no lleve puesta
+C 0xa6f4 hiere_fin: Y la ventana de estado
+C 0xa6f7 0xE93A que mas hace el enemigo
+C 0xa6fa compara con 2
+C 0xa6fc hiere_fin: Y la ventana de estado
+C 0xa6ff 0xEC70 el personaje
+C 0xa702 envenena: Una de cada cuatro veces
+C 0xa707 b01 espera_cuadros: Espera A cuadros
+C 0xa70c ventana_grupo: Abre
+C 0xa713 b02 dado: Un numero al azar de 0 a A
+C 0xa719 b01 veneno: Envenena a quien este sano
+C 0xa71c que ha dicho?
+C 0xa71e copia_campo: Pasa el campo a la pagina 2, con los personajes, para escribir encima
+C 0xa723 mensaje 2E: {nombre} está envenenado.
+C 0xa726 mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0xa729 pagina_0: La de jugar
+C 0xa72c pelea_vuelve: Vuelve a la pantalla de la pelea
+C 0xa730 0xEC72 el personaje
+C 0xa736 b02 dado: Un numero al azar de 0 a A
+C 0xa73d azar: Un byte al azar
+C 0xa749 b02 cuenta_armas: Cuantas armas distintas lleva, desde la E
+C 0xa74c que ha dicho?
+C 0xa74e era 1?
+C 0xa74f roba_arma: Un arma
+C 0xa752 0xEC72 el personaje
+C 0xa755 ficha +0x37: arma puesta
+C 0xa758 donde esta ese dato
+C 0xa759 arma puesta
+C 0xa75a es cero?
+C 0xa75c 0xEC72 el personaje
+C 0xa760 ficha +0x0D: armas que tiene
+C 0xa763 donde esta ese dato
+C 0xa764 BC = HL
+C 0xa766 ficha +0x37: arma puesta
+C 0xa769 donde esta ese dato
+C 0xa76d quita_una: Deja a cero una de las que tenga, menos la que lleva
+C 0xa770 roba_avisa: D7h
+C 0xa776 b02 dado: Un numero al azar de 0 a A
+C 0xa77b roba_armadura_si: Le quita una
+C 0xa781 b02 cuenta_armaduras: Y armaduras
+C 0xa784 que ha dicho?
+C 0xa786 era 1?
+C 0xa787 roba_armadura_cual: Cual
+C 0xa78a 0xEC72 el personaje
+C 0xa78d ficha +0x38: armadura puesta
+C 0xa790 donde esta ese dato
+C 0xa791 armadura puesta
+C 0xa792 es cero?
+C 0xa794 0xEC72 el personaje
+C 0xa798 ficha +0x1D: armaduras que tiene
+C 0xa79b donde esta ese dato
+C 0xa79c BC = HL
+C 0xa79e ficha +0x38: armadura puesta
+C 0xa7a1 donde esta ese dato
+C 0xa7a5 quita_una: Deja a cero una de las que tenga, menos la que lleva
+C 0xa7a8 copia_campo: Pasa el campo a la pagina 2, con los personajes, para escribir encima
+C 0xa7ad mensaje D7: A {nombre} le han robado algo.
+C 0xa7b0 mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0xa7b3 pagina_0: La de jugar
+C 0xa7b6 pelea_vuelve: Vuelve a la pantalla de la pelea
+C 0xa7ba 0xEC75 la que lleva puesta
+C 0xa7be HL = BC
+C 0xa7c0 0xEC76 puntero a las cuentas
+C 0xa7c3 0xEC74 el tope del azar
+C 0xa7c6 azar: Un byte al azar
+C 0xa7c9 0xEC74 el tope del azar
+C 0xa7cd 0xEC78 la que le toca
+C 0xa7d1 quita_una_tira: Busca
+C 0xa7d4 0xEC75 la que lleva puesta
+C 0xa7d8 quita_una_tira: Busca
+C 0xa7dc el indice, en 16 bits
+C 0xa7de trae DE, por HL
+C 0xa7df 0xEC76 puntero a las cuentas
+C 0xa7e5 es cero?
+C 0xa7e6 quita_una_tira: Busca
+C 0xa7e9 0xEC78 la que le toca
+C 0xa7ed el indice, en 16 bits
+C 0xa7fb pinta_del_grupo: Uno
+C 0xa7fe mensaje 29: {nombre} ha muerto.
+C 0xa800 avisa: El mensaje A en la ventana de la pelea
+C 0xa816 0xEC79 la ficha del enemigo
+C 0xa81e alguien_al_lado_no: Nadie
+C 0xa821 0xEC7B que casilla de las ocho
+C 0xa825 0xEC79 la ficha del enemigo
+C 0xa835 0xEC79 la ficha del enemigo
+C 0xa838 0xEC7B que casilla de las ocho
+C 0xa83d el indice, en 16 bits
+C 0xa846 0xEC7B que casilla de las ocho
+C 0xa84a 0xEC79 la ficha del enemigo
+C 0xa854 0xEC7B que casilla de las ocho
+C 0xa859 el indice, en 16 bits
+C 0xa863 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xa866 choca: Quien de la lista DE toca el cuadro X = C
+C 0xa86e 0xEC7B que casilla de las ocho
+C 0xa873 alguien_al_lado_otro: Una de las ocho
+C 0xa881 0xEC7C la ficha
+C 0xa884 0xEC7E cual de los cuatro
+C 0xa888 el indice, en 16 bits
+C 0xa88c x2
+C 0xa88d x4
+C 0xa88e x8
+C 0xa88f x16
+C 0xa890 x32
+C 0xa891 x64
+C 0xa892 x65: la ficha de un personaje
+C 0xa893 0xE12A personaje 1
+C 0xa896 el que toca
+C 0xa897 0xE91A a que nombre apunta F3h
+C 0xa89d b02 rumbo_recto: El rumbo del mando, sin diagonales
+C 0xa8a0 que ha dicho?
+C 0xa8a1 personaje_suelta: Que suelte los botones
+C 0xa8a4 b02 boton_no: El segundo boton
+C 0xa8a7 que ha dicho?
+C 0xa8a8 personaje_suelta: Que suelte los botones
+C 0xa8ab b02 boton: El primer boton
+C 0xa8ae que ha dicho?
+C 0xa8af personaje_suelta: Que suelte los botones
+C 0xa8b2 b02 rumbo_recto: El rumbo del mando, sin diagonales
+C 0xa8b5 que ha dicho?
+C 0xa8b6 personaje_pasa: El segundo boton
+C 0xa8b9 0xEC7E cual de los cuatro
+C 0xa8be x2
+C 0xa8bf x4
+C 0xa8c0 x8
+C 0xa8c1 0xE234 rumbo
+C 0xa8c4 el que toca
+C 0xa8c6 0xEC7C la ficha
+C 0xa8cf dibuja_grupo: El dibujo de los cuatro del grupo, si han cambiado de postura
+C 0xa8d6 que ha dicho?
+C 0xa8d7 personaje_quieto: No ha hecho nada
+C 0xa8da personaje_fin: Fin del turno
+C 0xa8dd b02 boton_no: El segundo boton
+C 0xa8e0 que ha dicho?
+C 0xa8e1 personaje_menu: El primero
+C 0xa8e4 personaje_fin: Fin del turno
+C 0xa8e7 b02 boton: El primer boton
+C 0xa8ea que ha dicho?
+C 0xa8eb personaje_quieto: No ha hecho nada
+C 0xa8f0 avisa: El mensaje A en la ventana de la pelea
+C 0xa8f8 b02 elige: Menu de E lineas en HL
+C 0xa8fb 0xEC7F lo elegido
+C 0xa8fe compara con 255
+C 0xa900 personaje_ventana: Si no era magia, la ventana de estado
+C 0xa908 el indice, en 16 bits
+C 0xa90a x2: dos bytes por entrada
+C 0xa90f la palabra, en BC
+C 0xa913 0xEC7E cual de los cuatro
+C 0xa91a x2
+C 0xa91b x4
+C 0xa91c x8
+C 0xa91d x16
+C 0xa91e x32
+C 0xa91f x64
+C 0xa920 x65: la ficha de un personaje
+C 0xa921 0xE12A personaje 1
+C 0xa924 el que toca
+C 0xa926 0xEC7C la ficha
+C 0xa92c personaje_ventana: Si no era magia, la ventana de estado
+C 0xa932 0xEC7F lo elegido
+C 0xa935 era 1?
+C 0xa936 personaje_fin: Fin del turno
+C 0xa93b ventana_grupo: Abre
+C 0xa93e personaje_fin: Fin del turno
+C 0xa941 pasa_cuadro: Un cuadro de la pelea
+C 0xa944 personaje_espera: Espera
+C 0xa947 0xEC7E cual de los cuatro
+C 0xa94c x2
+C 0xa94d x4
+C 0xa94e x8
+C 0xa94f 0xE234 rumbo
+C 0xa952 el que toca
+C 0xa955 dibuja_grupo: El dibujo de los cuatro del grupo, si han cambiado de postura
+C 0xa958 colores_grupo: Los colores de los cuatro del grupo
+C 0xa95b 0xEC7C la ficha
+C 0xa95e pinta_del_grupo: Uno
+C 0xa966 0xE93F enemigos que quedan
+C 0xa969 es cero?
+C 0xa96a personaje_gana: Quedan
+C 0xa96d devuelve 1
+C 0xa976 ventana: Dibuja una ventana
+C 0xa979 devuelve 0
+C 0xa99c copia_campo: Pasa el campo a la pagina 2, con los personajes, para escribir encima
+C 0xa9a0 b02 usa_objeto_pelea: Usar un objeto en la pelea
+C 0xa9a4 pelea_vuelve: Vuelve a la pantalla de la pelea
+C 0xa9aa copia_campo: Pasa el campo a la pagina 2, con los personajes, para escribir encima
+C 0xa9ae hechizo: Elige un hechizo, lo paga y lo hace
+C 0xa9b1 pelea_vuelve: Vuelve a la pantalla de la pelea
+C 0xa9b5 pagina_0: La de jugar
+C 0xa9b8 pinta_cuatro: Los cuatro, en la pantalla
+C 0xa9bb pinta_enemigos: Los enemigos
+C 0xa9bf 0xEC80 la ficha en la pelea
+C 0xa9c2 guarda DE, por HL
+C 0xa9c3 0xEC82 el personaje
+C 0xa9c7 0xE113 lugar
+C 0xa9ca es cero?
+C 0xa9cf ficha +0x37: arma puesta
+C 0xa9d2 donde esta ese dato
+C 0xa9d3 arma puesta
+C 0xa9da mensaje F5: No se puede usar.
+C 0xa9dc avisa: El mensaje A en la ventana de la pelea
+C 0xa9e1 hacia_donde: Pide un rumbo
+C 0xa9e5 FFh: no hay, o se acaba
+C 0xa9e9 0xEC80 la ficha en la pelea
+C 0xa9f2 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xa9f6 resta de dos parejas
+C 0xa9f8 la parte baja
+C 0xa9fa la alta, con lo que se lleve
+C 0xa9fc guarda DE, por HL
+C 0xa9fd 0xEC80 la ficha en la pelea
+C 0xaa04 b01 divide_signo: HL = HL / DE, con signo
+C 0xaa09 x2
+C 0xaa0a x4
+C 0xaa0b x8
+C 0xaa0c 0xE234 rumbo
+C 0xaa0f el que toca
+C 0xaa12 dibuja_grupo: El dibujo de los cuatro del grupo, si han cambiado de postura
+C 0xaa17 b01 espera_cuadros: Espera A cuadros
+C 0xaa1b ficha +0x37: arma puesta
+C 0xaa1e donde esta ese dato
+C 0xaa20 el indice, en 16 bits
+C 0xaa22 x2: dos bytes por entrada
+C 0xaa27 0xEC86 ficha del arma
+C 0xaa2c 0xEC88 el arma alcanza lejos
+C 0xaa30 ficha +0x37: arma puesta
+C 0xaa33 donde esta ese dato
+C 0xaa34 arma puesta
+C 0xaa35 0xEC80 la ficha en la pelea
+C 0xaa39 era 1?
+C 0xaa3a ataca_lejos: De lejos o de cerca
+C 0xaa3e 0xE943 los ocho enemigos: fichas de ocho bytes
+C 0xaa41 choca_delante: Quien de la lista DE esta en la casilla de delante de HL
+C 0xaa47 ataca_lejos: De lejos o de cerca
+C 0xaa4c 0xEC88 el arma alcanza lejos
+C 0xaa51 es cero?
+C 0xaa53 ataca_cerca: De cerca
+C 0xaa56 0xE943 los ocho enemigos: fichas de ocho bytes
+C 0xaa5b tiro: Un tiro en linea recta desde HL
+C 0xaa5e ataca_da: Si hay alguien
+C 0xaa61 da_cerca: El enemigo de la casilla de delante
+C 0xaa64 0xEC84 el enemigo
+C 0xaa69 ataca_fin: Medio segundo
+C 0xaa6c 0xEC82 el personaje
+C 0xaa75 acierta: La mitad de las veces
+C 0xaa7b ataca_hiere: Le da
+C 0xaa7e sonido 11: falla
+C 0xaa80 0xC001 sonido que se pide
+C 0xaa83 mensaje 24: El ataque ha fallado.
+C 0xaa85 avisa: El mensaje A en la ventana de la pelea
+C 0xaa88 ataca_daga: La daga tirada se pierde
+C 0xaa8c 0xEC86 ficha del arma
+C 0xaa92 dano_personaje: Lo que hace un golpe
+C 0xaa97 0xEC84 el enemigo
+C 0xaa9a hiere_enemigo: Quita C de vida al enemigo HL
+C 0xaa9e ficha +0x37: arma puesta
+C 0xaaa1 donde esta ese dato
+C 0xaaa2 arma puesta
+C 0xaaa3 era 1?
+C 0xaaa4 ataca_fin: Medio segundo
+C 0xaaa7 0xEC88 el arma alcanza lejos
+C 0xaaaa es cero?
+C 0xaaab ataca_fin: Medio segundo
+C 0xaab3 ataca_fin: Medio segundo
+C 0xaab6 ficha +0x37: arma puesta
+C 0xaab9 donde esta ese dato
+C 0xaabe b01 espera_cuadros: Espera A cuadros
+C 0xaac3 b02 rumbo_recto: El rumbo del mando, sin diagonales
+C 0xaac6 que ha dicho?
+C 0xaac7 hacia_donde_suelta: Que suelte los botones
+C 0xaaca b02 boton: El primer boton
+C 0xaacd que ha dicho?
+C 0xaace hacia_donde_suelta: Que suelte los botones
+C 0xaad1 b02 boton_no: El segundo boton
+C 0xaad4 que ha dicho?
+C 0xaad5 hacia_donde_suelta: Que suelte los botones
+C 0xaada avisa: El mensaje A en la ventana de la pelea
+C 0xaae3 b02 boton_no: El segundo boton
+C 0xaae6 que ha dicho?
+C 0xaae7 hacia_donde_mira: El rumbo
+C 0xaaed b02 rumbo_recto: El rumbo del mando, sin diagonales
+C 0xaaf0 que ha dicho?
+C 0xaaf2 pasa_cuadro: Un cuadro de la pelea
+C 0xaaf5 hacia_donde_espera: Espera
+C 0xaafa 0xEC89 el personaje
+C 0xaafe b02 dado: Un numero al azar de 0 a A
+C 0xab06 0xEC89 el personaje
+C 0xab0e el indice, en 16 bits
+C 0xab10 b01 multiplica: HL = HL * DE
+C 0xab1f 0xE941 es de los grandes
+C 0xab23 b01 parte_2n_16: HL entre 2 elevado a B
+C 0xab28 0xE272 pasos que quedan con el tiempo parado
+C 0xab2b es cero?
+C 0xab2c pasa_cuadro_ya: Las letras que se mueven
+C 0xab2f pinta_enemigos: Los enemigos
+C 0xab32 mueve_letras: Cada 30 cuadros cambia el dibujo de las letras que se mueven
+C 0xab35 0xE268 cuenta de turnos
+C 0xab3b b01 espera_cuadros: Espera A cuadros
+C 0xab3f guarda DE, por HL
+C 0xab40 0xEC8D quien se lleva la experiencia
+C 0xab45 BC = HL
+C 0xab47 HL = BC
+C 0xab49 0xEC8B ficha del que recibe
+C 0xab56 golpe_dibujo: El dibujo del golpe, en X = A, Y = E
+C 0xab59 0xE940 monstruo
+C 0xab5f enemigo_vive: Aguanta
+C 0xab6c enemigo_vive: Aguanta
+C 0xab77 0xE93F enemigos que quedan
+C 0xab82 0xE943 los ocho enemigos: fichas de ocho bytes
+C 0xab85 resta de dos parejas
+C 0xab87 la parte baja
+C 0xab89 la alta, con lo que se lleve
+C 0xab8e b01 divide_signo: HL = HL / DE, con signo
+C 0xab96 pon_enemigo: Un enemigo de la pelea en la pantalla
+C 0xab9a mensaje 23: {nombre} ha acabado con {cifra}.
+C 0xab9c avisa: El mensaje A en la ventana de la pelea
+C 0xaba1 b01 espera_cuadros: Espera A cuadros
+C 0xabac 0xEC8D quien se lleva la experiencia
+C 0xabaf b02 suma_experiencia: Y con la experiencia
+C 0xabb2 mensaje DC: {nombre} ha ganado {cosa} EXP.
+C 0xabb4 avisa: El mensaje A en la ventana de la pelea
+C 0xabb9 b01 espera_cuadros: Espera A cuadros
+C 0xabbc devuelve 1
+C 0xabc0 el indice, en 16 bits
+C 0xabc5 b01 cifra_mensaje: Deja el numero HL como texto E de los mensajes
+C 0xabc8 mensaje 28: {nombre} ha hecho {cosa} de daño.
+C 0xabca avisa: El mensaje A en la ventana de la pelea
+C 0xabcf b01 espera_cuadros: Espera A cuadros
+C 0xabd2 0xEC8B ficha del que recibe
+C 0xabdc devuelve 0
+C 0xabde sonido 10: golpe
+C 0xabe0 0xC001 sonido que se pide
+C 0xabe3 0xE943 los ocho enemigos: fichas de ocho bytes
+C 0xabe6 choca_delante: Quien de la lista DE esta en la casilla de delante de HL
+C 0xabec mensaje 02: No hay nadie.
+C 0xabee avisa: El mensaje A en la ventana de la pelea
+C 0xabf6 azar: Un byte al azar
+C 0xabfe acierta_si: Si
+C 0xac04 b02 dado: Un numero al azar de 0 a A
+C 0xac09 acierta_no: No
+C 0xac0c devuelve 1
+C 0xac0f devuelve 0
+C 0xac11 0xEC8F desde donde
+C 0xac14 guarda DE, por HL
+C 0xac15 0xEC91 la lista en que se busca
+C 0xac19 sonido 9: tiro o ataque
+C 0xac1b 0xC001 sonido que se pide
+C 0xac21 carga_tiro: El dibujo del golpe o del tiro, en el hueco 8
+C 0xac2a 0xEC93 X del tiro
+C 0xac32 0xEC94 Y del tiro
+C 0xac38 tiro_mira: Si se puede pasar
+C 0xac3c 0xEC8F desde donde
+C 0xac3f 0xEC8F desde donde
+C 0xac47 el indice, en 16 bits
+C 0xac4e x2
+C 0xac4f x4
+C 0xac50 0xEC94 Y del tiro
+C 0xac54 0xEC94 Y del tiro
+C 0xac59 0xEC8F desde donde
+C 0xac62 el indice, en 16 bits
+C 0xac69 x2
+C 0xac6a x4
+C 0xac6b 0xEC93 X del tiro
+C 0xac6f 0xEC93 X del tiro
+C 0xac73 pon_tiro: El tiro, en su sitio
+C 0xac78 b01 espera_cuadros: Espera A cuadros
+C 0xac7d tiro_paso: Cuatro puntos
+C 0xac80 0xEC94 Y del tiro
+C 0xac84 entre 2
+C 0xac85 entre 4
+C 0xac86 entre 8
+C 0xac87 entre 16
+C 0xac88 de puntos a casillas
+C 0xac8b 0xEC93 X del tiro
+C 0xac8e 0xEC93 X del tiro
+C 0xac91 entre 2
+C 0xac92 entre 4
+C 0xac93 entre 8
+C 0xac94 entre 16
+C 0xac95 de puntos a casillas
+C 0xac99 pisa_en: Que hay en X = A, Y = E del campo
+C 0xac9e 0xEC93 X del tiro
+C 0xaca1 era 1?
+C 0xaca2 tiro_da: Si da a alguien
+C 0xaca5 sonido 11: falla
+C 0xaca7 0xC001 sonido que se pide
+C 0xacaa quita_tiro: Fuera
+C 0xacb2 0xEC94 Y del tiro
+C 0xacb8 0xEC94 Y del tiro
+C 0xacbe 0xEC91 la lista en que se busca
+C 0xacc5 choca: Quien de la lista DE toca el cuadro X = C
+C 0xaccc tiro_casilla: Otra casilla
+C 0xacd0 quita_tiro: Fuera
+C 0xacd5 0xEC95 la ficha
+C 0xacd9 pisa: Que hay delante
+C 0xacde anda_no: 2Ch
+C 0xace1 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xace4 choca_delante: Quien de la lista DE esta en la casilla de delante de HL
+C 0xace9 anda_no: 2Ch
+C 0xacec 0xEC95 la ficha
+C 0xacef 0xE943 los ocho enemigos: fichas de ocho bytes
+C 0xacf2 choca_delante: Quien de la lista DE esta en la casilla de delante de HL
+C 0xacf7 anda_si: 16 puntos
+C 0xacfa mensaje 2C: Por ahí no se puede ir.
+C 0xacfc avisa: El mensaje A en la ventana de la pelea
+C 0xad01 b01 espera_cuadros: Espera A cuadros
+C 0xad04 devuelve 1
+C 0xad09 0xEC95 la ficha
+C 0xad19 el indice, en 16 bits
+C 0xad2d el indice, en 16 bits
+C 0xad37 pinta_del_grupo: Uno
+C 0xad3c b01 espera_cuadros: Espera A cuadros
+C 0xad40 era 1?
+C 0xad41 anda_punto: Un punto
+C 0xad44 devuelve 0
+C 0xad4a entre 2
+C 0xad4b entre 4
+C 0xad4c entre 8
+C 0xad4d entre 16
+C 0xad4e de puntos a casillas
+C 0xad51 0xEC97 la ficha
+C 0xad59 el indice, en 16 bits
+C 0xad62 0xEC97 la ficha
+C 0xad6b entre 2
+C 0xad6c entre 4
+C 0xad6d entre 8
+C 0xad6e entre 16
+C 0xad6f de puntos a casillas
+C 0xad76 el indice, en 16 bits
+C 0xad83 pisa_en: Que hay en X = A, Y = E del campo
+C 0xad8d pisa_borde: El borde
+C 0xad94 pisa_casilla: La casilla
+C 0xad97 devuelve 1
+C 0xad9c BC = HL
+C 0xad9e x2
+C 0xad9f x4
+C 0xada0 x8
+C 0xada3 en 16 bits
+C 0xada6 0xE6C5 las casillas que se ven
+C 0xadac los seis bits bajos: de 0 a 63
+C 0xadb0 pisa_no: El bit 7
+C 0xadba 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xadbd pinta_del_grupo: Uno
+C 0xadc0 0xE993 el segundo
+C 0xadc3 pinta_del_grupo: Uno
+C 0xadc6 0xE99B el tercero
+C 0xadc9 pinta_del_grupo: Uno
+C 0xadcc 0xE9A3 el cuarto
+C 0xadcf pinta_del_grupo: Uno
+C 0xadd4 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xadd7 resta de dos parejas
+C 0xadd9 la parte baja
+C 0xaddb la alta, con lo que se lleve
+C 0xaddd guarda DE, por HL
+C 0xadde 0xEC99 la ficha
+C 0xade5 b01 divide_signo: HL = HL / DE, con signo
+C 0xadea 0xEC99 la ficha
+C 0xaded BC = HL
+C 0xadfd pon_del_grupo: Uno del grupo en las dos tablas de atributos
+C 0xae01 guarda DE, por HL
+C 0xae02 0xEC9B la ficha
+C 0xae12 el indice, en 16 bits
+C 0xae19 x2
+C 0xae1a x4
+C 0xae1b x8
+C 0xae29 el indice, en 16 bits
+C 0xae30 x2
+C 0xae31 x4
+C 0xae32 x8
+C 0xae3a dos cambios que se anulan: cosa del compilador
+C 0xae3c 0xEC9B la ficha
+C 0xae40 choca: Quien de la lista DE toca el cuadro X = C
+C 0xae47 0xEC9F la X
+C 0xae4a 0xEC9D la ficha que no cuenta
+C 0xae4e era FFh?
+C 0xae4f choca_nadie: Nadie
+C 0xae53 es cero?
+C 0xae54 choca_sigue: El siguiente
+C 0xae57 0xEC9D la ficha que no cuenta
+C 0xae5c choca_mismo: El mismo no
+C 0xae61 choca_sigue: El siguiente
+C 0xae69 es cero?
+C 0xae6a choca_chico: 15 puntos
+C 0xae70 choca_grande: Los grandes, 31
+C 0xae7c es cero?
+C 0xae7d choca_margen: Con el de los grandes
+C 0xae80 un sitio de la pila
+C 0xae84 lo que hay guardado ahi
+C 0xae85 es cero?
+C 0xae86 choca_margen_chico: 30
+C 0xae8c choca_mide: La distancia en X y en Y
+C 0xae99 0xEC9F la X
+C 0xaea1 choca_sigue: El siguiente
+C 0xaeaa un sitio de la pila
+C 0xaeb3 choca_sigue: El siguiente
+C 0xaebd choca_otro: Uno
+C 0xaf0d 0xE25E Y de lo que se ve, en puntos
+C 0xaf10 0xE25C X de lo que se ve, en puntos
+C 0xaf14 el indice, en 16 bits
+C 0xaf16 BC = HL
+C 0xaf18 x2: dos bytes por entrada
+C 0xaf19 DE = HL
+C 0xaf1b x2: dos bytes por entrada
+C 0xaf22 0xECA0 los puestos
+C 0xaf27 0xE9AB acaba la lista
+C 0xaf2b 0xE983 una ficha antes de la primera
+C 0xaf2e 0xECA2 la ficha
+C 0xaf31 compara con 4
+C 0xaf35 el indice, en 16 bits
+C 0xaf37 x2
+C 0xaf38 x4
+C 0xaf39 x8
+C 0xaf3a 0xE22E el grupo en el mapa: cuatro fichas de ocho bytes
+C 0xaf3d el que toca
+C 0xaf40 0xECA2 la ficha
+C 0xaf47 DE = HL
+C 0xaf49 guarda DE, por HL
+C 0xaf4a 0xECA2 la ficha
+C 0xaf53 0xECA4 cual de los cuatro
+C 0xaf5a coloca_cuatro_vivo: Vivo
+C 0xaf63 coloca_cuatro_mira: Mirando arriba
+C 0xaf66 guarda DE, por HL
+C 0xaf67 0xECA2 la ficha
+C 0xaf6e trae DE, por HL
+C 0xaf6f 0xECA0 los puestos
+C 0xaf75 x2
+C 0xaf76 x4
+C 0xaf77 x8
+C 0xaf7a 0xECA0 los puestos
+C 0xaf7d 0xECA2 la ficha
+C 0xaf87 0xECA2 la ficha
+C 0xaf90 el indice, en 16 bits
+C 0xaf92 trae DE, por HL
+C 0xaf93 0xECA0 los puestos
+C 0xaf9d x2
+C 0xaf9e x4
+C 0xaf9f x8
+C 0xafa1 0xECA2 la ficha
+C 0xafb0 0xECA4 cual de los cuatro
+C 0xafb5 x2
+C 0xafb6 x4
+C 0xafb7 x8
+C 0xafb8 0xE234 rumbo
+C 0xafbb el que toca
+C 0xafc5 pinta_del_grupo: Uno
+C 0xafca coloca_cuatro_uno: Uno
+C 0xb13b 0xE942 paso con que se pinta
+C 0xb140 BC = HL
+C 0xb142 x2
+C 0xb143 x4
+C 0xb149 0xECA7 sus datos
+C 0xb14e el indice, en 16 bits
+C 0xb150 BC = HL
+C 0xb152 x2: dos bytes por entrada
+C 0xb153 DE = HL
+C 0xb155 x2: dos bytes por entrada
+C 0xb163 0xE941 es de los grandes
+C 0xb168 coloca_formacion: La del campo
+C 0xb16d coloca_formacion_ya: Su direccion
+C 0xb176 el indice, en 16 bits
+C 0xb178 x2
+C 0xb179 x4
+C 0xb17a x8
+C 0xb17b x16
+C 0xb180 0xECA9 la formacion
+C 0xb188 0xE93A que mas hace el enemigo
+C 0xb190 0xE939 el enemigo lanza rayos
+C 0xb196 0xECA5 la ficha del enemigo
+C 0xb19a 0xE93F enemigos que quedan
+C 0xb19d 0xE940 monstruo
+C 0xb1a0 compara con 30
+C 0xb1a2 coloca_grandes: Los grandes, dos
+C 0xb1a8 coloca_cuantos: Los soldados y el suelo, ocho tambien
+C 0xb1ab 0xE941 es de los grandes
+C 0xb1ae es cero?
+C 0xb1af coloca_chicos: Los pequenos, ocho
+C 0xb1b5 coloca_cuantos: Los soldados y el suelo, ocho tambien
+C 0xb1bb 0xE940 monstruo
+C 0xb1be compara con 32
+C 0xb1c0 coloca_seguro: Y no falta ninguno
+C 0xb1c3 0xE940 monstruo
+C 0xb1c6 compara con 44
+C 0xb1c8 coloca_seguro: Y no falta ninguno
+C 0xb1cb 0xE940 monstruo
+C 0xb1ce compara con 35
+C 0xb1d0 coloca_no_seguro: Los demas
+C 0xb1d5 coloca_seguro_ya: Lo apunta
+C 0xb1d9 0xECAC salen todos
+C 0xb1dd coloca_todos: Uno a uno
+C 0xb1e3 0xECAB el puesto
+C 0xb1e7 coloca_enemigos_fin: Que salga al menos uno
+C 0xb1ed b02 dado: Un numero al azar de 0 a A
+C 0xb1f0 compara con 70
+C 0xb1f2 coloca_enemigo_si: Sale
+C 0xb1f5 0xE941 es de los grandes
+C 0xb1f8 es cero?
+C 0xb1f9 coloca_enemigo_si: Sale
+C 0xb1fc 0xECAC salen todos
+C 0xb1ff es cero?
+C 0xb200 coloca_enemigo_sigue: El siguiente
+C 0xb203 0xECAB el puesto
+C 0xb209 trae DE, por HL
+C 0xb20a 0xECA9 la formacion
+C 0xb210 x2
+C 0xb211 x4
+C 0xb212 x8
+C 0xb214 0xECA5 la ficha del enemigo
+C 0xb21b guarda DE, por HL
+C 0xb21c 0xECA9 la formacion
+C 0xb227 0xECA5 la ficha del enemigo
+C 0xb22d trae DE, por HL
+C 0xb22e 0xECA9 la formacion
+C 0xb238 x2
+C 0xb239 x4
+C 0xb23a x8
+C 0xb23c 0xECA5 la ficha del enemigo
+C 0xb245 0xECA7 sus datos
+C 0xb255 entre 4
+C 0xb256 entre 8
+C 0xb270 0xE941 es de los grandes
+C 0xb27a 0xE93F enemigos que quedan
+C 0xb27e 0xECAB el puesto
+C 0xb282 0xECAB el puesto
+C 0xb286 coloca_enemigo: Cada uno sale 71 de cada 101 veces
+C 0xb289 0xE93F enemigos que quedan
+C 0xb28c es cero?
+C 0xb28d coloca_todos: Uno a uno
+C 0xb290 0xECA5 la ficha del enemigo
+C 0xb29b 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0xb29e compara con 3
+C 0xb2a0 que_campo_mapa: Fuera
+C 0xb2a6 b01 casilla_grupo: La casilla en que se esta
+C 0xb2aa 0xE93D Y del enemigo en el mapa
+C 0xb2ae 0xE93C X del enemigo en el mapa
+C 0xb2b1 b01 casilla: Que hay en la casilla X = A, Y = E del mapa
+C 0xb2b6 los seis bits bajos: de 0 a 63
+C 0xb2be los seis bits bajos: de 0 a 63
+C 0xb2c2 que_campo_barco: En barco contra tierra
+C 0xb2c8 0xE93B contra quien es la pelea
+C 0xb2cb compara con 28
+C 0xb2cd que_campo_piratas: Contra los piratas
+C 0xb2d3 que_campo_fin_1: Ese
+C 0xb2dc los seis bits bajos: de 0 a 63
+C 0xb2e0 que_campo_hierba: La hierba
+C 0xb2e3 0xE93B contra quien es la pelea
+C 0xb2e6 compara con 28
+C 0xb2e8 que_campo_playa_piratas: Contra los piratas, desde la playa
+C 0xb2ee que_campo_fin_2: Ese
+C 0xb2f6 es cero?
+C 0xb2f8 que_campo_monte: El monte
+C 0xb2fb devuelve 0
+C 0xb2fe era 1?
+C 0xb2ff que_campo_bosque: El bosque
+C 0xb302 devuelve 1
+C 0xb308 que_campo_suelo: El suelo 9
+C 0xb311 que_campo_otro: Lo demas
+C 0xb321 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xb328 0xE2C5 los nombres de la pantalla, preparados
+C 0xb32e de_vram: BC bytes de la VRAM en HL a DE
+C 0xb331 0xE2C3 hay pantalla preparada
+C 0xb334 0xECB0 puntero a los nombres
+C 0xb33a 0xECAD destino en la pagina 2
+C 0xb340 copia_campo_fin: Y la ensena
+C 0xb346 los seis bits bajos: de 0 a 63
+C 0xb348 0xECAF el tercio
+C 0xb34e copia_campo_resto: Lo que queda
+C 0xb355 vdp_registro: A al registro E del VDP
+C 0xb358 0xECAF el tercio
+C 0xb360 x2
+C 0xb361 x4
+C 0xb362 x8
+C 0xb364 0xECB0 puntero a los nombres
+C 0xb369 0xECB0 puntero a los nombres
+C 0xb36e el indice, en 16 bits
+C 0xb370 x2
+C 0xb371 x4
+C 0xb372 x8
+C 0xb374 0xE5C5 los atributos de los sprites, preparados
+C 0xb37a de_vram_corto: C bytes de la VRAM en HL a DE
+C 0xb382 0xE5E5 los colores de paso
+C 0xb387 de_vram_corto: C bytes de la VRAM en HL a DE
+C 0xb38e vdp_registro: A al registro E del VDP
+C 0xb391 0xECAD destino en la pagina 2
+C 0xb398 0xECAD destino en la pagina 2
+C 0xb39b DE = HL
+C 0xb3a0 0xE5C5 los atributos de los sprites, preparados
+C 0xb3a3 a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xb3ac 0xE5D5 los datos de paso, segundo trozo
+C 0xb3af a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xb3bb 0xE5E5 los colores de paso
+C 0xb3be a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xb3c9 0xE5F5 los colores, segundo trozo
+C 0xb3cc a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xb3d1 copia_campo_letra: Una letra
+C 0xb3d7 vdp_registro: A al registro E del VDP
+C 0xb3da 0xECAD destino en la pagina 2
+C 0xb3e1 0xE5C5 los atributos de los sprites, preparados
+C 0xb3e7 de_vram_corto: C bytes de la VRAM en HL a DE
+C 0xb3f0 0xE625 los colores de paso
+C 0xb3f5 de_vram_corto: C bytes de la VRAM en HL a DE
+C 0xb3fc vdp_registro: A al registro E del VDP
+C 0xb402 0xE5C5 los atributos de los sprites, preparados
+C 0xb406 a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xb412 0xE625 los colores de paso
+C 0xb415 a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xb41b vdp_registro: A al registro E del VDP
+C 0xb420 0xE5C5 los atributos de los sprites, preparados
+C 0xb426 de_vram_corto: C bytes de la VRAM en HL a DE
+C 0xb42f 0xE625 los colores de paso
+C 0xb434 de_vram_corto: C bytes de la VRAM en HL a DE
+C 0xb43b vdp_registro: A al registro E del VDP
+C 0xb441 0xE5C5 los atributos de los sprites, preparados
+C 0xb445 a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xb451 0xE625 los colores de paso
+C 0xb454 a_vram_corto: C bytes de HL a la VRAM en DE
+C 0xb45c 0xECAD destino en la pagina 2
+C 0xb45f 0xECB0 puntero a los nombres
+C 0xb462 ficha +0x2C: cuerno de plata
+C 0xb465 donde esta ese dato
+C 0xb466 0xECB0 puntero a los nombres
+C 0xb46b copia_campo_fila: Una fila
+C 0xb470 pagina: Se ve la pagina A de la VRAM
+C 0xb476 b02 quien: Quien lo hace? A = 1, que este vivo
+C 0xb479 compara con 255
+C 0xb47b orden_magia_quien: Ese
+C 0xb47e devuelve 0
+C 0xb481 el indice, en 16 bits
+C 0xb485 x2
+C 0xb486 x4
+C 0xb487 x8
+C 0xb488 x16
+C 0xb489 x32
+C 0xb48a x64
+C 0xb48b x65: la ficha de un personaje
+C 0xb48c 0xE12A personaje 1
+C 0xb48f el que toca
+C 0xb490 hechizo: Elige un hechizo, lo paga y lo hace
+C 0xb4df 0xECB2 quien hace el hechizo
+C 0xb4e8 el indice, en 16 bits
+C 0xb4ef 0xECB4 que magias sabe
+C 0xb4f4 hechizo_no: No puede
+C 0xb4f7 ficha +0x3B: magia maxima
+C 0xb4fa donde esta ese dato
+C 0xb4fb magia maxima
+C 0xb4fc es cero?
+C 0xb4fd hechizo_cual: Los que saben las dos eligen
+C 0xb503 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb506 devuelve 0
+C 0xb508 0xECB4 que magias sabe
+C 0xb50b compara con 3
+C 0xb50d hechizo_lista: Los que puede
+C 0xb518 di_en: Lo mismo en la ventana que digan HL y DE
+C 0xb520 b02 elige: Menu de E lineas en HL
+C 0xb523 era FFh?
+C 0xb524 hechizo_lista: Los que puede
+C 0xb527 devuelve 0
+C 0xb52a 0xECB2 quien hace el hechizo
+C 0xb52d ficha +0x32: magia
+C 0xb530 donde esta ese dato
+C 0xb531 magia
+C 0xb534 b01 divide_8: A entre B
+C 0xb542 lista_hechizos: La lista, de ocho en ocho
+C 0xb545 0xECB5 hechizo
+C 0xb548 compara con 255
+C 0xb54a hechizo_vale: Si vale en este sitio
+C 0xb54d devuelve 0
+C 0xb550 hechizo_donde: Si el hechizo A vale aqui
+C 0xb557 hechizo_hace: Lo hace
+C 0xb55a era 1?
+C 0xb55b hechizo_nada: 17h
+C 0xb55e 0xECB5 hechizo
+C 0xb564 x2
+C 0xb565 x4
+C 0xb567 cambia de signo
+C 0xb56a 0xECB2 quien hace el hechizo
+C 0xb56d b01 suma_magia: Suma E a la magia, entre 0 y la maxima
+C 0xb570 mensaje 17: Pero la magia no ha hecho efecto.
+C 0xb573 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb576 devuelve 0
+C 0xb579 0xECB5 hechizo
+C 0xb581 0xECB5 hechizo
+C 0xb586 x2: dos bytes por entrada
+C 0xb58b la palabra, en BC
+C 0xb58f 0xECB2 quien hace el hechizo
+C 0xb596 hechizo_paga: Lo paga
+C 0xb599 devuelve 0
+C 0xb5a0 x2
+C 0xb5a1 x4
+C 0xb5a3 cambia de signo
+C 0xb5a6 0xECB2 quien hace el hechizo
+C 0xb5a9 b01 suma_magia: Suma E a la magia, entre 0 y la maxima
+C 0xb5ad FFh: no hay, o se acaba
+C 0xb5af hechizo_otra_vez: 80h
+C 0xb5b5 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb5b8 devuelve 0
+C 0xb5bf hechizo_lista: Los que puede
+C 0xb5c2 0xECB6 lista de hechizos
+C 0xb5c6 0xECB7 cuantos puede
+C 0xb5c9 compara con 9
+C 0xb5cb lista_hechizos_1: Una pagina
+C 0xb5d0 lista_hechizos_ya: La apunta
+C 0xb5d4 0xECBC hay dos paginas
+C 0xb5d8 0xECBA pagina de la lista
+C 0xb5dd lista_pagina_1: La primera
+C 0xb5e0 0xECB7 cuantos puede
+C 0xb5e5 lista_pagina_pon: La ventana
+C 0xb5e8 0xECB7 cuantos puede
+C 0xb5eb compara con 9
+C 0xb5ed lista_pagina_pon: La ventana
+C 0xb5f2 0xECBB las lineas
+C 0xb602 ventana: Dibuja una ventana
+C 0xb605 0xECB6 lista de hechizos
+C 0xb612 0xECBB las lineas
+C 0xb616 lista_elige: Elige
+C 0xb61f el indice, en 16 bits
+C 0xb626 0xECB9 la columna
+C 0xb629 escribe_linea: Solo la linea C del mensaje E
+C 0xb62e 0xECB9 la columna
+C 0xb632 lista_linea: Una linea
+C 0xb637 0xECB8 donde empieza el cursor
+C 0xb63a 0xECBC hay dos paginas
+C 0xb641 0xECB8 donde empieza el cursor
+C 0xb653 0xECBB las lineas
+C 0xb65b b01 menu: Un menu con cursor
+C 0xb65e suelta lo que se le ha pasado por la pila
+C 0xb666 lista_deja: Se deja
+C 0xb669 0xECB6 lista de hechizos
+C 0xb66c x2
+C 0xb66d x4
+C 0xb66e x8
+C 0xb671 0xECBA pagina de la lista
+C 0xb674 x2
+C 0xb675 x4
+C 0xb676 x8
+C 0xb67b era FFh?
+C 0xb67c lista_cambia: Cambia de pagina
+C 0xb685 0xECBA pagina de la lista
+C 0xb689 lista_misma: La misma
+C 0xb68f 0xECBA pagina de la lista
+C 0xb692 lista_pagina: Pinta la pagina
+C 0xb696 lista_elige_otra: Otra vez
+C 0xb799 0xECBD el hechizo
+C 0xb79d b02 clase_sitio: Que columna de las tablas de hechizos y objetos toca
+C 0xb7a5 el indice, en 16 bits
+C 0xb7a7 x2
+C 0xb7a8 x4
+C 0xb7a9 x8
+C 0xb7b0 0xE938 se esta en una pelea
+C 0xb7b3 es cero?
+C 0xb7b4 hechizo_donde_fin: 0, 1 o 2
+C 0xb7b7 0xECBD el hechizo
+C 0xb7bc x2
+C 0xb7bd x4
+C 0xb7be x8
+C 0xb7c9 b02 dado: Un numero al azar de 0 a A
+C 0xb7cf fe_0_no: No son esos
+C 0xb7d2 0xE940 monstruo
+C 0xb7d9 fe_0_si: A todos
+C 0xb7e6 a_todos: Dano a todos los enemigos
+C 0xb7ea devuelve 0
+C 0xb7ee efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb7f3 b02 dado: Un numero al azar de 0 a A
+C 0xb7f9 fe_1_abre: Hay uno?
+C 0xb7fc mensaje F6: Ha fallado.
+C 0xb7ff b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb802 fe_1_fin: Hecho
+C 0xb806 b01 hay_cofre: Si hay un cofre
+C 0xb80b fe_1_no: 0Fh
+C 0xb810 b01 abre_cofre: Abre un cofre
+C 0xb813 fe_1_fin: Hecho
+C 0xb816 mensaje 0F: No hay nada.
+C 0xb819 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb81c devuelve 0
+C 0xb822 cura_con: Cura a uno
+C 0xb826 conjuro_2: 2
+C 0xb82a conjuro_4: 4
+C 0xb82e conjuro_3: 3
+C 0xb833 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb836 piso_al_azar: Un sitio libre al azar en este piso
+C 0xb839 mensaje 1E: Os trasladáis.
+C 0xb83c b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb844 b02 a_quien: A quien? A = 1, que este vivo
+C 0xb847 compara con 255
+C 0xb849 fe_7_a: A quien
+C 0xb852 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb857 el indice, en 16 bits
+C 0xb85b x2
+C 0xb85c x4
+C 0xb85d x8
+C 0xb85e x16
+C 0xb85f x32
+C 0xb860 x64
+C 0xb861 x65: la ficha de un personaje
+C 0xb862 0xE12A personaje 1
+C 0xb865 el que toca
+C 0xb870 fe_7_cura: Le cura
+C 0xb876 b01 limpia: Se cura de lo que tenga, menos de la muerte
+C 0xb879 mensaje 42: El veneno ha desaparecido del cuerpo de {nombre}.
+C 0xb87c b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb87f devuelve 0
+C 0xb882 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb885 mensaje 1F: Volvéis a la superficie.
+C 0xb888 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb88b devuelve 1
+C 0xb88e conjuro_8: 8
+C 0xb896 cura_con: Cura a uno
+C 0xb89c efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb89f b01 mira_gema: El mapa entero, con la gema
+C 0xb8a2 devuelve 0
+C 0xb8a4 conjuro_11: 11
+C 0xb8a9 b02 a_quien: A quien? A = 1, que este vivo
+C 0xb8ac compara con 255
+C 0xb8ae fe_13_a: A quien
+C 0xb8b7 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb8bc el indice, en 16 bits
+C 0xb8c0 x2
+C 0xb8c1 x4
+C 0xb8c2 x8
+C 0xb8c3 x16
+C 0xb8c4 x32
+C 0xb8c5 x64
+C 0xb8c6 x65: la ficha de un personaje
+C 0xb8c7 0xE12A personaje 1
+C 0xb8ca el que toca
+C 0xb8d4 fe_13_tira: Prueba
+C 0xb8dd b02 dado: Un numero al azar de 0 a A
+C 0xb8e3 fe_13_cenizas: A cenizas
+C 0xb8e6 b01 resucita: Vuelve a la vida sin vida ni magia
+C 0xb8e9 mensaje 46: {nombre} ha vuelto a la vida.
+C 0xb8ec b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb8ef fe_13_fin: Hecho
+C 0xb8f8 mensaje 47: {nombre} se ha convertido en ceniza.
+C 0xb8fb b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb8fe devuelve 0
+C 0xb900 conjuro_15: 15
+C 0xb905 b02 a_quien: A quien? A = 1, que este vivo
+C 0xb908 compara con 255
+C 0xb90a fe_15_a: A quien
+C 0xb913 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb918 el indice, en 16 bits
+C 0xb91c x2
+C 0xb91d x4
+C 0xb91e x8
+C 0xb91f x16
+C 0xb920 x32
+C 0xb921 x64
+C 0xb922 x65: la ficha de un personaje
+C 0xb923 0xE12A personaje 1
+C 0xb926 el que toca
+C 0xb930 fe_15_si: Vuelve
+C 0xb936 b01 resucita: Vuelve a la vida sin vida ni magia
+C 0xb939 mensaje 45: {nombre} ha renacido de sus cenizas.
+C 0xb93c b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb93f devuelve 0
+C 0xb944 b02 dado: Un numero al azar de 0 a A
+C 0xb94a conjuro_0_no: No son esos
+C 0xb94d 0xE940 monstruo
+C 0xb950 compara con 2
+C 0xb952 conjuro_0_si: A todos
+C 0xb95f a_todos: Dano a todos los enemigos
+C 0xb963 devuelve 0
+C 0xb968 b02 dado: Un numero al azar de 0 a A
+C 0xb96f a_uno: E de dano al primero que haya en linea recta
+C 0xb972 devuelve 0
+C 0xb975 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb97a b01 enciende_luz: Luz para A pasos
+C 0xb97d devuelve 0
+C 0xb97f 0xE7E3 piso del calabozo
+C 0xb982 compara con 7
+C 0xb984 conjuro_3_baja: Al azar en el de abajo
+C 0xb98b efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb98e 0xE7E3 piso del calabozo
+C 0xb992 piso_al_azar: Un sitio libre al azar en este piso
+C 0xb995 mensaje 1B: Bajáis un piso.
+C 0xb998 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb99e 0xE7E3 piso del calabozo
+C 0xb9a1 es cero?
+C 0xb9a2 conjuro_4_sube: Al azar en el de arriba
+C 0xb9a5 fe_8: 8
+C 0xb9aa efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb9ad 0xE7E3 piso del calabozo
+C 0xb9b1 piso_al_azar: Un sitio libre al azar en este piso
+C 0xb9b4 mensaje 1C: Subís un piso.
+C 0xb9b7 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xb9bf a_uno: E de dano al primero que haya en linea recta
+C 0xb9c2 devuelve 0
+C 0xb9c6 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb9d5 a_uno: E de dano al primero que haya en linea recta
+C 0xb9d8 devuelve 0
+C 0xb9db efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb9e0 b01 enciende_luz: Luz para A pasos
+C 0xb9e3 devuelve 0
+C 0xb9e7 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xb9f4 a_todos: Dano a todos los enemigos
+C 0xb9f8 devuelve 0
+C 0xb9fc a_uno: E de dano al primero que haya en linea recta
+C 0xb9ff devuelve 0
+C 0xba01 sonido 4: abre, o para el tiempo
+C 0xba03 0xC001 sonido que se pide
+C 0xba08 para_tiempo: El tiempo se para A cuadros del juego
+C 0xba0b devuelve 0
+C 0xba1b a_todos: Dano a todos los enemigos
+C 0xba1f devuelve 0
+C 0xba28 a_todos: Dano a todos los enemigos
+C 0xba2c devuelve 0
+C 0xba30 0xE2C4 tiembla la tierra
+C 0xba3a a_todos: Dano a todos los enemigos
+C 0xba3f 0xE2C4 tiembla la tierra
+C 0xba42 deja_de_temblar: R#18 a cero
+C 0xba45 devuelve 0
+C 0xba4b b02 a_quien: A quien? A = 1, que este vivo
+C 0xba51 FFh: no hay, o se acaba
+C 0xba53 cura_con_a: A quien
+C 0xba5b 0xECBE a quien
+C 0xba5f efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xba64 b02 dado: Un numero al azar de 0 a A
+C 0xba6c 0xECBE a quien
+C 0xba73 x2
+C 0xba74 x4
+C 0xba75 x8
+C 0xba76 x16
+C 0xba77 x32
+C 0xba78 x64
+C 0xba79 x65: la ficha de un personaje
+C 0xba7a 0xE12A personaje 1
+C 0xba7d el que toca
+C 0xba7e b01 cura: Suma DE a la vida y deja en F5h lo que de verdad ha subido
+C 0xba81 mensaje 5A: {nombre} ha recuperado {cosa} puntos de vida.
+C 0xba84 b02 di_y_espera: Dice el mensaje E y espera un boton
+C 0xba87 devuelve 0
+C 0xba8a efecto_flojo: El 6
+C 0xba90 efecto_suena: Suena
+C 0xba98 0xC001 sonido que se pide
+C 0xba9d efecto_2: Dos destellos
+C 0xbaa3 efecto_destella: Destella
+C 0xbaaa b02 destello: La pantalla se pone blanca A veces
+C 0xbaaf 0xECC1 probabilidad
+C 0xbab2 0xECBF el personaje
+C 0xbab5 0xECC2 dano
+C 0xbab9 pelea_vuelve: Vuelve a la pantalla de la pelea
+C 0xbabc un sitio de la pila
+C 0xbac0 lo que hay guardado ahi
+C 0xbac1 era FFh?
+C 0xbac2 a_todos_empieza: El efecto
+C 0xbac7 un sitio de la pila
+C 0xbacb lo guarda ahi
+C 0xbacc efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xbad1 b01 espera_cuadros: Espera A cuadros
+C 0xbad4 un sitio de la pila
+C 0xbad8 lo que hay guardado ahi
+C 0xbad9 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xbadd 0xECC5 enemigos vistos
+C 0xbae0 0xE93B contra quien es la pelea
+C 0xbae7 0xECC3 el enemigo
+C 0xbaeb FFh: no hay, o se acaba
+C 0xbaed a_todos_vuelta: Vuelve a empezar por el primero
+C 0xbaf2 a_todos_sigue: Mira hasta ocho en total
+C 0xbaf7 a_todos_sigue: Mira hasta ocho en total
+C 0xbafc b02 dado: Un numero al azar de 0 a A
+C 0xbaff 0xECC1 probabilidad
+C 0xbb06 0xECC3 el enemigo
+C 0xbb0e 0xECC2 dano
+C 0xbb11 es cero?
+C 0xbb12 a_todos_da: Le da
+C 0xbb1d a_todos_casi: Le deja cinco
+C 0xbb22 a_todos_da: Le da
+C 0xbb2c 0xECBF el personaje
+C 0xbb31 hiere_enemigo: Quita C de vida al enemigo HL
+C 0xbb34 0xECC5 enemigos vistos
+C 0xbb38 0xECC5 enemigos vistos
+C 0xbb3e a_todos_otro: Uno
+C 0xbb42 0xECC6 el personaje
+C 0xbb47 pelea_vuelve: Vuelve a la pantalla de la pelea
+C 0xbb4a 0xE12A personaje 1
+C 0xbb4e resta de dos parejas
+C 0xbb50 la parte baja
+C 0xbb52 la alta, con lo que se lleve
+C 0xbb57 b01 divide_signo: HL = HL / DE, con signo
+C 0xbb5b 0xECCA cual de los cuatro
+C 0xbb60 x2
+C 0xbb61 x4
+C 0xbb62 x8
+C 0xbb63 0xE98B los cuatro del grupo en la pelea: fichas de ocho bytes
+C 0xbb66 el que toca
+C 0xbb68 hacia_donde: Pide un rumbo
+C 0xbb6d FFh: no hay, o se acaba
+C 0xbb71 0xECC8 su ficha en la pelea
+C 0xbb79 0xECCA cual de los cuatro
+C 0xbb7e x2
+C 0xbb7f x4
+C 0xbb80 x8
+C 0xbb81 0xE234 rumbo
+C 0xbb84 el que toca
+C 0xbb86 dibuja_grupo: El dibujo de los cuatro del grupo, si han cambiado de postura
+C 0xbb8d a_uno_flojo: El efecto flojo
+C 0xbb92 a_uno_efecto: El efecto
+C 0xbb98 efecto: El sonido y el destello de un hechizo, flojo o fuerte
+C 0xbb9d era FFh?
+C 0xbb9e a_uno_chico: El tiro pequeno
+C 0xbba3 a_uno_tira: Tira
+C 0xbba8 0xECC8 su ficha en la pelea
+C 0xbbab 0xE943 los ocho enemigos: fichas de ocho bytes
+C 0xbbae tiro: Un tiro en linea recta desde HL
+C 0xbbb5 a_uno_fin: Medio segundo
+C 0xbbb9 0xECC6 el personaje
+C 0xbbbe hiere_enemigo: Quita C de vida al enemigo HL
+C 0xbbc3 b01 espera_cuadros: Espera A cuadros
+C 0xbbc9 b02 dado: Un numero al azar de 0 a A
+C 0xbbcc 0xE7E6 Y en el calabozo
+C 0xbbd3 b02 dado: Un numero al azar de 0 a A
+C 0xbbd6 0xE7E5 X en el calabozo
+C 0xbbda b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0xbbdd compara con 13
+C 0xbbdf piso_al_azar: Un sitio libre al azar en este piso

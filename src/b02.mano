@@ -1,0 +1,429 @@
+B 0x8000 ===== BANCO 2: siempre en 0x8000. Retratos, menus del grupo, turnos, monstruos del mapa y calabozos en 3-D =====
+L 0x8000 plano_a_vram_sigue  Sigue 7FD5: la linea siguiente
+D 0x8007 0x801F t_retratos  Los once retratos: banco y numero
+L 0x801F carga_retratos  Al arrancar: los retratos de los oficios, a la VRAM
+C 0x8046 48 x 48 puntos a cuatro bits: 1.152 bytes
+C 0x8061 cinco por fila
+L 0x8026 carga_retratos_otro  Uno
+L 0x8049 carga_retratos_byte  En rachas
+L 0x80A4 carga_retratos_fin  Vuelve el banco
+L 0x80B1 retrato_a_vram  48 lineas de 24 bytes
+L 0x80BE retrato_linea  Una
+L 0x80E0 retrato_linea_pon  La copia
+L 0x8104 pon_retrato  Copia el retrato del oficio C a la pantalla
+L 0x8145 boton  El primer boton
+L 0x8149 boton_estado  El segundo boton, solo al apretarlo: ventana de estado
+L 0x815F boton_estado_no  Sigue apretado, o no lo esta
+L 0x8165 boton_no  El segundo boton: dejarlo
+D 0x816C 0x8175 t_rumbo_recto  Los rumbos en diagonal no valen
+L 0x8175 rumbo_recto  El rumbo del mando, sin diagonales
+L 0x8181 esta_muerto  Si HL esta muerto, lo dice
+L 0x819A esta_muerto_no  Vivo
+D 0x819C 0x81A2 t_quien  "だれが?" (quien?)
+D 0x81A2 0x81A7 t_a_quien  "だれに" (a quien)
+L 0x81A7 elige_uno  Menu para elegir a uno de los cuatro; C = 1, que este vivo. FFh, ninguno
+L 0x81D4 elige_uno_quien  Quien
+L 0x81D7 elige_uno_escribe  La pregunta y los nombres
+L 0x8217 elige_uno_nadie  Ninguno
+L 0x821A elige_uno_nombre  Su nombre sera F3h
+L 0x8231 di_y_espera  Dice el mensaje E y espera un boton
+L 0x8238 quien  Quien lo hace? A = 1, que este vivo
+L 0x8242 a_quien  A quien? A = 1, que este vivo
+L 0x824C elige_desde  Menu de E lineas en HL, con el cursor en la C
+L 0x8263 elige  Menu de E lineas en HL
+L 0x8269 suma_comida  Suma DE a la comida de HL, entre 0 y 9999
+L 0x827F suma_comida_tope  9999 como mucho
+L 0x828B suma_comida_pon  La deja
+L 0x8294 suma_dinero  Lo mismo con el dinero; deja la cifra para el mensaje
+L 0x82BA suma_dinero_tope  Hasta 9999
+L 0x82C6 suma_dinero_pon  Lo deja
+L 0x82CE suma_experiencia  Y con la experiencia
+L 0x82FC suma_experiencia_cifra  La cifra
+D 0x8303 0x8321 t_ordenes  Las ordenes del menu: banco y rutina de cada una
+L 0x8321 menu_ordenes  El menu de ordenes, y la que se elija
+C 0x8328 las nueve ordenes
+C 0x8333 dos bytes cada una
+C 0x833A la llama
+C 0x8345 8: hay pelea
+L 0x834E orden_hecha  Lo que ha dicho la orden
+L 0x8368 orden_mapa  Fuera de los calabozos
+C 0x8369 7: han muerto todos
+L 0x8374 orden_repinta  Si hay que volver a pintar el sitio
+L 0x8387 orden_colores  Los colores
+L 0x838F orden_suelta  Que suelte el boton
+L 0x8398 repinta  Vuelve a pintar el sitio; con A, encendiendolo poco a poco
+L 0x83AD pelea  La pelea, y la vuelta al mapa
+C 0x83B7 b18:A004
+C 0x83E2 siguen todos muertos
+L 0x83DC pelea_repinta  Repinta
+L 0x83E5 pelea_musica  Y la musica del sitio
+L 0x83FA usa_objeto_pelea  Usar un objeto en la pelea: la rutina 15 del banco 1A, llamada desde el 18
+L 0x8411 usa_objeto_vuelve  Vuelve el banco 18
+L 0x841C menu_en_paginas  El menu de ordenes, con sus dos paginas
+C 0x8468 la ultima linea, "その他": la otra pagina
+L 0x8423 menu_pagina_otra  Pinta la pagina
+L 0x842D menu_pagina_elige  Y elige
+L 0x8478 menu_pagina_suma  Ocho por pagina
+L 0x8480 menu_pagina_no  Ninguna
+L 0x8488 menu_pagina_cambia  Ha llegado al borde
+L 0x849B menu_pagina_misma  La misma
+L 0x849F menu_pinta  Pinta la pagina E
+L 0x84B2 menu_pinta_2  La segunda: comida, dinero, caballos y orden
+L 0x84BC menu_pinta_linea  Una linea
+L 0x84DA menu_pinta_regalo  Regalar, si se ha aprendido
+L 0x84FB menu_pinta_rezo  Rezar, si se ha aprendido
+L 0x851C menu_pinta_fin  Cuantas hay
+L 0x8520 nombres_grupo  Los cuatro nombres
+L 0x8524 nombres_grupo_uno  Uno
+D 0x8555 0x855F t_luz  La luz que hay en los ultimos diez pasos
+L 0x855F pasa_turno  Un turno: el tiempo parado, la luz, la comida, el veneno y la magia
+C 0x855F los pasos con el tiempo parado
+C 0x8571 la luz se gasta
+L 0x856A turno_luz  La luz
+L 0x858F turno_gente  Lo de los cuatro
+L 0x859B turno_mundo  En el mundo
+L 0x859C turno_cuenta  La cuenta de pasos
+D 0x85A8 0x85AA t_cada_veneno  Cada cuantos pasos quita vida el veneno: 1 en el mundo, 4 en los demas sitios (mascara)
+D 0x85AA 0x85AC t_cada_magia  Cada cuantos vuelve un punto de magia: 1 y 2
+D 0x85AC 0x85AE t_cada_hambre  Cada cuantos quita vida el hambre: 4 y 16
+D 0x85AE 0x85B0 t_cada_comida  Cada cuantos se come: 10 y 40
+L 0x85B0 turno  Mira que toca este paso, segun la cuenta A y si se esta en el mundo (E = 0)
+L 0x85D5 turno_hambre  El hambre
+L 0x85EE turno_veneno  El veneno
+L 0x8603 turno_magia  La magia
+L 0x8617 turno_aplica  A cada uno
+L 0x863B turno_uno  Lo que le toca al personaje HL
+C 0x8656 bit 0: come una racion y gana un punto de vida
+C 0x8670 bit 3: un punto de magia
+C 0x8686 bit 1: sin comida, cinco puntos de vida menos
+C 0x86A5 bit 2: enfermo
+C 0x86B4 el catarro se pega: uno de cada 32 pasos
+C 0x86F2 un punto de vida menos
+C 0x870A que casilla pisa
+L 0x8661 turno_uno_magia  La magia
+L 0x866F turno_uno_hambre  El hambre
+L 0x868F turno_uno_hambre_quita  Quita
+L 0x869E turno_uno_enfermo  Enfermo
+L 0x86D7 turno_uno_sonido  El sonido
+L 0x86EB turno_uno_veneno  El veneno
+L 0x86FB turno_uno_suelo  Lo que pisa
+L 0x8723 suelo_quema  La lava y los rayos: quitan 100 y 10.000 puntos de vida a quien no lleve la marca
+C 0x874B 0Ah: la lava
+C 0x8752 bit 1: la marca del fuego
+L 0x8762 suelo_rayos  1Ah: los rayos
+C 0x8766 bit 0: la marca de la fuerza
+L 0x877B quita_y_avisa  Quita DE de vida, y si muere lo dice
+L 0x878F dado  Un numero al azar de 0 a A
+C 0x8793 repite hasta que cae dentro
+L 0x879B clase_sitio  Que columna de las tablas de hechizos y objetos toca: 0 el mundo, 1 en barco, 2 pueblo, 3 castillo, 4 calabozo, 5 Ambrosia, 6 el castillo de Exodus
+L 0x87A5 clase_ambrosia  Ambrosia
+L 0x87B0 clase_calabozo  Los calabozos
+L 0x87B8 clase_castillo  Los castillos
+L 0x87C0 clase_pueblo  Los pueblos
+L 0x87C8 clase_mundo  El mundo
+L 0x87D5 clase_a_pie  A pie
+L 0x87D8 clase_pon  La devuelve
+L 0x87DA destello  La pantalla se pone blanca A veces
+L 0x87DE destello_otro  Otra
+L 0x8821 cuenta_no_cero  Cuantos de los E bytes de HL no son cero
+L 0x8823 cuenta_no_cero_otro  Otro
+L 0x882A cuenta_no_cero_sigue  Cero
+L 0x8830 cuenta_armas  Cuantas armas distintas lleva, desde la E
+L 0x8842 cuenta_armaduras  Y armaduras
+L 0x8854 cuenta_objetos  Y objetos
+D 0x885E 0x8867 t_dx_mira  Lo que suma a la X cada rumbo
+D 0x8867 0x8870 t_dy_mira  Y a la Y
+D 0x8870 0x8879 t_enfrente  El rumbo contrario
+L 0x8879 busca_delante  La ficha de quien hay delante, o detras de un mostrador; 0, nadie
+C 0x88B6 quien hay ahi
+C 0x88D0 el mostrador
+C 0x88E5 se vuelve hacia el grupo
+L 0x88E5 busca_delante_si  Lo hay
+L 0x88F7 busca_delante_no  Nadie
+L 0x88FB busca_en  La ficha de quien esta en X = A, Y = E
+L 0x8903 busca_en_otro  Otra
+L 0x8928 busca_en_nadie  Nadie
+L 0x892C enfada  Desde ahora todos persiguen al grupo, y salen guardias
+L 0x8939 vacia_vista  Deja libres las fichas de los que se ven
+C 0x895B cuantas: seis en el mundo, doce dentro
+L 0x8946 vacia_vista_dentro  Dentro
+L 0x8954 vacia_vista_castillo  En un castillo o pueblo, mas lentos
+L 0x8957 vacia_vista_pon  A cero
+L 0x8973 vacia_vista_12  Doce
+L 0x8976 vacia_vista_fin  FFh acaba la lista
+L 0x898E vacia_vista_sin_barco  Aqui no hay barco
+L 0x8994 trae_barco  La ficha del barco
+L 0x89A6 guarda_barco  Donde se queda
+L 0x89B3 carga_vista  Los que entran en lo que se ve, a una ficha libre
+L 0x89CC carga_vista_gente  La gente del lugar
+L 0x89CF carga_vista_otro  Otro
+L 0x89F8 carga_vista_sigue  El siguiente
+L 0x89FC se_ve  Si la casilla X = A, Y = E esta en la pantalla
+L 0x8A1C se_ve_mira  16 x 12
+L 0x8A2D se_ve_no  No
+L 0x8A2F mete_barco  Mete el barco, echando a otro si hace falta
+D 0x8A3E 0x8A5C t_como_se_mueve  Que juego de posturas lleva cada uno: 0, dos; 1, cuatro; 2, una
+L 0x8A5C mete_ficha  Mete a HL en una ficha libre: 1 si cabe
+C 0x8A72 bit 7: se queda quieto
+C 0x8A9A los monstruos persiguen siempre
+C 0x8AC8 ya esta dentro
+L 0x8A61 mete_ficha_busca  Busca una libre
+L 0x8AA1 mete_ficha_persigue  Persigue
+L 0x8AA6 mete_ficha_pasea  Pasea
+L 0x8AA7 mete_ficha_pon  La rellena
+C 0x8AE4 hacia donde mira
+C 0x8B0F sus colores
+C 0x8B18 y su dibujo
+L 0x8B17 mete_ficha_no  No cabe
+L 0x8B19 mueve_gente  Mueve a los que se ven; 1 si alguno choca con el grupo
+C 0x8B1F cada cuantos pasos
+L 0x8B2C mueve_gente_otro  Uno
+C 0x8B3B el tiempo esta parado
+C 0x8B57 2: ha chocado
+L 0x8B64 mueve_gente_sale  Si ha salido de la pantalla
+L 0x8B82 mueve_gente_sigue  El siguiente
+L 0x8B86 mueve_gente_fin  Hecho
+L 0x8B8A apunta_enemigo  Contra quien es la pelea, y donde esta
+L 0x8BA9 pinta_gente  Los que se ven, en la pantalla
+C 0x8BEF tapado
+C 0x8BFA detras del recuadro de las lunas
+L 0x8BAC pinta_gente_otro  Uno
+L 0x8C07 pinta_gente_tapa  Fuera
+L 0x8C16 pinta_gente_pon  En su sitio
+L 0x8C76 pinta_gente_sigue  El siguiente
+L 0x8C7A mueve_uno  Un paso de HL: tres de cada cuatro sigue recto
+L 0x8C9A mueve_uno_da  Da el paso
+D 0x8CAA 0x8CB3 t_dx_gente  Lo que suma a la X cada rumbo
+D 0x8CB3 0x8CBC t_dy_gente  Y a la Y
+L 0x8CBC paso_gente  Intenta moverlo hacia E: 1 no puede, 2 choca con el grupo
+L 0x8D20 paso_gente_borde  El mapa no da la vuelta
+L 0x8D2A paso_gente_grupo  Choca con el grupo?
+L 0x8D40 paso_gente_suelo  Que hay delante
+C 0x8D5B los del agua no salen de ella
+L 0x8D66 paso_gente_tierra  Y los de tierra no entran
+L 0x8D6F paso_gente_otro  Ni donde hay otro
+L 0x8D82 paso_gente_pon  Se mueve
+L 0x8D94 es_del_grupo  Si alguno del grupo esta en X = A, Y = E
+L 0x8D9C es_del_grupo_otro  Uno
+L 0x8DD4 es_del_grupo_no  Ninguno
+D 0x8DD6 0x8DF6 t_postura_gente  Que dibujo toca por juego de posturas y rumbo
+L 0x8DF6 vuelve_hacia  Lo pone mirando a E
+L 0x8E28 quita_de_vista  Se ha salido: suelta su ficha
+L 0x8E47 borra_ficha  Lo borra del todo
+L 0x8E56 siembra  Reparte monstruos por el mapa: 24 en el mundo, 32 guardias si les han descubierto
+L 0x8E69 siembra_24  24
+L 0x8E6C siembra_otro  Uno
+C 0x8E7A 0Eh: un guardia
+L 0x8E7F siembra_monstruo  El que toque por el nivel
+L 0x8E82 siembra_pon  Lo pone
+L 0x8E9B siembra_fin  FFh acaba la lista
+L 0x8EA1 siembra_sitio  Le busca sitio al azar
+L 0x8EA2 siembra_tira  Prueba
+L 0x8ECB siembra_agua  Los del mar, en el agua
+L 0x8ED6 siembra_tierra  Los de tierra, donde se pueda andar
+L 0x8EDF siembra_vale  Ahi se queda
+D 0x8EF1 0x8F21 t_monstruos_nivel  Que monstruos salen en el mundo, por nivel (de dos en dos): un numero de 1 a 13 cae en el primero que no sea menor
+F 0x8EF1 8
+L 0x8F21 elige_monstruo  Que monstruo sale: por el nivel, o por el piso en un calabozo
+L 0x8F2D elige_por_nivel  Por el nivel
+L 0x8F4E elige_por_nivel_otro  El primero que no sea menor
+L 0x8F68 elige_por_nivel_fin  Desde el 15h
+D 0x8F70 0x8FA0 t_monstruos_piso  Lo mismo por piso del calabozo, con un numero de 1 a 10
+F 0x8F70 6
+L 0x8FA0 elige_por_piso  Por el piso
+L 0x8FBF elige_por_piso_otro  El primero que no sea menor
+L 0x8FD9 elige_por_piso_fin  Desde el 15h
+L 0x8FE1 nivel_mayor  El nivel mas alto de los cuatro, hasta 11
+L 0x8FE4 nivel_mayor_otro  Otro
+L 0x9001 nivel_mayor_sigue  No es mayor
+L 0x9006 nivel_mayor_tope  Hasta 11
+L 0x900E nivel_mayor_fin  Ese
+L 0x9010 rumbo_gente  Hacia donde quiere ir HL: al azar, o hacia el grupo si le persigue
+L 0x9022 rumbo_persigue  Hacia el grupo
+C 0x904F si no le queda distancia a los lados, arriba o abajo
+L 0x906E rumbo_arriba  Arriba
+L 0x9074 rumbo_lados  A los lados
+L 0x9082 rumbo_izquierda  A la izquierda
+L 0x9085 rumbo_gente_fin  Ese
+L 0x9087 entra_calabozo  Entra: piso 1, en X = 1, Y = 1, mirando al este
+C 0x90A3 el blanco
+L 0x90AA pinta_calabozo  La vista del calabozo y su rotulo
+D 0x90D0 0x90D9 t_gira_derecha  El rumbo que queda al girar a la derecha
+D 0x90D9 0x90E2 t_gira_izquierda  Y a la izquierda
+L 0x90E2 calabozo  El bucle de un calabozo
+L 0x910B calabozo_repinta  Pinta los numeros y la vista
+L 0x9128 calabozo_vuelta  Una vuelta: botones y mando
+C 0x912C b19:B6EB, que no hace nada
+C 0x913C el menu
+L 0x914C calabozo_sigue  Los numeros
+L 0x9152 calabozo_mando  El mando
+C 0x915C adelante
+C 0x9165 atras
+C 0x9175 gira a la derecha
+C 0x918E gira a la izquierda
+L 0x916B calabozo_atras  Atras
+L 0x917B calabozo_derecha  A la derecha
+L 0x9194 calabozo_izquierda  A la izquierda
+L 0x91AA calabozo_paso  Un paso
+L 0x91BF calabozo_paso_si  Ha podido
+L 0x91C5 calabozo_paso_no  Hay pared
+L 0x91C8 calabozo_pinta  Lo que se ve ahora
+C 0x9200 en el suelo vacio, uno de cada 64 pasos hay pelea
+L 0x9213 calabozo_turno  Si se ha movido, pasa un turno
+L 0x9227 calabozo_turno_ya  Pasa
+L 0x922A calabozo_muertos  Los muertos, al final de la fila
+L 0x9237 calabozo_quedan  Si queda alguno
+L 0x9241 calabozo_espera  Espera 20 cuadros, o a que suelte
+L 0x9245 calabozo_espera_mas  Mas
+L 0x925E pelea_calabozo  Una pelea con lo que toque
+L 0x9268 vuelve_vista  Borra la pagina de los mensajes y ensena la vista
+L 0x9277 vista_y_rotulo  La vista a la otra pagina, con el rotulo y los numeros
+D 0x928C 0x9295 t_adelante_x  Adelante, en X, por rumbo
+D 0x9295 0x929E t_adelante_y  Adelante, en Y
+D 0x929E 0x92A7 t_izquierda_x  A la izquierda, en X
+D 0x92A7 0x92B0 t_izquierda_y  A la izquierda, en Y
+L 0x92B0 mira_a  Prepara los pasos adelante y a la izquierda del rumbo A
+D 0x92DE 0x92EC t_rotulo  "LEVEL" y "ほうこう" (direccion)
+D 0x92EC 0x92FE t_puntos  N, E, S y W, por rumbo
+L 0x92FE rotulo_calabozo  El rotulo: piso y hacia donde se mira
+L 0x933D paso_calabozo  Un paso adelante (A = 0) o atras: 1 si no hay pared
+L 0x935F paso_adelante  Adelante
+L 0x937D paso_calabozo_si  Se mueve
+L 0x938C casilla_que_hace  Pinta la casilla en que se esta y lo que pasa en ella
+C 0x9394 7: una fuente
+C 0x93A0 6: una marca
+L 0x93A5 que_hace_marca  Una marca
+L 0x93AF que_hace_tiempo  El Rey del Tiempo: calabozo 1Ah, piso 8, X = 1, Y = 1
+L 0x93D2 que_hace_vista  La vista normal
+C 0x93DF a oscuras
+C 0x93F3 lo de los lados, del fondo hacia aqui
+C 0x9411 las escaleras y los cofres
+C 0x941C a la pantalla
+C 0x9429 si se acaba de llegar
+L 0x942E que_hace_lee  C: tambien
+L 0x9431 que_hace_ya  Lo que pasa
+C 0x943B 8: un letrero
+C 0x9446 9: el viento
+C 0x9451 0Ah: los gremlins
+C 0x945C 0Ch: una trampa
+L 0x9441 que_hace_viento  El viento
+L 0x944C que_hace_gremlins  Los gremlins
+L 0x9457 que_hace_trampa  La trampa
+L 0x9465 que_hace_fin  Vuelve la vista
+L 0x9469 saca_vista  Las 16 x 16 letras de la vista, a la pantalla
+L 0x946D saca_vista_fila  Una fila
+D 0x948E 0x949A t_fuentes  Las cuatro fuentes: mensaje y rutina de b01
+F 0x948E 3
+L 0x949A fuente  Una fuente: quien bebe, y que le pasa
+L 0x94FD fuente_fin  Vuelve la vista
+D 0x9501 0x950D t_marcas_calabozo  Las cuatro marcas: letra del dibujo, mensaje y su bit
+F 0x9501 3
+L 0x950D marca_calabozo  Una marca: quien pone el brazo, 50 puntos de vida menos y su bit
+C 0x9537 el dibujo de esa marca
+C 0x95A4 la tiene, si no se muere
+L 0x95A8 marca_fin  Vuelve la vista
+L 0x95AC rey_del_tiempo  El Rey del Tiempo dice el orden de las tablillas
+L 0x95D5 paleta_vista  La paleta de la vista, con toda la luz
+L 0x95E2 viento  El viento apaga la luz
+L 0x95F1 gremlins  Los gremlins le roban 100 raciones a uno, y se van
+L 0x9619 pinta_escaleras  Las escaleras y los cofres que se ven
+C 0x961E lo que hay aqui
+C 0x962A pared
+C 0x9638 un cofre
+C 0x9642 3, 4 y 5: escaleras
+C 0x9686 y una casilla mas alla
+L 0x9633 escaleras_cofre  Un cofre
+L 0x963B escaleras_aqui  Aqui
+L 0x9669 escaleras_no_1  No tapa
+L 0x966A escaleras_sube  La que sube
+L 0x966D escaleras_baja  La que baja
+L 0x968B escaleras_no_2  No tapa
+L 0x968C escaleras_baja_pon  La pinta
+L 0x9692 escaleras_1  Una casilla mas alla
+L 0x96D4 escaleras_no_3  No tapa
+L 0x96D5 escaleras_1_sube  La que sube
+L 0x96D8 escaleras_1_baja  La que baja
+L 0x96F6 escaleras_no_4  No tapa
+L 0x96F7 escaleras_1_baja_pon  La pinta
+L 0x96FD escaleras_1_pared  Pared
+L 0x9701 escaleras_2  Dos casillas mas alla
+L 0x9727 escaleras_2_baja  La que baja
+L 0x972F pinta_frente  Lo de enfrente: a una casilla, a dos y a tres
+C 0x9743 1: una puerta
+L 0x974A frente_pared  Pared
+L 0x9753 frente_2  A dos casillas, con los lados
+L 0x9786 frente_2_pared  Pared
+L 0x978F frente_3  A tres
+L 0x97A1 lado_izq_2  El lado izquierdo, a dos casillas
+L 0x97BC lado_izq_2_pared  Pared
+L 0x97C5 lado_izq_2_hueco  Hueco: lo que se ve detras
+L 0x97DF lado_izq_2_fondo  Mas al fondo
+L 0x97F2 lado_der_2  El derecho, a dos casillas
+L 0x981A lado_der_2_pared  Pared
+L 0x9823 lado_der_2_hueco  Hueco
+L 0x9848 lado_der_2_fondo  Mas al fondo
+L 0x9861 lado_izq_3  El izquierdo, a tres
+L 0x987C lado_izq_3_pared  Pared
+L 0x9885 lado_izq_3_hueco  Hueco
+L 0x9898 lado_der_3  El derecho, a tres
+L 0x98B6 lado_der_3_pared  Pared
+L 0x98BF lado_der_3_hueco  Hueco
+L 0x98D8 lado_izq_1  El izquierdo, a una
+L 0x98F3 lado_izq_1_pared  Pared
+L 0x98FC lado_izq_1_hueco  Hueco
+L 0x9917 lado_izq_1_fondo  Mas alla
+L 0x9931 lado_izq_1_lejos  Y al fondo
+L 0x9945 lado_der_1  El derecho, a una
+L 0x996D lado_der_1_pared  Pared
+L 0x9976 lado_der_1_hueco  Hueco
+L 0x999D lado_der_1_fondo  Mas alla
+L 0x99C4 lado_der_1_lejos  Y al fondo
+D 0x99E3 0x99FB t_ladrillo_12  Dos filas de ladrillo, de doce letras
+L 0x99FB dib_pared_1  Pared de frente, pegada: 12 x 12 letras
+L 0x9A03 dib_pared_1_fila  Dos filas
+D 0x9A2F 0x9A47 t_puerta_12  Las mismas con el hueco de la puerta
+L 0x9A47 dib_puerta_1  Puerta de frente, pegada
+L 0x9A67 dib_puerta_1_fila  Dos filas
+D 0x9A98 0x9AA4 t_ladrillo_6  Ladrillo de seis letras
+L 0x9AA4 dib_pared_2  Pared de frente, a dos casillas: 6 x 6
+L 0x9AAC dib_pared_2_fila  Dos filas
+D 0x9AD8 0x9AE4 t_puerta_6  Con el hueco de la puerta
+L 0x9AE4 dib_puerta_2  Puerta de frente, a dos casillas
+L 0x9AEC dib_puerta_2_fila  Dos filas
+L 0x9B29 dib_borde_1  El canto de la pared de al lado (A, que lado)
+L 0x9B33 dib_borde_1_izq  El izquierdo
+L 0x9B36 dib_borde_1_pon  Seis veces
+L 0x9B38 dib_borde_1_fila  Dos filas
+L 0x9B53 dib_borde_2  Lo mismo a dos casillas
+L 0x9B5D dib_borde_2_izq  El izquierdo
+L 0x9B60 dib_borde_2_pon  Tres veces
+L 0x9B62 dib_borde_2_fila  Dos filas
+L 0x9B7D dib_lado_der_1  Pared derecha, a una casilla
+L 0x9B82 dib_lado_der_1_fila  Dos filas
+L 0x9BBB dib_lado_izq_1  Pared izquierda, a una casilla
+L 0x9BC0 dib_lado_izq_1_fila  Dos filas
+L 0x9BF9 dib_puerta_der_1  Puerta a la derecha
+L 0x9BFE dib_puerta_der_1_fila  Dos filas
+L 0x9C37 dib_puerta_izq_1  Puerta a la izquierda
+L 0x9C3C dib_puerta_izq_1_fila  Dos filas
+L 0x9C75 dib_hueco_izq_1  El pasillo de la izquierda
+L 0x9C7A dib_hueco_izq_1_fila  Dos filas
+L 0x9CA9 dib_hueco_der_1  El de la derecha
+L 0x9CAE dib_hueco_der_1_fila  Dos filas
+L 0x9CDD dib_lado_izq_2  Pared izquierda, a dos casillas
+L 0x9CE2 dib_lado_izq_2_fila  Tres filas
+L 0x9D50 dib_lado_der_2  Pared derecha, a dos casillas
+L 0x9D55 dib_lado_der_2_fila  Tres filas
+L 0x9DC3 dib_puerta_izq_2  Puerta a la izquierda, a dos casillas
+L 0x9DC8 dib_puerta_izq_2_fila  Dos filas
+L 0x9E2C dib_puerta_der_2  Puerta a la derecha, a dos casillas
+L 0x9E31 dib_puerta_der_2_fila  Dos filas
+L 0x9E95 dib_hueco_izq_2  Pasillo a la izquierda, a dos casillas
+L 0x9E9A dib_hueco_izq_2_fila  Dos filas
+L 0x9EBD dib_hueco_der_2  Pasillo a la derecha
+L 0x9EC2 dib_hueco_der_2_fila  Dos filas
+L 0x9EE5 dib_fondo_izq_2  Lo que se ve al fondo por la izquierda
+L 0x9F26 dib_fondo_der_2  Y por la derecha
+L 0x9F67 dib_lado_izq_3  Pared izquierda, a tres casillas
+L 0x9F9A dib_lado_der_3  Pared derecha, a tres
+L 0x9FCD dib_puerta_izq_3  Puerta a la izquierda, a tres

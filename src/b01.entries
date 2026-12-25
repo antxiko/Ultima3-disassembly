@@ -1,0 +1,16 @@
+0x6001  # 5FC4 cruza de banco: su `ld (EA39),hl` empieza en b00:5FFE
+0x7428  # 740E la mete en la pila: es la vuelta de 73C9 o 73E0
+0x72D7  # tabla b02:948E, lo que hace cada fuente
+0x732C  # tabla b02:948E
+0x734F  # tabla b02:948E
+0x7360  # tabla b02:948E
+0x65CA  # biblioteca de C a la que no llama nadie
+0x65DF  # biblioteca de C a la que no llama nadie
+0x6685  # biblioteca de C a la que no llama nadie
+0x6691  # biblioteca de C a la que no llama nadie
+0x669D  # biblioteca de C a la que no llama nadie
+0x66C2  # biblioteca de C a la que no llama nadie
+0x66CE  # biblioteca de C a la que no llama nadie
+0x66DA  # biblioteca de C a la que no llama nadie
+0x7C24  # biblioteca de C a la que no llama nadie
+0x73E0  # 7420 la mete en la pila como destino

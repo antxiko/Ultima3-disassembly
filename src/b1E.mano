@@ -1,0 +1,2 @@
+B 0xA000 ===== BANCO 1E, en 0xA000: vacio =====
+D 0xA000 0xC000 hueco_1e  FFh: detras de la ROM que se usa (224 KB) hay 32 KB vacios. En otro volcado son ceros

@@ -1,0 +1,30 @@
+B 0xA000 ===== BANCO 17, en 0xA000: los monstruos del mapa y los altares =====
+D 0xA000 0xA01A t_figuras_17  Donde empieza cada figura, de la 13h a la 1Dh, y el altar y el ankh
+F 0xA000 2
+D 0xA01A 0xA21A dib_figura_15  Figura 15h del mapa: orcos y demas
+F 0xA01A 32
+D 0xA21A 0xA41A dib_figura_16  Figura 16h del mapa: gigantes y ladrones
+F 0xA21A 32
+D 0xA41A 0xA61A dib_figura_17  Figura 17h del mapa: gargolas y demonios
+F 0xA41A 32
+D 0xA61A 0xA81A dib_figura_18  Figura 18h del mapa: blandos
+F 0xA61A 32
+D 0xA81A 0xA89A dib_figura_1b  Figura 1Bh del mapa: man-o-war
+F 0xA81A 32
+D 0xA89A 0xAA9A dib_figura_1a  Figura 1Ah del mapa: dragones
+F 0xA89A 32
+D 0xAA9A 0xAC9A dib_figura_19  Figura 19h del mapa: serpiente marina
+F 0xAA9A 32
+D 0xAC9A 0xAE9A dib_figura_1d  Figura 1Dh del mapa: Noriko Hidaka
+F 0xAC9A 32
+D 0xAE9A 0xB09A dib_figura_14  Figura 14h del mapa: medico
+F 0xAE9A 32
+D 0xB09A 0xB39A dib_figura_1c  Figura 1Ch del mapa: piratas
+F 0xB09A 32
+D 0xB39A 0xB59A dib_figura_13  Figura 13h del mapa: caballo
+F 0xB39A 32
+D 0xB59A 0xB65A dib_ankh  El ankh: dos pasos, con sus colores
+F 0xB59A 32
+D 0xB65A 0xB71A dib_altar  Un altar de Exodus: dos pasos, con sus colores
+F 0xB65A 32
+D 0xB71A 0xC000 hueco_17  Restos y ceros

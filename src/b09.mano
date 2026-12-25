@@ -1,0 +1,38 @@
+B 0xA000 ===== BANCO 09, en 0xA000: la gente =====
+D 0xA000 0xA026 t_gente  Donde empieza el dibujo de cada figura, de la 0 a la 12h (varias se repiten)
+F 0xA000 2
+D 0xA026 0xA226 dib_gente_0e  Figura 0Eh: cuatro rumbos, dos pasos
+F 0xA026 32
+D 0xA226 0xA426 dib_gente_0f  Figura 0Fh: cuatro rumbos, dos pasos
+F 0xA226 32
+D 0xA426 0xA626 dib_gente_10  Figura 10h: cuatro rumbos, dos pasos
+F 0xA426 32
+D 0xA626 0xA6A6 dib_gente_11  Figura 11h: dos pasos
+F 0xA626 32
+D 0xA6A6 0xA726 dib_gente_00  Figura 00h: dos pasos
+F 0xA6A6 32
+D 0xA726 0xA926 dib_gente_01  Figura 01h: cuatro rumbos, dos pasos
+F 0xA726 32
+D 0xA926 0xAB26 dib_gente_02  Figura 02h: cuatro rumbos, dos pasos
+F 0xA926 32
+D 0xAB26 0xAD26 dib_gente_03  Figura 03h, 04h: cuatro rumbos, dos pasos
+F 0xAB26 32
+D 0xAD26 0xAF26 dib_gente_06  Figura 06h, 07h: cuatro rumbos, dos pasos
+F 0xAD26 32
+D 0xAF26 0xB126 dib_gente_08  Figura 08h: cuatro rumbos, dos pasos
+F 0xAF26 32
+D 0xB126 0xB326 dib_gente_09  Figura 09h: cuatro rumbos, dos pasos
+F 0xB126 32
+D 0xB326 0xB526 dib_gente_0a  Figura 0Ah: cuatro rumbos, dos pasos
+F 0xB326 32
+D 0xB526 0xB726 dib_gente_0b  Figura 0Bh: cuatro rumbos, dos pasos
+F 0xB526 32
+D 0xB726 0xB926 dib_gente_0c  Figura 0Ch: cuatro rumbos, dos pasos
+F 0xB726 32
+D 0xB926 0xBB26 dib_gente_0d  Figura 0Dh: cuatro rumbos, dos pasos
+F 0xB926 32
+D 0xBB26 0xBBA6 dib_gente_12  Figura 12h: dos pasos
+F 0xBB26 32
+D 0xBBA6 0xBEA6 dib_gente_05  Figura 05h: el barco: cuatro rumbos, dos pasos, con sus colores
+F 0xBBA6 32
+D 0xBEA6 0xC000 hueco_9  Restos y ceros

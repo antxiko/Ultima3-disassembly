@@ -1,0 +1,342 @@
+B 0xA000 ===== BANCO 3: el que hay puesto en 0xA000 mientras se anda por el mundo. El bucle del juego y el desplazamiento =====
+L 0xA000 dib_puerta_der_3  Puerta a la derecha, a tres casillas
+L 0xA033 dib_fondo_izq_3  Lo ultimo que se ve al fondo por la izquierda
+L 0xA048 dib_fondo_der_3  Y por la derecha
+L 0xA05D dib_pared_encima  Se esta dentro de una pared: todo tapado
+L 0xA06D dib_pared_encima_fila  Una fila
+L 0xA07D dib_cofre  El cofre, en el suelo
+D 0xA092 0xA0A2 t_escalera  Las letras de una escalera: cuatro filas de cuatro
+L 0xA0A2 dib_sube_0  La escalera que sube, en esta casilla (A = 1, con pared detras)
+C 0xA0AF la boca, en el techo
+C 0xA0C0 los escalones
+L 0xA0F1 dib_sube_0_larga  Mas escalones
+L 0xA122 dib_baja_0  La que baja, en esta casilla
+C 0xA12F la boca, en el suelo
+L 0xA171 dib_baja_0_larga  Mas escalones
+L 0xA1A2 dib_sube_1  La que sube, a una casilla
+L 0xA1C7 dib_sube_1_larga  Mas escalones
+L 0xA1DC dib_baja_1  La que baja, a una casilla
+L 0xA201 dib_baja_1_larga  Mas escalones
+L 0xA216 dib_sube_2  La que sube, a dos casillas
+L 0xA227 dib_baja_2  La que baja, a dos casillas
+D 0xA238 0xA295 t_que_es  Que hay en cada marca y en cada fuente, por el orden en que salen en el calabozo
+D 0xA295 0xA2A3 t_marcas_de  La lista de marcas de cada calabozo
+D 0xA2A3 0xA2B1 t_fuentes_de  La lista de fuentes de cada calabozo
+F 0xA295 2
+F 0xA2A3 2
+L 0xA2B1 que_marca  Cual de las cuatro marcas es esta
+C 0xA2B3 6: las marcas
+C 0xA2BC el calabozo, desde el 14h
+L 0xA2CD que_fuente  Cual de las cuatro fuentes es esta
+C 0xA2CF 7: las fuentes
+L 0xA2E9 cuenta_iguales  Cuantas casillas iguales a A hay antes de la que se pisa
+C 0xA304 la direccion de la que se pisa
+C 0xA319 la siguiente igual
+C 0xA324 si ya ha pasado de la que se pisa
+L 0xA314 cuenta_iguales_otra  Otra
+L 0xA32E cuenta_iguales_fin  Tantas
+L 0xA332 juego  Entra desde el arranque
+L 0xA335 principio  La portada y la partida
+C 0xA338 b1B:A4BE, carga de los dibujos fijos
+C 0xA344 b19:A004, portada y menu de personajes
+C 0xA35D nada pendiente
+L 0xA368 entra_sitio  Entra en el sitio donde este el grupo
+L 0xA379 entra_mapa  Un mapa
+L 0xA37C sale_sitio  Por que ha salido de ahi
+C 0xA383 FFh: ha vencido a Exodus
+L 0xA38B sale_muertos  7: han muerto todos
+C 0xA395 b1B:A2C3, la voz que los devuelve al castillo
+L 0xA39D sale_apaga  Apaga los colores
+C 0xA3A6 FFh: a la portada
+C 0xA3AD 3: una puerta de la luna
+L 0xA3B6 sale_banco  1, 2, 4 y 5: las rutinas 0, 1, 3 y 4 del banco 1B
+L 0xA3C8 prepara_sitio  Trae el mapa y las letras del sitio
+C 0xA3DE esconde los sprites
+L 0xA3F1 mapa_bucle  El bucle de un mapa: el mundo, Ambrosia, pueblos y castillos
+C 0xA3F8 en el mundo, los monstruos se siembran al azar
+L 0xA3FF mapa_gente  En los demas, su gente
+L 0xA405 mapa_barco  Si se llega por el agua, en barco
+L 0xA414 mapa_barco_no  Por tierra
+L 0xA415 mapa_puerta  Si se llega por una puerta cerrada, abierta
+C 0xA43C la casilla 48h: una puerta
+L 0xA439 mapa_paso  Cuantos cuadros dura un paso: a caballo, dos; a pie, tres
+L 0xA44D mapa_paso_3  Tres
+L 0xA450 mapa_empieza  Lo pinta
+C 0xA462 el remolino, en el mundo y en Ambrosia
+C 0xA46A se enciende
+C 0xA492 la musica
+L 0xA465 mapa_pinta  A la pantalla
+L 0xA498 mapa_vuelta  Una vuelta: un cuadro del juego
+C 0xA49F justo en una casilla?
+L 0xA4B6 mapa_entre  Entre dos casillas
+L 0xA4B7 mapa_en_casilla  En una casilla
+C 0xA4D9 a que da la casilla
+C 0xA4E2 se mueve la gente
+C 0xA4E9 el ultimo altar esta vigilado
+L 0xA4ED mapa_pelea  Han chocado con alguien
+L 0xA4F7 mapa_lunas  Las lunas, un turno de cada cuatro
+L 0xA510 mapa_turno  Pasa un turno
+L 0xA517 mapa_muertos  Los muertos, al final de la fila
+L 0xA521 mapa_quedan  Si queda alguno
+L 0xA52B mapa_remolino  El remolino se mueve
+L 0xA536 mapa_espera  Espera una orden o un rumbo
+C 0xA546 el menu
+L 0xA54E mapa_mando  El mando
+C 0xA55E intenta el paso
+C 0xA566 1: se sale del mapa
+L 0xA569 mapa_sigue_paso  Sigue el paso a medias
+L 0xA56F mapa_fila  Los de detras, por donde iba el de delante
+L 0xA579 mapa_mueve  Mueve la pantalla y pinta
+L 0xA588 vigila_altar  Delante de los altares de Exodus se pelea a cada paso
+C 0xA592 las cuatro columnas del centro
+C 0xA59C las filas 12 y 13
+C 0xA5A3 1Eh: el suelo
+L 0xA5AB vigila_altar_no  No es ahi
+L 0xA5AD da_paso  Un paso hacia A: 0 si se puede, 1 si no, 2 si se sale del mapa
+L 0xA5C3 da_paso_pie  A pie
+L 0xA5CF da_paso_pie_libre  Se atraviesa todo: E26B no lo pone nadie a uno
+L 0xA5D0 da_paso_pie_ya  Prueba
+L 0xA5D5 da_paso_hecho  Lo que ha salido
+L 0xA5E3 da_paso_bosque  Se mueve
+C 0xA5F4 casillas 1 y 2: el monte bajo
+L 0xA5FC da_paso_si  Hecho
+L 0xA600 da_paso_no  No se puede
+C 0xA60A nueve pasos de espera, mientras se siga empujando
+L 0xA611 da_paso_no_espera  Mientras tanto se sigue moviendo todo
+L 0xA63E da_paso_no_fin  Ya
+L 0xA63F da_paso_fin  Suelta la pila
+L 0xA642 espera_orden  Espera a que se toque algo. Quieto no pasan turnos ni se come, pero la gente se mueve; a las veinte esperas sale la ventana de estado
+L 0xA64E espera_orden_mira  Mando y botones
+C 0xA679 diez esperas: vuelve, y los demas se mueven aunque el grupo no
+L 0xA685 espera_orden_ventana  Con veinte
+L 0xA697 espera_orden_sigue  El agua y el fuego se mueven
+L 0xA6B0 espera_orden_ya  Se ha tocado algo
+L 0xA6BD espera_orden_fin  Cuenta nueva
+L 0xA6C6 espera_orden_sale  Fuera
+D 0xA6C8 0xA6CF t_clase_puerta  A que clase de sitio lleva cada casilla de entrada (13h a 19h)
+L 0xA6CF que_casilla  Lo que pasa al llegar a una casilla
+C 0xA6E5 las casillas 13h a 19h son entradas
+L 0xA70A que_casilla_entra  Entra
+L 0xA70D que_casilla_ya  0 si acaba de salir de ahi
+L 0xA70F que_casilla_luna  24h: una puerta de la luna
+L 0xA719 que_casilla_remolino  23h: el remolino
+L 0xA723 que_casilla_barco  Ha subido a un barco?
+L 0xA740 que_casilla_nada  Nada
+L 0xA745 puerta_luna  La puerta de la luna: 3
+L 0xA752 sube_barco  Sube al barco
+C 0xA752 el barco deja de ser uno mas
+C 0xA767 los otros tres no se ven
+L 0xA77B baja_barco  Baja del barco
+C 0xA78C se queda donde esta
+C 0xA7A6 los cuatro, en fila otra vez
+L 0xA7A0 baja_barco_pon  El barco, a la vista
+L 0xA7C0 apunta_rumbo  Guarda los rumbos de los tres ultimos pasos
+D 0xA7D8 0xA7EA t_dx_punto  Un punto en X por rumbo, en palabras
+D 0xA7EA 0xA7FC t_dy_punto  Y en Y
+D 0xA7FC 0xA805 t_dx_casilla  Una casilla en X por rumbo
+D 0xA805 0xA80E t_dy_casilla  Y en Y
+D 0xA80E 0xA817 t_corre  Hacia donde corre la pantalla por rumbo
+F 0xA7D8 2
+F 0xA7EA 2
+L 0xA817 paso_barco  Un paso en barco
+C 0xA834 se sale por el borde
+C 0xA862 hay otro barco o un monstruo
+C 0xA875 tierra que no se puede pisar
+C 0xA882 desembarca
+L 0xA84F paso_barco_fuera  Fuera del mapa
+L 0xA854 paso_barco_mira  Que hay ahi
+L 0xA867 paso_barco_suelo  El suelo
+L 0xA87D paso_barco_tierra  Tierra
+L 0xA88A paso_barco_mueve  Se mueve
+L 0xA8BF paso_barco_y  Arriba o abajo
+L 0xA8E5 paso_barco_fuera_y  Fuera
+L 0xA8EA paso_barco_mira_y  Que hay
+L 0xA8FC paso_barco_suelo_y  El suelo
+L 0xA90C paso_barco_tierra_y  Tierra
+L 0xA919 paso_barco_mueve_y  Se mueve
+L 0xA94E paso_barco_nada  No se ha pedido nada: 3
+L 0xA950 paso_barco_fin  Suelta la pila
+L 0xA953 paso_pie  Un paso a pie: E = 1, mirando si se puede
+C 0xA9B2 5: un barco, se puede subir
+C 0xA9D0 bit 7 de la casilla: no se pisa
+L 0xA991 paso_pie_fuera  Fuera del mapa
+L 0xA996 paso_pie_mira  Que hay ahi
+L 0xA9BC paso_pie_barco  Un barco
+L 0xA9C4 paso_pie_suelo  El suelo
+L 0xA9D9 paso_pie_mueve  Se mueve
+L 0xAA0E paso_pie_y  Arriba o abajo
+L 0xAA3E paso_pie_fuera_y  Fuera
+L 0xAA43 paso_pie_mira_y  Que hay
+L 0xAA63 paso_pie_barco_y  Un barco
+L 0xAA6B paso_pie_suelo_y  El suelo
+L 0xAA80 paso_pie_mueve_y  Se mueve
+L 0xAAB5 paso_pie_nada  No se ha pedido nada
+L 0xAAB7 paso_pie_fin  Suelta la pila
+L 0xAABB no_se_pisa  El bit 7 de la casilla X = A, Y = E
+L 0xAAD7 agua_o_tierra  Para el barco: 0 agua, 1 no se puede, 2 se desembarca
+C 0xAAF3 de 23h en adelante, agua
+L 0xAAFA agua_tierra  Tierra
+L 0xAB06 agua_playa  Se puede pisar
+L 0xAB09 agua_fin  Lo devuelve
+L 0xAB0B sigue_paso  Los puntos que faltan del paso A
+C 0xAB27 el mapa mide 1.024 puntos
+L 0xAB40 sigue_paso_y  Arriba o abajo
+L 0xAB74 sigue_paso_nada  Quieto
+L 0xAB77 mueve_fila  Los otros tres van por donde ha ido el de delante; en barco, todos juntos
+L 0xAB83 mueve_fila_barco  En barco
+L 0xABA7 mueve_fila_pie  A pie
+L 0xABAD mueve_fila_uno  Uno: con el rumbo que llevaba el anterior
+L 0xAC29 mueve_fila_fin  Ya
+L 0xAC2C casillas_a_la_vista  Trae las 16 x 12 casillas que se ven, y tapa las que quedan detras de algo
+C 0xAC44 la esquina de arriba
+C 0xAC54 192
+L 0xAC5C a_la_vista_otra  Una
+L 0xAC96 a_la_vista_fuera  Fuera del mapa
+L 0xACBD a_la_vista_nada  Negro
+L 0xACBE a_la_vista_pon  La apunta
+L 0xAD01 a_la_vista_fin  Ahora, lo que no se ve
+L 0xAD07 casillas_a_letras  De casillas a los nombres de la pantalla: cuatro letras seguidas por casilla
+L 0xAD18 a_letras_otra  Una
+L 0xAD4D a_letras_fila  Fin de fila
+L 0xAD5A a_letras_fin  Ya
+L 0xAD5C mueve_pantalla  Corre la pantalla con el grupo
+C 0xAD68 una columna nueva
+L 0xAD70 mueve_pantalla_y  Arriba o abajo
+L 0xAD87 mueve_pantalla_ajusta  Solo los puntos sueltos
+L 0xADA1 mueve_pantalla_lunas  Las lunas no se mueven del sitio
+L 0xADA5 corre_x  A los lados: 1 o 2 si hace falta otra columna
+L 0xADAE corre_x_si  Se mueve
+C 0xADC1 a la derecha
+L 0xADD5 corre_x_punto  Unos puntos
+L 0xADE8 corre_x_izq  A la izquierda
+L 0xAE08 corre_x_izq_punto  Unos puntos
+L 0xAE1B columna_nueva  Rellena la columna que entra, por la derecha o por la izquierda (A)
+L 0xAE49 columna_media  Media casilla
+L 0xAE4A columna_media_ya  La guarda
+L 0xAE64 columna_izq  Por la izquierda
+L 0xAE81 columna_baja  De arriba abajo
+L 0xAE9A columna_entera  Una casilla, dos letras
+C 0xAEAF 40h: no se ve lo de detras
+L 0xAEB8 columna_ve  Se ve
+L 0xAEC1 columna_pon  Las dos letras
+L 0xAEED columna_partida  Empieza a media casilla
+L 0xAF2A columna_partida_pon  La otra mitad
+L 0xAF40 columna_fin  Suelta la pila
+L 0xAF45 corre_y  Arriba y abajo: 20h o 40h si hace falta otra fila
+L 0xAF4E corre_y_si  Se mueve
+L 0xAF71 corre_y_punto  Unos puntos
+L 0xAF84 corre_y_arriba  Hacia arriba
+L 0xAFA0 corre_y_arriba_punto  Unos puntos
+L 0xAFB3 fila_nueva  Rellena la fila que entra, por abajo o por arriba
+L 0xAFF8 fila_arriba  Por arriba
+L 0xB008 fila_empieza  Dieciseis casillas
+L 0xB041 fila_entera  Una casilla
+L 0xB05A fila_ve  Se ve
+L 0xB064 fila_pon  Las dos letras
+L 0xB089 fila_partida  Empieza a media casilla
+L 0xB0C1 fila_partida_pon  La otra mitad
+L 0xB0D3 fila_fin  Suelta la pila
+L 0xB0D9 casilla_6  Los seis bits bajos de la casilla X = A, Y = E
+L 0xB0F6 casilla_6_fuera  Fuera del mapa
+L 0xB0FF casilla_6_vuelta  Da la vuelta
+L 0xB11A ordena_muertos  Los muertos van al final de la fila
+L 0xB122 ordena_otra  Tres pasadas
+L 0xB136 ordena_uno  Uno
+L 0xB14C ordena_sigue  Vivo
+L 0xB162 ordena_fin  Los vuelve a colocar y a pintar
+L 0xB184 cambia_con_vivo  Cambia a HL por el ultimo vivo que tenga detras
+C 0xB1BD guarda una de las dos fichas en la pila
+C 0xB1F2 la otra, en su sitio
+C 0xB201 y la guardada
+C 0xB25C y el numero de personaje
+L 0xB199 cambia_busca  Busca al vivo
+L 0xB262 cambia_busca_otro  Otro
+L 0xB266 cambia_fin  Suelta la pila
+D 0xB26C 0xB2AC t_lunas  Los dibujos de las ocho fases de la luna, ocho bytes cada una
+F 0xB26C 8
+L 0xB2AC mueve_lunas_fase  Pasa a la fase siguiente: la primera luna cada vez y la segunda cada tres
+C 0xB2C8 su dibujo, en el sprite
+C 0xB2EB cada tres
+C 0xB2F3 cierra la puerta de la fase de antes
+C 0xB332 y abre la de ahora
+L 0xB337 fase_dawn  Con las dos en la fase 0 sale el pueblo de Dawn
+L 0xB34F fase_dawn_quita  Y al pasar a la 1 se va
+L 0xB357 fase_fin  Ya
+D 0xB359 0xB369 t_puertas_luna  Donde se abre la puerta de cada fase (X, Y)
+F 0xB359 2
+L 0xB369 pon_puerta_luna  Abre (A = 1) o cierra la puerta de la fase E
+C 0xB387 24h: la casilla de la puerta
+L 0xB38A pon_puerta_quita  Hierba
+L 0xB38D pon_puerta_ya  En el mapa
+L 0xB3A0 viaja_luna  Lleva al grupo a donde dice la primera luna
+L 0xB3B5 pon_dawn  Pone (A = 1) o quita el pueblo de Dawn, en X = 37, Y = 53
+C 0xB3BC 18h: un pueblo
+L 0xB3BF pon_dawn_quita  42h: el bosque
+L 0xB3C2 pon_dawn_ya  En el mapa
+L 0xB3CB remolino  Se los traga el remolino
+C 0xB3DD el barco da vueltas
+L 0xB3D1 remolino_gira  40 veces
+L 0xB3EE remolino_hundido  Se hunde
+C 0xB40A EEh: el barco se ha hundido
+C 0xB419 y si era en el mundo, despiertan en una playa
+L 0xB427 remolino_fin  1: cambia de mundo
+L 0xB42E pon_remolino  El remolino, en su sitio: fijo en Ambrosia y al azar en el mundo
+C 0xB437 en Ambrosia, en X = 32, Y = 57
+C 0xB455 tiene que ser agua
+L 0xB442 pon_remolino_azar  Al azar
+L 0xB45F pon_remolino_ya  En el mapa: 23h, y no se pisa
+D 0xB47D 0xB481 t_remolino  0, 1, -1 y 0: lo que se mueve
+L 0xB481 mueve_remolino  Un paso cada cuatro turnos, si hay agua
+C 0xB48D el tiempo esta parado
+C 0xB4D5 si no es agua, se queda
+C 0xB4FC deja lo que habia
+L 0xB4C0 mueve_remolino_mira  Que hay ahi
+L 0xB516 mueve_remolino_fin  Suelta la pila
+L 0xB518 huida  El castillo de Exodus se hunde: hay 60 segundos para salir
+C 0xB522 tiembla
+L 0xB527 huida_vuelta  Una vuelta
+C 0xB55E seis casillas se vuelven agua en cada paso
+C 0xB57E sale por la puerta: b1B:A033, los creditos
+L 0xB586 huida_sigue  Sigue el paso
+L 0xB58C huida_fila  La fila
+L 0xB596 huida_mueve  Mueve y pinta
+L 0xB5B0 huida_reloj  Cada 60 cuadros, un segundo
+C 0xB5C3 60 segundos: no lo cuenta nadie
+L 0xB5D1 huida_reloj_mas  Otro segundo
+L 0xB5D8 huida_fin  7: han muerto
+L 0xB5DA hunde  A casillas al azar se vuelven agua
+L 0xB5DB hunde_otra  Una
+L 0xB5DC hunde_tira  Busca
+C 0xB604 la casilla 0 no: ya no es castillo
+L 0xB627 hay_alguien  Si hay alguno del grupo en X = A, Y = E
+L 0xB636 hay_alguien_otro  Uno
+L 0xB65E hay_alguien_y  La fila
+L 0xB67F hay_alguien_no_y  No
+L 0xB687 hay_alguien_no  Ninguno
+L 0xB688 hay_alguien_fin  Suelta la pila
+L 0xB68B tapa_vista  Tapa (62h) lo que queda detras de una casilla que no deja ver, en ocho direcciones desde el grupo
+C 0xB68D en la misma fila, a la derecha
+C 0xB6B7 y a la izquierda
+C 0xB6EB hacia abajo
+C 0xB6F6 y arriba
+C 0xB701 en diagonal, desde el centro
+C 0xB830 y desde la casilla de al lado
+L 0xB6B5 tapa_izquierda  La izquierda
+L 0xB6E9 tapa_arriba_abajo  Arriba y abajo
+L 0xB8B8 tapa_derecha_de  Desde la primera que tape, todo lo que quede a la derecha
+L 0xB8CC tapa_derecha_sigue  Esa deja ver
+L 0xB8D2 tapa_izquierda_de  Lo mismo a la izquierda
+L 0xB8D4 tapa_izquierda_otra  Otra
+L 0xB8F0 tapa_izquierda_sigue  Esa deja ver
+L 0xB8F6 tapa_diagonal  Lo mismo a saltos de DE, C casillas
+L 0xB8F9 tapa_diagonal_otra  Otra
+L 0xB902 tapa_diagonal_ya  Esta tapa
+L 0xB904 tapa_diagonal_pon  Las que quedan
+L 0xB909 tapa_recto  Hacia arriba o abajo, con las dos columnas de al lado
+L 0xB90C tapa_recto_otra  Otra
+L 0xB915 tapa_recto_ya  Esta tapa
+L 0xB927 tapa_recto_pon  Las que quedan
+L 0xB92C tapa_lado  La columna de al lado
+L 0xB935 tapa_lado_ya  Esta tapa
+L 0xB937 tapa_lado_pon  Las que quedan
+D 0xB93C 0xC000 hueco_3  Ceros hasta el final del banco

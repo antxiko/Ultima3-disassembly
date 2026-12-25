@@ -1,0 +1,3 @@
+B 0xA000 ===== BANCO 1D, en 0xA000: vacio =====
+D 0xA000 0xC000 hueco_1d  FFh: detras de la ROM que se usa (224 KB) hay 32 KB vacios. En otro volcado son ceros
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

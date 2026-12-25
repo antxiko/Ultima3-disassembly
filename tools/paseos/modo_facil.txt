@@ -1,0 +1,16 @@
+# Solo teclas, desde que se enciende el MSX. Cada apunte: los cuadros que
+# pasan desde el anterior y las teclas que quedan apretadas (U D L R, S = barra, G = GRAPH, - ninguna). La repite tools/jugador.py.
+723S 3- 68D 3- 3D 3- 3D 3- 5S 3- 5S 3- 8D 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3-
+3R 3- 6S 3- 4L 3- 3L 3- 3L 3- 3L 3- 3L 3- 6S 3- 4L 3- 3D 3- 3D 3- 3D 3-
+3D 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 6S 3- 37S 3- 116S 3- 33D 3-
+5S 3- 37D 3- 5S 3- 72G 3- 48S 3- 66R 3- 5S 3- 66G 3- 48S 3- 66R 3- 5S 3- 46D 3-
+3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 6S 3- 4L 3- 3L 3- 3L 3- 3L 3- 3L 3-
+6S 3- 4L 3- 3D 3- 3D 3- 3D 3- 3D 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3-
+3R 3- 6S 3- 56R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 6S 3- 4L 3- 3L 3-
+3L 3- 3L 3- 3L 3- 3L 3- 3L 3- 3D 3- 3D 3- 3R 3- 6S 3- 4L 3- 3D 3- 3D 3-
+3D 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 6S 3- 56D 3- 3D 3- 3D 3-
+3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 6S 3- 4L 3- 3L 3- 3L 3- 3L 3- 3L 3-
+3L 3- 3U 3- 3U 3- 3R 3- 6S 3- 4L 3- 3D 3- 3D 3- 3D 3- 3D 3- 3R 3- 3R 3-
+3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 6S 3- 59S 3- 4D 3- 3D 3- 3R 3- 3R 3- 3R 3-
+3R 3- 3R 3- 6S 3- 4L 3- 3L 3- 3L 3- 3L 3- 3L 3- 3D 3- 3D 3- 3D 3- 3R 3-
+3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 3R 3- 6S 3- 1756S 3- 161-

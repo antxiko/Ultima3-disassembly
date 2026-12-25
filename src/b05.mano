@@ -1,0 +1,9 @@
+B 0xA000 ===== BANCO 05, en 0xA000: mapas: Grey, castillo de Lord British, Yew, los templos y uno sin uso =====
+D 0xA000 0xA00A t_mapas_5  Donde empieza cada mapa
+F 0xA000 2
+D 0xA00A 0xA445 mapa_grey  Mapa de Grey: 64 x 64 casillas, por filas, en rachas
+D 0xA445 0xADCB mapa_lord_british  Mapa de el castillo de Lord British: 64 x 64 casillas, por filas, en rachas
+D 0xADCB 0xB764 mapa_castillo_viejo  Mapa de otro castillo, sin uso: 64 x 64 casillas, por filas, en rachas
+D 0xB764 0xBA5D mapa_yew  Mapa de Yew: 64 x 64 casillas, por filas, en rachas
+D 0xBA5D 0xBD56 mapa_templo_destreza  Mapa de el templo de la destreza (amor), el templo de la fe (luna), el templo de la magia (sol), el templo de la fuerza (muerte): 64 x 64 casillas, por filas, en rachas
+D 0xBD56 0xC000 sobras_mapas_5  Restos: rachas de otros mapas y codigo del banco 0 (5F06 a 5FFF, montado una vez para otro sitio). No lo lee nadie

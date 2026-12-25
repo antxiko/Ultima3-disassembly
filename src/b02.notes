@@ -1,0 +1,2185 @@
+B 0x8000 ===== BANCO 2: siempre en 0x8000. Retratos, menus del grupo, turnos, monstruos del mapa y calabozos en 3-D =====
+L 0x8000 plano_a_vram_sigue  Sigue 7FD5: la linea siguiente
+D 0x8007 0x801F t_retratos  Los once retratos: banco y numero
+L 0x801F carga_retratos  Al arrancar: los retratos de los oficios, a la VRAM
+C 0x8046 48 x 48 puntos a cuatro bits: 1.152 bytes
+C 0x8061 cinco por fila
+L 0x8026 carga_retratos_otro  Uno
+L 0x8049 carga_retratos_byte  En rachas
+L 0x80A4 carga_retratos_fin  Vuelve el banco
+L 0x80B1 retrato_a_vram  48 lineas de 24 bytes
+L 0x80BE retrato_linea  Una
+L 0x80E0 retrato_linea_pon  La copia
+L 0x8104 pon_retrato  Copia el retrato del oficio C a la pantalla
+L 0x8145 boton  El primer boton
+L 0x8149 boton_estado  El segundo boton, solo al apretarlo: ventana de estado
+L 0x815F boton_estado_no  Sigue apretado, o no lo esta
+L 0x8165 boton_no  El segundo boton: dejarlo
+D 0x816C 0x8175 t_rumbo_recto  Los rumbos en diagonal no valen
+L 0x8175 rumbo_recto  El rumbo del mando, sin diagonales
+L 0x8181 esta_muerto  Si HL esta muerto, lo dice
+L 0x819A esta_muerto_no  Vivo
+D 0x819C 0x81A2 t_quien  "だれが?" (quien?)
+D 0x81A2 0x81A7 t_a_quien  "だれに" (a quien)
+L 0x81A7 elige_uno  Menu para elegir a uno de los cuatro; C = 1, que este vivo. FFh, ninguno
+L 0x81D4 elige_uno_quien  Quien
+L 0x81D7 elige_uno_escribe  La pregunta y los nombres
+L 0x8217 elige_uno_nadie  Ninguno
+L 0x821A elige_uno_nombre  Su nombre sera F3h
+L 0x8231 di_y_espera  Dice el mensaje E y espera un boton
+L 0x8238 quien  Quien lo hace? A = 1, que este vivo
+L 0x8242 a_quien  A quien? A = 1, que este vivo
+L 0x824C elige_desde  Menu de E lineas en HL, con el cursor en la C
+L 0x8263 elige  Menu de E lineas en HL
+L 0x8269 suma_comida  Suma DE a la comida de HL, entre 0 y 9999
+L 0x827F suma_comida_tope  9999 como mucho
+L 0x828B suma_comida_pon  La deja
+L 0x8294 suma_dinero  Lo mismo con el dinero; deja la cifra para el mensaje
+L 0x82BA suma_dinero_tope  Hasta 9999
+L 0x82C6 suma_dinero_pon  Lo deja
+L 0x82CE suma_experiencia  Y con la experiencia
+L 0x82FC suma_experiencia_cifra  La cifra
+D 0x8303 0x8321 t_ordenes  Las ordenes del menu: banco y rutina de cada una
+L 0x8321 menu_ordenes  El menu de ordenes, y la que se elija
+C 0x8328 las nueve ordenes
+C 0x8333 dos bytes cada una
+C 0x833A la llama
+C 0x8345 8: hay pelea
+L 0x834E orden_hecha  Lo que ha dicho la orden
+L 0x8368 orden_mapa  Fuera de los calabozos
+C 0x8369 7: han muerto todos
+L 0x8374 orden_repinta  Si hay que volver a pintar el sitio
+L 0x8387 orden_colores  Los colores
+L 0x838F orden_suelta  Que suelte el boton
+L 0x8398 repinta  Vuelve a pintar el sitio; con A, encendiendolo poco a poco
+L 0x83AD pelea  La pelea, y la vuelta al mapa
+C 0x83B7 b18:A004
+C 0x83E2 siguen todos muertos
+L 0x83DC pelea_repinta  Repinta
+L 0x83E5 pelea_musica  Y la musica del sitio
+L 0x83FA usa_objeto_pelea  Usar un objeto en la pelea: la rutina 15 del banco 1A, llamada desde el 18
+L 0x8411 usa_objeto_vuelve  Vuelve el banco 18
+L 0x841C menu_en_paginas  El menu de ordenes, con sus dos paginas
+C 0x8468 la ultima linea, "その他": la otra pagina
+L 0x8423 menu_pagina_otra  Pinta la pagina
+L 0x842D menu_pagina_elige  Y elige
+L 0x8478 menu_pagina_suma  Ocho por pagina
+L 0x8480 menu_pagina_no  Ninguna
+L 0x8488 menu_pagina_cambia  Ha llegado al borde
+L 0x849B menu_pagina_misma  La misma
+L 0x849F menu_pinta  Pinta la pagina E
+L 0x84B2 menu_pinta_2  La segunda: comida, dinero, caballos y orden
+L 0x84BC menu_pinta_linea  Una linea
+L 0x84DA menu_pinta_regalo  Regalar, si se ha aprendido
+L 0x84FB menu_pinta_rezo  Rezar, si se ha aprendido
+L 0x851C menu_pinta_fin  Cuantas hay
+L 0x8520 nombres_grupo  Los cuatro nombres
+L 0x8524 nombres_grupo_uno  Uno
+D 0x8555 0x855F t_luz  La luz que hay en los ultimos diez pasos
+L 0x855F pasa_turno  Un turno: el tiempo parado, la luz, la comida, el veneno y la magia
+C 0x855F los pasos con el tiempo parado
+C 0x8571 la luz se gasta
+L 0x856A turno_luz  La luz
+L 0x858F turno_gente  Lo de los cuatro
+L 0x859B turno_mundo  En el mundo
+L 0x859C turno_cuenta  La cuenta de pasos
+D 0x85A8 0x85AA t_cada_veneno  Cada cuantos pasos quita vida el veneno: 1 en el mundo, 4 en los demas sitios (mascara)
+D 0x85AA 0x85AC t_cada_magia  Cada cuantos vuelve un punto de magia: 1 y 2
+D 0x85AC 0x85AE t_cada_hambre  Cada cuantos quita vida el hambre: 4 y 16
+D 0x85AE 0x85B0 t_cada_comida  Cada cuantos se come: 10 y 40
+L 0x85B0 turno  Mira que toca este paso, segun la cuenta A y si se esta en el mundo (E = 0)
+L 0x85D5 turno_hambre  El hambre
+L 0x85EE turno_veneno  El veneno
+L 0x8603 turno_magia  La magia
+L 0x8617 turno_aplica  A cada uno
+L 0x863B turno_uno  Lo que le toca al personaje HL
+C 0x8656 bit 0: come una racion y gana un punto de vida
+C 0x8670 bit 3: un punto de magia
+C 0x8686 bit 1: sin comida, cinco puntos de vida menos
+C 0x86A5 bit 2: enfermo
+C 0x86B4 el catarro se pega: uno de cada 32 pasos
+C 0x86F2 un punto de vida menos
+C 0x870A que casilla pisa
+L 0x8661 turno_uno_magia  La magia
+L 0x866F turno_uno_hambre  El hambre
+L 0x868F turno_uno_hambre_quita  Quita
+L 0x869E turno_uno_enfermo  Enfermo
+L 0x86D7 turno_uno_sonido  El sonido
+L 0x86EB turno_uno_veneno  El veneno
+L 0x86FB turno_uno_suelo  Lo que pisa
+L 0x8723 suelo_quema  La lava y los rayos: quitan 100 y 10.000 puntos de vida a quien no lleve la marca
+C 0x874B 0Ah: la lava
+C 0x8752 bit 1: la marca del fuego
+L 0x8762 suelo_rayos  1Ah: los rayos
+C 0x8766 bit 0: la marca de la fuerza
+L 0x877B quita_y_avisa  Quita DE de vida, y si muere lo dice
+L 0x878F dado  Un numero al azar de 0 a A
+C 0x8793 repite hasta que cae dentro
+L 0x879B clase_sitio  Que columna de las tablas de hechizos y objetos toca: 0 el mundo, 1 en barco, 2 pueblo, 3 castillo, 4 calabozo, 5 Ambrosia, 6 el castillo de Exodus
+L 0x87A5 clase_ambrosia  Ambrosia
+L 0x87B0 clase_calabozo  Los calabozos
+L 0x87B8 clase_castillo  Los castillos
+L 0x87C0 clase_pueblo  Los pueblos
+L 0x87C8 clase_mundo  El mundo
+L 0x87D5 clase_a_pie  A pie
+L 0x87D8 clase_pon  La devuelve
+L 0x87DA destello  La pantalla se pone blanca A veces
+L 0x87DE destello_otro  Otra
+L 0x8821 cuenta_no_cero  Cuantos de los E bytes de HL no son cero
+L 0x8823 cuenta_no_cero_otro  Otro
+L 0x882A cuenta_no_cero_sigue  Cero
+L 0x8830 cuenta_armas  Cuantas armas distintas lleva, desde la E
+L 0x8842 cuenta_armaduras  Y armaduras
+L 0x8854 cuenta_objetos  Y objetos
+D 0x885E 0x8867 t_dx_mira  Lo que suma a la X cada rumbo
+D 0x8867 0x8870 t_dy_mira  Y a la Y
+D 0x8870 0x8879 t_enfrente  El rumbo contrario
+L 0x8879 busca_delante  La ficha de quien hay delante, o detras de un mostrador; 0, nadie
+C 0x88B6 quien hay ahi
+C 0x88D0 el mostrador
+C 0x88E5 se vuelve hacia el grupo
+L 0x88E5 busca_delante_si  Lo hay
+L 0x88F7 busca_delante_no  Nadie
+L 0x88FB busca_en  La ficha de quien esta en X = A, Y = E
+L 0x8903 busca_en_otro  Otra
+L 0x8928 busca_en_nadie  Nadie
+L 0x892C enfada  Desde ahora todos persiguen al grupo, y salen guardias
+L 0x8939 vacia_vista  Deja libres las fichas de los que se ven
+C 0x895B cuantas: seis en el mundo, doce dentro
+L 0x8946 vacia_vista_dentro  Dentro
+L 0x8954 vacia_vista_castillo  En un castillo o pueblo, mas lentos
+L 0x8957 vacia_vista_pon  A cero
+L 0x8973 vacia_vista_12  Doce
+L 0x8976 vacia_vista_fin  FFh acaba la lista
+L 0x898E vacia_vista_sin_barco  Aqui no hay barco
+L 0x8994 trae_barco  La ficha del barco
+L 0x89A6 guarda_barco  Donde se queda
+L 0x89B3 carga_vista  Los que entran en lo que se ve, a una ficha libre
+L 0x89CC carga_vista_gente  La gente del lugar
+L 0x89CF carga_vista_otro  Otro
+L 0x89F8 carga_vista_sigue  El siguiente
+L 0x89FC se_ve  Si la casilla X = A, Y = E esta en la pantalla
+L 0x8A1C se_ve_mira  16 x 12
+L 0x8A2D se_ve_no  No
+L 0x8A2F mete_barco  Mete el barco, echando a otro si hace falta
+D 0x8A3E 0x8A5C t_como_se_mueve  Que juego de posturas lleva cada uno: 0, dos; 1, cuatro; 2, una
+L 0x8A5C mete_ficha  Mete a HL en una ficha libre: 1 si cabe
+C 0x8A72 bit 7: se queda quieto
+C 0x8A9A los monstruos persiguen siempre
+C 0x8AC8 ya esta dentro
+L 0x8A61 mete_ficha_busca  Busca una libre
+L 0x8AA1 mete_ficha_persigue  Persigue
+L 0x8AA6 mete_ficha_pasea  Pasea
+L 0x8AA7 mete_ficha_pon  La rellena
+C 0x8AE4 hacia donde mira
+C 0x8B0F sus colores
+C 0x8B18 y su dibujo
+L 0x8B17 mete_ficha_no  No cabe
+L 0x8B19 mueve_gente  Mueve a los que se ven; 1 si alguno choca con el grupo
+C 0x8B1F cada cuantos pasos
+L 0x8B2C mueve_gente_otro  Uno
+C 0x8B3B el tiempo esta parado
+C 0x8B57 2: ha chocado
+L 0x8B64 mueve_gente_sale  Si ha salido de la pantalla
+L 0x8B82 mueve_gente_sigue  El siguiente
+L 0x8B86 mueve_gente_fin  Hecho
+L 0x8B8A apunta_enemigo  Contra quien es la pelea, y donde esta
+L 0x8BA9 pinta_gente  Los que se ven, en la pantalla
+C 0x8BEF tapado
+C 0x8BFA detras del recuadro de las lunas
+L 0x8BAC pinta_gente_otro  Uno
+L 0x8C07 pinta_gente_tapa  Fuera
+L 0x8C16 pinta_gente_pon  En su sitio
+L 0x8C76 pinta_gente_sigue  El siguiente
+L 0x8C7A mueve_uno  Un paso de HL: tres de cada cuatro sigue recto
+L 0x8C9A mueve_uno_da  Da el paso
+D 0x8CAA 0x8CB3 t_dx_gente  Lo que suma a la X cada rumbo
+D 0x8CB3 0x8CBC t_dy_gente  Y a la Y
+L 0x8CBC paso_gente  Intenta moverlo hacia E: 1 no puede, 2 choca con el grupo
+L 0x8D20 paso_gente_borde  El mapa no da la vuelta
+L 0x8D2A paso_gente_grupo  Choca con el grupo?
+L 0x8D40 paso_gente_suelo  Que hay delante
+C 0x8D5B los del agua no salen de ella
+L 0x8D66 paso_gente_tierra  Y los de tierra no entran
+L 0x8D6F paso_gente_otro  Ni donde hay otro
+L 0x8D82 paso_gente_pon  Se mueve
+L 0x8D94 es_del_grupo  Si alguno del grupo esta en X = A, Y = E
+L 0x8D9C es_del_grupo_otro  Uno
+L 0x8DD4 es_del_grupo_no  Ninguno
+D 0x8DD6 0x8DF6 t_postura_gente  Que dibujo toca por juego de posturas y rumbo
+L 0x8DF6 vuelve_hacia  Lo pone mirando a E
+L 0x8E28 quita_de_vista  Se ha salido: suelta su ficha
+L 0x8E47 borra_ficha  Lo borra del todo
+L 0x8E56 siembra  Reparte monstruos por el mapa: 24 en el mundo, 32 guardias si les han descubierto
+L 0x8E69 siembra_24  24
+L 0x8E6C siembra_otro  Uno
+C 0x8E7A 0Eh: un guardia
+L 0x8E7F siembra_monstruo  El que toque por el nivel
+L 0x8E82 siembra_pon  Lo pone
+L 0x8E9B siembra_fin  FFh acaba la lista
+L 0x8EA1 siembra_sitio  Le busca sitio al azar
+L 0x8EA2 siembra_tira  Prueba
+L 0x8ECB siembra_agua  Los del mar, en el agua
+L 0x8ED6 siembra_tierra  Los de tierra, donde se pueda andar
+L 0x8EDF siembra_vale  Ahi se queda
+D 0x8EF1 0x8F21 t_monstruos_nivel  Que monstruos salen en el mundo, por nivel (de dos en dos): un numero de 1 a 13 cae en el primero que no sea menor
+F 0x8EF1 8
+L 0x8F21 elige_monstruo  Que monstruo sale: por el nivel, o por el piso en un calabozo
+L 0x8F2D elige_por_nivel  Por el nivel
+L 0x8F4E elige_por_nivel_otro  El primero que no sea menor
+L 0x8F68 elige_por_nivel_fin  Desde el 15h
+D 0x8F70 0x8FA0 t_monstruos_piso  Lo mismo por piso del calabozo, con un numero de 1 a 10
+F 0x8F70 6
+L 0x8FA0 elige_por_piso  Por el piso
+L 0x8FBF elige_por_piso_otro  El primero que no sea menor
+L 0x8FD9 elige_por_piso_fin  Desde el 15h
+L 0x8FE1 nivel_mayor  El nivel mas alto de los cuatro, hasta 11
+L 0x8FE4 nivel_mayor_otro  Otro
+L 0x9001 nivel_mayor_sigue  No es mayor
+L 0x9006 nivel_mayor_tope  Hasta 11
+L 0x900E nivel_mayor_fin  Ese
+L 0x9010 rumbo_gente  Hacia donde quiere ir HL: al azar, o hacia el grupo si le persigue
+L 0x9022 rumbo_persigue  Hacia el grupo
+C 0x904F si no le queda distancia a los lados, arriba o abajo
+L 0x906E rumbo_arriba  Arriba
+L 0x9074 rumbo_lados  A los lados
+L 0x9082 rumbo_izquierda  A la izquierda
+L 0x9085 rumbo_gente_fin  Ese
+L 0x9087 entra_calabozo  Entra: piso 1, en X = 1, Y = 1, mirando al este
+C 0x90A3 el blanco
+L 0x90AA pinta_calabozo  La vista del calabozo y su rotulo
+D 0x90D0 0x90D9 t_gira_derecha  El rumbo que queda al girar a la derecha
+D 0x90D9 0x90E2 t_gira_izquierda  Y a la izquierda
+L 0x90E2 calabozo  El bucle de un calabozo
+L 0x910B calabozo_repinta  Pinta los numeros y la vista
+L 0x9128 calabozo_vuelta  Una vuelta: botones y mando
+C 0x912C b19:B6EB, que no hace nada
+C 0x913C el menu
+L 0x914C calabozo_sigue  Los numeros
+L 0x9152 calabozo_mando  El mando
+C 0x915C adelante
+C 0x9165 atras
+C 0x9175 gira a la derecha
+C 0x918E gira a la izquierda
+L 0x916B calabozo_atras  Atras
+L 0x917B calabozo_derecha  A la derecha
+L 0x9194 calabozo_izquierda  A la izquierda
+L 0x91AA calabozo_paso  Un paso
+L 0x91BF calabozo_paso_si  Ha podido
+L 0x91C5 calabozo_paso_no  Hay pared
+L 0x91C8 calabozo_pinta  Lo que se ve ahora
+C 0x9200 en el suelo vacio, uno de cada 64 pasos hay pelea
+L 0x9213 calabozo_turno  Si se ha movido, pasa un turno
+L 0x9227 calabozo_turno_ya  Pasa
+L 0x922A calabozo_muertos  Los muertos, al final de la fila
+L 0x9237 calabozo_quedan  Si queda alguno
+L 0x9241 calabozo_espera  Espera 20 cuadros, o a que suelte
+L 0x9245 calabozo_espera_mas  Mas
+L 0x925E pelea_calabozo  Una pelea con lo que toque
+L 0x9268 vuelve_vista  Borra la pagina de los mensajes y ensena la vista
+L 0x9277 vista_y_rotulo  La vista a la otra pagina, con el rotulo y los numeros
+D 0x928C 0x9295 t_adelante_x  Adelante, en X, por rumbo
+D 0x9295 0x929E t_adelante_y  Adelante, en Y
+D 0x929E 0x92A7 t_izquierda_x  A la izquierda, en X
+D 0x92A7 0x92B0 t_izquierda_y  A la izquierda, en Y
+L 0x92B0 mira_a  Prepara los pasos adelante y a la izquierda del rumbo A
+D 0x92DE 0x92EC t_rotulo  "LEVEL" y "ほうこう" (direccion)
+D 0x92EC 0x92FE t_puntos  N, E, S y W, por rumbo
+L 0x92FE rotulo_calabozo  El rotulo: piso y hacia donde se mira
+L 0x933D paso_calabozo  Un paso adelante (A = 0) o atras: 1 si no hay pared
+L 0x935F paso_adelante  Adelante
+L 0x937D paso_calabozo_si  Se mueve
+L 0x938C casilla_que_hace  Pinta la casilla en que se esta y lo que pasa en ella
+C 0x9394 7: una fuente
+C 0x93A0 6: una marca
+L 0x93A5 que_hace_marca  Una marca
+L 0x93AF que_hace_tiempo  El Rey del Tiempo: calabozo 1Ah, piso 8, X = 1, Y = 1
+L 0x93D2 que_hace_vista  La vista normal
+C 0x93DF a oscuras
+C 0x93F3 lo de los lados, del fondo hacia aqui
+C 0x9411 las escaleras y los cofres
+C 0x941C a la pantalla
+C 0x9429 si se acaba de llegar
+L 0x942E que_hace_lee  C: tambien
+L 0x9431 que_hace_ya  Lo que pasa
+C 0x943B 8: un letrero
+C 0x9446 9: el viento
+C 0x9451 0Ah: los gremlins
+C 0x945C 0Ch: una trampa
+L 0x9441 que_hace_viento  El viento
+L 0x944C que_hace_gremlins  Los gremlins
+L 0x9457 que_hace_trampa  La trampa
+L 0x9465 que_hace_fin  Vuelve la vista
+L 0x9469 saca_vista  Las 16 x 16 letras de la vista, a la pantalla
+L 0x946D saca_vista_fila  Una fila
+D 0x948E 0x949A t_fuentes  Las cuatro fuentes: mensaje y rutina de b01
+F 0x948E 3
+L 0x949A fuente  Una fuente: quien bebe, y que le pasa
+L 0x94FD fuente_fin  Vuelve la vista
+D 0x9501 0x950D t_marcas_calabozo  Las cuatro marcas: letra del dibujo, mensaje y su bit
+F 0x9501 3
+L 0x950D marca_calabozo  Una marca: quien pone el brazo, 50 puntos de vida menos y su bit
+C 0x9537 el dibujo de esa marca
+C 0x95A4 la tiene, si no se muere
+L 0x95A8 marca_fin  Vuelve la vista
+L 0x95AC rey_del_tiempo  El Rey del Tiempo dice el orden de las tablillas
+L 0x95D5 paleta_vista  La paleta de la vista, con toda la luz
+L 0x95E2 viento  El viento apaga la luz
+L 0x95F1 gremlins  Los gremlins le roban 100 raciones a uno, y se van
+L 0x9619 pinta_escaleras  Las escaleras y los cofres que se ven
+C 0x961E lo que hay aqui
+C 0x962A pared
+C 0x9638 un cofre
+C 0x9642 3, 4 y 5: escaleras
+C 0x9686 y una casilla mas alla
+L 0x9633 escaleras_cofre  Un cofre
+L 0x963B escaleras_aqui  Aqui
+L 0x9669 escaleras_no_1  No tapa
+L 0x966A escaleras_sube  La que sube
+L 0x966D escaleras_baja  La que baja
+L 0x968B escaleras_no_2  No tapa
+L 0x968C escaleras_baja_pon  La pinta
+L 0x9692 escaleras_1  Una casilla mas alla
+L 0x96D4 escaleras_no_3  No tapa
+L 0x96D5 escaleras_1_sube  La que sube
+L 0x96D8 escaleras_1_baja  La que baja
+L 0x96F6 escaleras_no_4  No tapa
+L 0x96F7 escaleras_1_baja_pon  La pinta
+L 0x96FD escaleras_1_pared  Pared
+L 0x9701 escaleras_2  Dos casillas mas alla
+L 0x9727 escaleras_2_baja  La que baja
+L 0x972F pinta_frente  Lo de enfrente: a una casilla, a dos y a tres
+C 0x9743 1: una puerta
+L 0x974A frente_pared  Pared
+L 0x9753 frente_2  A dos casillas, con los lados
+L 0x9786 frente_2_pared  Pared
+L 0x978F frente_3  A tres
+L 0x97A1 lado_izq_2  El lado izquierdo, a dos casillas
+L 0x97BC lado_izq_2_pared  Pared
+L 0x97C5 lado_izq_2_hueco  Hueco: lo que se ve detras
+L 0x97DF lado_izq_2_fondo  Mas al fondo
+L 0x97F2 lado_der_2  El derecho, a dos casillas
+L 0x981A lado_der_2_pared  Pared
+L 0x9823 lado_der_2_hueco  Hueco
+L 0x9848 lado_der_2_fondo  Mas al fondo
+L 0x9861 lado_izq_3  El izquierdo, a tres
+L 0x987C lado_izq_3_pared  Pared
+L 0x9885 lado_izq_3_hueco  Hueco
+L 0x9898 lado_der_3  El derecho, a tres
+L 0x98B6 lado_der_3_pared  Pared
+L 0x98BF lado_der_3_hueco  Hueco
+L 0x98D8 lado_izq_1  El izquierdo, a una
+L 0x98F3 lado_izq_1_pared  Pared
+L 0x98FC lado_izq_1_hueco  Hueco
+L 0x9917 lado_izq_1_fondo  Mas alla
+L 0x9931 lado_izq_1_lejos  Y al fondo
+L 0x9945 lado_der_1  El derecho, a una
+L 0x996D lado_der_1_pared  Pared
+L 0x9976 lado_der_1_hueco  Hueco
+L 0x999D lado_der_1_fondo  Mas alla
+L 0x99C4 lado_der_1_lejos  Y al fondo
+D 0x99E3 0x99FB t_ladrillo_12  Dos filas de ladrillo, de doce letras
+L 0x99FB dib_pared_1  Pared de frente, pegada: 12 x 12 letras
+L 0x9A03 dib_pared_1_fila  Dos filas
+D 0x9A2F 0x9A47 t_puerta_12  Las mismas con el hueco de la puerta
+L 0x9A47 dib_puerta_1  Puerta de frente, pegada
+L 0x9A67 dib_puerta_1_fila  Dos filas
+D 0x9A98 0x9AA4 t_ladrillo_6  Ladrillo de seis letras
+L 0x9AA4 dib_pared_2  Pared de frente, a dos casillas: 6 x 6
+L 0x9AAC dib_pared_2_fila  Dos filas
+D 0x9AD8 0x9AE4 t_puerta_6  Con el hueco de la puerta
+L 0x9AE4 dib_puerta_2  Puerta de frente, a dos casillas
+L 0x9AEC dib_puerta_2_fila  Dos filas
+L 0x9B29 dib_borde_1  El canto de la pared de al lado (A, que lado)
+L 0x9B33 dib_borde_1_izq  El izquierdo
+L 0x9B36 dib_borde_1_pon  Seis veces
+L 0x9B38 dib_borde_1_fila  Dos filas
+L 0x9B53 dib_borde_2  Lo mismo a dos casillas
+L 0x9B5D dib_borde_2_izq  El izquierdo
+L 0x9B60 dib_borde_2_pon  Tres veces
+L 0x9B62 dib_borde_2_fila  Dos filas
+L 0x9B7D dib_lado_der_1  Pared derecha, a una casilla
+L 0x9B82 dib_lado_der_1_fila  Dos filas
+L 0x9BBB dib_lado_izq_1  Pared izquierda, a una casilla
+L 0x9BC0 dib_lado_izq_1_fila  Dos filas
+L 0x9BF9 dib_puerta_der_1  Puerta a la derecha
+L 0x9BFE dib_puerta_der_1_fila  Dos filas
+L 0x9C37 dib_puerta_izq_1  Puerta a la izquierda
+L 0x9C3C dib_puerta_izq_1_fila  Dos filas
+L 0x9C75 dib_hueco_izq_1  El pasillo de la izquierda
+L 0x9C7A dib_hueco_izq_1_fila  Dos filas
+L 0x9CA9 dib_hueco_der_1  El de la derecha
+L 0x9CAE dib_hueco_der_1_fila  Dos filas
+L 0x9CDD dib_lado_izq_2  Pared izquierda, a dos casillas
+L 0x9CE2 dib_lado_izq_2_fila  Tres filas
+L 0x9D50 dib_lado_der_2  Pared derecha, a dos casillas
+L 0x9D55 dib_lado_der_2_fila  Tres filas
+L 0x9DC3 dib_puerta_izq_2  Puerta a la izquierda, a dos casillas
+L 0x9DC8 dib_puerta_izq_2_fila  Dos filas
+L 0x9E2C dib_puerta_der_2  Puerta a la derecha, a dos casillas
+L 0x9E31 dib_puerta_der_2_fila  Dos filas
+L 0x9E95 dib_hueco_izq_2  Pasillo a la izquierda, a dos casillas
+L 0x9E9A dib_hueco_izq_2_fila  Dos filas
+L 0x9EBD dib_hueco_der_2  Pasillo a la derecha
+L 0x9EC2 dib_hueco_der_2_fila  Dos filas
+L 0x9EE5 dib_fondo_izq_2  Lo que se ve al fondo por la izquierda
+L 0x9F26 dib_fondo_der_2  Y por la derecha
+L 0x9F67 dib_lado_izq_3  Pared izquierda, a tres casillas
+L 0x9F9A dib_lado_der_3  Pared derecha, a tres
+L 0x9FCD dib_puerta_izq_3  Puerta a la izquierda, a tres
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x8020 0xEA85 el retrato
+C 0x8023 tabla t_retratos
+C 0x8026 es FFh, el final?
+C 0x8027 era FFh?
+C 0x8028 carga_retratos_fin: Vuelve el banco
+C 0x8032 el indice, en 16 bits
+C 0x8034 x2: dos bytes por entrada
+C 0x8039 la palabra a la que apunta
+C 0x803c en HL
+C 0x803d b01 abre_rachas: Empieza a leer rachas en HL
+C 0x8040 0xC100 el mapa: 64 x 64, por columnas
+C 0x8043 0xEA86 destino
+C 0x804a b01 byte_racha: El byte siguiente
+C 0x804d 0xEA86 destino
+C 0x8052 0xEA86 destino
+C 0x8059 carga_retratos_byte: En rachas
+C 0x805c 0xEA85 el retrato
+C 0x8064 b01 divide_8: A entre B
+C 0x8068 x2
+C 0x8069 x4
+C 0x806a x8
+C 0x8072 0xEA85 el retrato
+C 0x8077 0xEA85 el retrato
+C 0x807a b01 divide_8: A entre B
+C 0x807e el indice, en 16 bits
+C 0x8080 x2
+C 0x8081 x4
+C 0x8082 x8
+C 0x8083 x16
+C 0x8084 BC = HL
+C 0x8086 x2: dos bytes por entrada
+C 0x8088 x2
+C 0x8089 x4
+C 0x808a x8
+C 0x808b x16
+C 0x808c x32
+C 0x808d x64
+C 0x808e x2: dos bytes por entrada
+C 0x8091 0xC100 el mapa: 64 x 64, por columnas
+C 0x8094 retrato_a_vram: 48 lineas de 24 bytes
+C 0x809a 0xEA85 el retrato
+C 0x809e 0xEA85 el retrato
+C 0x80a1 carga_retratos_otro: Uno
+C 0x80a4 0xE2B6 banco puesto en 0xA000
+C 0x80ad vdp_registro: A al registro E del VDP
+C 0x80b1 0xEA88 destino en la VRAM
+C 0x80b9 vdp_registro: A al registro E del VDP
+C 0x80c1 0xEA8A origen
+C 0x80c4 0xEA88 destino en la VRAM
+C 0x80c7 0xEA8C la linea
+C 0x80cd retrato_linea_pon: La copia
+C 0x80d5 vdp_registro: A al registro E del VDP
+C 0x80de HL = BC
+C 0x80e0 DE = HL
+C 0x80e3 0xEA8A origen
+C 0x80e8 0xEA8A origen
+C 0x80eb a_vram_corto: C bytes de HL a la VRAM en DE
+C 0x80ee 0xEA8C la linea
+C 0x80f7 0xEA88 destino en la VRAM
+C 0x80fa 0xEA8A origen
+C 0x8101 retrato_linea: Una
+C 0x8104 0xEA8D la X
+C 0x810a 0xEA8F el oficio
+C 0x810d 0xEA8E la Y
+C 0x8111 b01 divide_8: A entre B
+C 0x8115 el indice, en 16 bits
+C 0x8117 x2
+C 0x8118 x4
+C 0x8119 x8
+C 0x811a x16
+C 0x811b BC = HL
+C 0x811d x2: dos bytes por entrada
+C 0x8123 0xEA8F el oficio
+C 0x8128 b01 divide_8: A entre B
+C 0x812c x2
+C 0x812d x4
+C 0x812e x8
+C 0x8134 el indice, en 16 bits
+C 0x8136 0xEA8E la Y
+C 0x813a 0xEA8D la X
+C 0x8141 copia_retrato: El VDP copia
+C 0x8145 boton_1: El primer boton
+C 0x8149 boton_2: El segundo boton de cualquiera
+C 0x814d es cero?
+C 0x814f boton_estado_no: Sigue apretado, o no lo esta
+C 0x8152 0xE2BE el boton 2 sigue apretado
+C 0x8155 es cero?
+C 0x8156 boton_estado_no: Sigue apretado, o no lo esta
+C 0x815b 0xE2BE el boton 2 sigue apretado
+C 0x8160 0xE2BE el boton 2 sigue apretado
+C 0x8163 devuelve 0
+C 0x8165 boton_2: El segundo boton de cualquiera
+C 0x8168 0xE2BE el boton 2 sigue apretado
+C 0x8175 rumbo: El rumbo
+C 0x8179 el indice, en 16 bits
+C 0x817b tabla t_rumbo_recto
+C 0x817e la entrada que toca
+C 0x817f lo que pone la tabla
+C 0x818a esta_muerto_no: Vivo
+C 0x818d 0xE91A a que nombre apunta F3h
+C 0x8194 di_y_espera: Dice el mensaje E y espera un boton
+C 0x8197 devuelve 1
+C 0x819a devuelve 0
+C 0x81a8 0xEA92 quien o a quien
+C 0x81ae 0xEA90 sitio de la ventana
+C 0x81b3 ventana: Dibuja una ventana
+C 0x81b9 0xEA90 sitio de la ventana
+C 0x81c5 0xEA92 quien o a quien
+C 0x81c9 es cero?
+C 0x81cb elige_uno_quien: Quien
+C 0x81ce tabla t_a_quien
+C 0x81d1 elige_uno_escribe: La pregunta y los nombres
+C 0x81d4 tabla t_quien
+C 0x81d8 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0x81e5 nombres_grupo: Los cuatro nombres
+C 0x81ed 4 opciones
+C 0x81ef elige: Menu de E lineas en HL
+C 0x81f2 0xEA93 el elegido
+C 0x81f6 FFh: no hay, o se acaba
+C 0x81f8 elige_uno_nadie: Ninguno
+C 0x81fb es cero?
+C 0x81fd elige_uno_nombre: Su nombre sera F3h
+C 0x8201 el indice, en 16 bits
+C 0x8205 x2
+C 0x8206 x4
+C 0x8207 x8
+C 0x8208 x16
+C 0x8209 x32
+C 0x820a x64
+C 0x820b x65: la ficha de un personaje
+C 0x820c 0xE12A personaje 1
+C 0x820f el que toca
+C 0x8210 esta_muerto: Si HL esta muerto, lo dice
+C 0x8213 que ha dicho?
+C 0x8214 elige_uno_nombre: Su nombre sera F3h
+C 0x821a 0xEA93 el elegido
+C 0x821e el indice, en 16 bits
+C 0x8222 x2
+C 0x8223 x4
+C 0x8224 x8
+C 0x8225 x16
+C 0x8226 x32
+C 0x8227 x64
+C 0x8228 x65: la ficha de un personaje
+C 0x8229 0xE12A personaje 1
+C 0x822c el que toca
+C 0x822d 0xE91A a que nombre apunta F3h
+C 0x8231 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0x8234 espera_boton: Espera a que se suelte todo y se apriete un boton o el mando
+C 0x823e elige_uno: Menu para elegir a uno de los cuatro
+C 0x8248 elige_uno: Menu para elegir a uno de los cuatro
+C 0x825b b01 menu: Un menu con cursor
+C 0x825e suelta lo que se le ha pasado por la pila
+C 0x8265 elige_desde: Menu de E lineas en HL, con el cursor en la C
+C 0x826a ficha +0x2E: comida
+C 0x826d donde esta ese dato
+C 0x826e comida
+C 0x8271 en HL
+C 0x8274 es cero?
+C 0x8276 suma_comida_tope: 9999 como mucho
+C 0x827c suma_comida_pon: La deja
+C 0x827f compara la pareja con un numero
+C 0x8280 0x10, la parte baja
+C 0x8283 y la alta, 0x27
+C 0x8285 suma_comida_pon: La deja
+C 0x828c ficha +0x2E: comida
+C 0x828f donde esta ese dato
+C 0x8290 pone: comida
+C 0x8294 0xEA94 la ficha
+C 0x8297 HL = DE
+C 0x829c b01 cifra_mensaje: Deja el numero HL como texto E de los mensajes
+C 0x829f 0xEA94 la ficha
+C 0x82a2 BC = HL
+C 0x82a4 ficha +0x33: dinero
+C 0x82a7 donde esta ese dato
+C 0x82a8 dinero
+C 0x82ab en HL
+C 0x82af es cero?
+C 0x82b1 suma_dinero_tope: Hasta 9999
+C 0x82b7 suma_dinero_pon: Lo deja
+C 0x82ba compara la pareja con un numero
+C 0x82bb 0x10, la parte baja
+C 0x82be y la alta, 0x27
+C 0x82c0 suma_dinero_pon: Lo deja
+C 0x82c6 ficha +0x33: dinero
+C 0x82c9 donde esta ese dato
+C 0x82ca pone: dinero
+C 0x82d0 ficha +0x3C: experiencia
+C 0x82d3 donde esta ese dato
+C 0x82d4 guarda DE, por HL
+C 0x82d5 0xEA96 lo que gana
+C 0x82d9 la palabra, en DE
+C 0x82dd dos cambios que se anulan: cosa del compilador
+C 0x82df 0xEA96 lo que gana
+C 0x82ea compara la pareja con un numero
+C 0x82eb 0x10, la parte baja
+C 0x82ee y la alta, 0x27
+C 0x82f0 suma_experiencia_cifra: La cifra
+C 0x82f3 ficha +0x3C: experiencia
+C 0x82f6 donde esta ese dato
+C 0x82f7 pone: experiencia
+C 0x82ff b01 cifra_mensaje: Deja el numero HL como texto E de los mensajes
+C 0x8322 0xE935 hay que volver a pintar el sitio
+C 0x8325 a_pagina_2: Copia lo que se ve a la pagina 2, letra a letra, para escribir encima
+C 0x832f menu_en_paginas: El menu de ordenes, con sus dos paginas
+C 0x8335 x2: dos bytes por entrada
+C 0x8336 tabla t_ordenes
+C 0x8339 la entrada que toca
+C 0x8342 llama_banco: Llama a la rutina E de la tabla del banco A, que pone en 0xA000. BC le
+C 0x8347 orden_hecha: Lo que ha dicho la orden
+C 0x834a pelea: La pelea, y la vuelta al mapa
+C 0x834f 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x8352 compara con 3
+C 0x8354 orden_mapa: Fuera de los calabozos
+C 0x8357 pagina_2: La de los mensajes
+C 0x8362 llena_vram: DE bytes de la VRAM desde HL con C
+C 0x8365 pagina_0: La de jugar
+C 0x836b orden_repinta: Si hay que volver a pintar el sitio
+C 0x836e pagina_0: La de jugar
+C 0x8375 0xE935 hay que volver a pintar el sitio
+C 0x8378 es cero?
+C 0x8379 orden_colores: Los colores
+C 0x837c 0xE935 hay que volver a pintar el sitio
+C 0x8380 repinta: Vuelve a pintar el sitio
+C 0x8384 0xE935 hay que volver a pintar el sitio
+C 0x8387 pagina_0: La de jugar
+C 0x838c b01 pon_colores: De golpe
+C 0x838f boton: El primer boton
+C 0x8392 que ha dicho?
+C 0x8393 orden_suelta: Que suelte el boton
+C 0x839a vuelve_mapa: Vuelve a pintar el sitio donde se esta
+C 0x83a1 b01 pon_colores: De golpe
+C 0x83a4 pagina_0: La de jugar
+C 0x83a9 b01 enciende: Los colores, poco a poco
+C 0x83ad pagina_0: La de jugar
+C 0x83bb b01 coloca_grupo: Pone a los cuatro en el sitio del grupo, y cuenta los vivos
+C 0x83be musica 13: silencio
+C 0x83c0 0xC000 musica que se pide
+C 0x83c3 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x83c6 compara con 3
+C 0x83c8 pelea_repinta: Repinta
+C 0x83cb pagina_2: La de los mensajes
+C 0x83d6 llena_vram: DE bytes de la VRAM desde HL con C
+C 0x83d9 pagina_0: La de jugar
+C 0x83df pelea_musica: Y la musica del sitio
+C 0x83e7 repinta: Vuelve a pintar el sitio
+C 0x83ec b01 pon_colores: De golpe
+C 0x83ef 0xE113 lugar
+C 0x83f2 b01 musica_de: La musica del lugar A
+C 0x83f5 0xC000 musica que se pide
+C 0x83fc 0xE2B6 banco puesto en 0xA000
+C 0x8402 0xEA98 quien lo usa
+C 0x840d 0xEA98 quien lo usa
+C 0x8414 0xE2B6 banco puesto en 0xA000
+C 0x841c 0xEA9A sitio del menu
+C 0x8420 0xEA9D la pagina
+C 0x8424 0xEA9A sitio del menu
+C 0x8427 menu_pinta: Pinta la pagina E
+C 0x8441 0xEA9A sitio del menu
+C 0x8448 0xEA9C las lineas
+C 0x844b b01 menu: Un menu con cursor
+C 0x844e suelta lo que se le ha pasado por la pila
+C 0x8457 0xEA9C las lineas
+C 0x845d menu_pagina_no: Ninguna
+C 0x8460 0xEA9D la pagina
+C 0x8463 es cero?
+C 0x8464 menu_pagina_suma: Ocho por pagina
+C 0x846a menu_pagina_suma: Ocho por pagina
+C 0x846d 0xE10C ordenes aprendidas: bit 0 regalar, bit 1 rezar
+C 0x8470 compara con 2
+C 0x8472 menu_pagina_suma: Ocho por pagina
+C 0x8478 0xEA9D la pagina
+C 0x847b x2
+C 0x847c x4
+C 0x847d x8
+C 0x8481 era FFh?
+C 0x8482 menu_pagina_cambia: Ha llegado al borde
+C 0x848b 0xEA9D la pagina
+C 0x848f menu_pagina_misma: La misma
+C 0x8495 0xEA9D la pagina
+C 0x8498 menu_pagina_otra: Pinta la pagina
+C 0x849c menu_pagina_elige: Y elige
+C 0x849f 0xEA9E sitio del menu
+C 0x84a2 es cero?
+C 0x84a4 menu_pinta_2: La segunda
+C 0x84ac di_en: Lo mismo en la ventana que digan HL y DE
+C 0x84b5 ventana: Dibuja una ventana
+C 0x84b9 0xEAA0 las lineas
+C 0x84bc compara con 4
+C 0x84be menu_pinta_regalo: Regalar, si se ha aprendido
+C 0x84c5 el indice, en 16 bits
+C 0x84c7 trae DE, por HL
+C 0x84c8 0xEA9E sitio del menu
+C 0x84cf escribe_linea: Solo la linea C del mensaje E
+C 0x84d4 0xEAA0 las lineas
+C 0x84d7 menu_pinta_linea: Una linea
+C 0x84da 0xE10C ordenes aprendidas: bit 0 regalar, bit 1 rezar
+C 0x84df menu_pinta_rezo: Rezar, si se ha aprendido
+C 0x84e2 0xEAA0 las lineas
+C 0x84e6 0xEAA0 las lineas
+C 0x84ec el indice, en 16 bits
+C 0x84ee trae DE, por HL
+C 0x84ef 0xEA9E sitio del menu
+C 0x84f8 escribe_linea: Solo la linea C del mensaje E
+C 0x84fb 0xE10C ordenes aprendidas: bit 0 regalar, bit 1 rezar
+C 0x8500 menu_pinta_fin: Cuantas hay
+C 0x8503 0xEAA0 las lineas
+C 0x8507 0xEAA0 las lineas
+C 0x850d el indice, en 16 bits
+C 0x850f trae DE, por HL
+C 0x8510 0xEA9E sitio del menu
+C 0x8519 escribe_linea: Solo la linea C del mensaje E
+C 0x851c 0xEAA0 las lineas
+C 0x8520 0xEAA1 la fila
+C 0x852c el indice, en 16 bits
+C 0x8530 x2
+C 0x8531 x4
+C 0x8532 x8
+C 0x8533 x16
+C 0x8534 x32
+C 0x8535 x64
+C 0x8536 x65: la ficha de un personaje
+C 0x8537 0xE12A personaje 1
+C 0x853a el que toca
+C 0x853d 0xEAA1 la fila
+C 0x8543 0xEAA2 la columna
+C 0x8546 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0x854c 0xEAA2 la columna
+C 0x8552 nombres_grupo_uno: Uno
+C 0x8562 es cero?
+C 0x8563 turno_luz: La luz
+C 0x8566 0xE272 pasos que quedan con el tiempo parado
+C 0x856a 0xE7EC pasos que queda de luz
+C 0x856d es cero?
+C 0x856e turno_gente: Lo de los cuatro
+C 0x8574 es cero?
+C 0x8575 turno_gente: Lo de los cuatro
+C 0x8578 0xE7EC pasos que queda de luz
+C 0x857c 0xE7EC pasos que queda de luz
+C 0x857f compara con 10
+C 0x8581 turno_gente: Lo de los cuatro
+C 0x8585 el indice, en 16 bits
+C 0x8587 tabla t_luz
+C 0x858a la entrada que toca
+C 0x858b lo que pone la tabla
+C 0x858c b01 luz: Los colores de la vista con A de luz
+C 0x858f 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x8592 es cero?
+C 0x8593 turno_mundo: En el mundo
+C 0x8598 turno_cuenta: La cuenta de pasos
+C 0x859d 0xE937 cuenta de pasos
+C 0x85a1 0xE937 cuenta de pasos
+C 0x85a4 turno: Mira que toca este paso, segun la cuenta A y si se esta en el mundo
+C 0x85b1 0xEAA3 la cuenta de pasos
+C 0x85b5 0xEAA4 lo que toca, un bit cada cosa
+C 0x85bc tabla t_cada_comida
+C 0x85bf la entrada que toca
+C 0x85c1 0xEAA3 la cuenta de pasos
+C 0x85c4 0xEAA3 la cuenta de pasos
+C 0x85c7 b01 divide_8: A entre B
+C 0x85cb es cero?
+C 0x85cd turno_hambre: El hambre
+C 0x85d2 0xEAA4 lo que toca, un bit cada cosa
+C 0x85d9 tabla t_cada_hambre
+C 0x85dc la entrada que toca
+C 0x85dd 0xEAA3 la cuenta de pasos
+C 0x85e3 turno_veneno: El veneno
+C 0x85e6 0xEAA4 lo que toca, un bit cada cosa
+C 0x85eb 0xEAA4 lo que toca, un bit cada cosa
+C 0x85f2 tabla t_cada_veneno
+C 0x85f5 la entrada que toca
+C 0x85f8 turno_magia: La magia
+C 0x85fb 0xEAA4 lo que toca, un bit cada cosa
+C 0x8600 0xEAA4 lo que toca, un bit cada cosa
+C 0x8606 tabla t_cada_magia
+C 0x8609 la entrada que toca
+C 0x860c turno_aplica: A cada uno
+C 0x860f 0xEAA4 lo que toca, un bit cada cosa
+C 0x8614 0xEAA4 lo que toca, un bit cada cosa
+C 0x8617 0xEAA4 lo que toca, un bit cada cosa
+C 0x861b 0xE12A personaje 1
+C 0x861f turno_uno: Lo que le toca al personaje HL
+C 0x8624 0xE16B personaje 2
+C 0x8628 turno_uno: Lo que le toca al personaje HL
+C 0x862c 0xE1AC personaje 3
+C 0x8630 turno_uno: Lo que le toca al personaje HL
+C 0x8634 0xE1ED personaje 4
+C 0x8637 turno_uno: Lo que le toca al personaje HL
+C 0x863c 0xEAA5 lo que toca
+C 0x8650 turno_uno_magia: La magia
+C 0x8657 b01 suma_vida: Suma DE a la vida de HL
+C 0x865b 0xFFFF
+C 0x865e suma_comida: Suma DE a la comida de HL, entre 0 y 9999
+C 0x8667 turno_uno_hambre: El hambre
+C 0x866c b01 suma_magia: Suma E a la magia, entre 0 y la maxima
+C 0x8678 turno_uno_enfermo: Enfermo
+C 0x867b 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x867e compara con 3
+C 0x8680 turno_uno_hambre_quita: Quita
+C 0x8683 0xE938 se esta en una pelea
+C 0x8687 turno_uno_hambre_quita: Quita
+C 0x868a sonido 5: un paso, o el veneno
+C 0x868c 0xC001 sonido que se pide
+C 0x868f 0xEAA5 lo que toca
+C 0x8694 turno_uno_enfermo: Enfermo
+C 0x869b quita_y_avisa: Quita DE de vida, y si muere lo dice
+C 0x86a9 turno_uno_suelo: Lo que pisa
+C 0x86ae turno_uno_sonido: El sonido
+C 0x86b1 azar: Un byte al azar
+C 0x86b6 turno_uno_sonido: El sonido
+C 0x86b9 azar: Un byte al azar
+C 0x86bf el indice, en 16 bits
+C 0x86c3 x2
+C 0x86c4 x4
+C 0x86c5 x8
+C 0x86c6 x16
+C 0x86c7 x32
+C 0x86c8 x64
+C 0x86c9 x65: la ficha de un personaje
+C 0x86ca 0xE136 estado
+C 0x86cd el que toca
+C 0x86d1 turno_uno_sonido: El sonido
+C 0x86d7 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x86da compara con 3
+C 0x86dc turno_uno_veneno: El veneno
+C 0x86df 0xE938 se esta en una pelea
+C 0x86e2 es cero?
+C 0x86e3 turno_uno_veneno: El veneno
+C 0x86e6 sonido 5: un paso, o el veneno
+C 0x86e8 0xC001 sonido que se pide
+C 0x86eb 0xEAA5 lo que toca
+C 0x86f8 quita_y_avisa: Quita DE de vida, y si muere lo dice
+C 0x86fb 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x8702 0xE938 se esta en una pelea
+C 0x8705 es cero?
+C 0x8707 0xE12A personaje 1
+C 0x870c la parte baja
+C 0x870e la alta, con lo que se lleve
+C 0x8714 b01 divide_signo: HL = HL / DE, con signo
+C 0x8717 x2
+C 0x8718 x4
+C 0x8719 x8
+C 0x871a 0xE22E el grupo en el mapa: cuatro fichas de ocho bytes
+C 0x871d el que toca
+C 0x871f suelo_quema: La lava y los rayos
+C 0x8729 la palabra a la que apunta
+C 0x872c en HL
+C 0x872f b01 parte_2n_16: HL entre 2 elevado a B
+C 0x8737 la palabra a la que apunta
+C 0x873a en HL
+C 0x873b x2
+C 0x873c x4
+C 0x873f 0xC100 el mapa: 64 x 64, por columnas
+C 0x8742 el que toca
+C 0x8748 suelo_rayos: 1Ah
+C 0x8755 sonido 3: se quema
+C 0x8757 0xC001 sonido que se pide
+C 0x875e quita_y_avisa: Quita DE de vida, y si muere lo dice
+C 0x876e sonido 3: se quema
+C 0x8770 0xC001 sonido que se pide
+C 0x8777 quita_y_avisa: Quita DE de vida, y si muere lo dice
+C 0x877b b01 quita_vida: Quita DE a la vida de HL
+C 0x877e que ha dicho?
+C 0x8780 a_pagina_2: Copia lo que se ve a la pagina 2, letra a letra, para escribir encima
+C 0x8785 mensaje 29: {nombre} ha muerto.
+C 0x8788 mensaje_y_espera: El mensaje E, y espera C cuadros
+C 0x878b pagina_0: La de jugar
+C 0x8790 azar: Un byte al azar
+C 0x8796 dado: Un numero al azar de 0 a A
+C 0x879b 0xE113 lugar
+C 0x879e es cero?
+C 0x879f clase_ambrosia: Ambrosia
+C 0x87a5 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x87a8 compara con 1
+C 0x87aa clase_calabozo: Los calabozos
+C 0x87b2 clase_castillo: Los castillos
+C 0x87ba clase_pueblo: Los pueblos
+C 0x87c2 clase_mundo: El mundo
+C 0x87c8 0xE9B6 van en barco
+C 0x87cb es cero?
+C 0x87cc clase_a_pie: A pie
+C 0x87d2 clase_pon: La devuelve
+C 0x87db 0xEAA6 destellos que quedan
+C 0x87de 0xEAA6 destellos que quedan
+C 0x87e2 0xEAA6 destellos que quedan
+C 0x87e5 era FFh?
+C 0x87ec pon_color: El color A de la paleta
+C 0x87f4 pon_color: El color A de la paleta
+C 0x87fc pon_color: El color A de la paleta
+C 0x8804 pon_color: El color A de la paleta
+C 0x880c pon_color: El color A de la paleta
+C 0x8811 b01 espera_cuadros: Espera A cuadros
+C 0x8816 b01 pon_colores: De golpe
+C 0x881b b01 espera_cuadros: Espera A cuadros
+C 0x881e destello_otro: Otra
+C 0x8826 cuenta_no_cero_sigue: Cero
+C 0x8829 es cero?
+C 0x882b cuenta_no_cero_otro: Otro
+C 0x8830 BC = HL
+C 0x883a ficha +0x0D: armas que tiene
+C 0x883d donde esta ese dato
+C 0x883e cuenta_no_cero: Cuantos de los E bytes de HL no son cero
+C 0x8842 BC = HL
+C 0x884c ficha +0x1D: armaduras que tiene
+C 0x884f donde esta ese dato
+C 0x8850 cuenta_no_cero: Cuantos de los E bytes de HL no son cero
+C 0x8854 ficha +0x25: objetos
+C 0x8857 donde esta ese dato
+C 0x885a cuenta_no_cero: Cuantos de los E bytes de HL no son cero
+C 0x887b 0xEAA7 el rumbo
+C 0x8882 HL = BC
+C 0x8884 0xEAA8 la Y
+C 0x8888 tabla t_dx_mira
+C 0x888b la entrada que toca
+C 0x888e 0xEAAB lo que suma a la X
+C 0x8895 b01 parte_2n_16: HL entre 2 elevado a B
+C 0x889a los seis bits bajos: de 0 a 63
+C 0x889f tabla t_dy_mira
+C 0x88a2 la entrada que toca
+C 0x88a4 0xEAAA la X de delante
+C 0x88a7 0xEAA8 la Y
+C 0x88ac b01 parte_2n_16: HL entre 2 elevado a B
+C 0x88b1 los seis bits bajos: de 0 a 63
+C 0x88b9 busca_en: La ficha de quien esta en X = A, Y = E
+C 0x88c1 busca_delante_si: Lo hay
+C 0x88c5 0xEAAA la X de delante
+C 0x88c9 b01 casilla: Que hay en la casilla X = A, Y = E del mapa
+C 0x88d6 0xEAAA la X de delante
+C 0x88d9 0xEAAB lo que suma a la X
+C 0x88dd busca_en: La ficha de quien esta en X = A, Y = E
+C 0x88e2 busca_delante_no: Nadie
+C 0x88e6 0xEAA7 el rumbo
+C 0x88eb tabla t_enfrente
+C 0x88ee la entrada que toca
+C 0x88f2 vuelve_hacia: Lo pone mirando a E
+C 0x88fc 0xEAAC la Y
+C 0x8900 0xE872 los que hay a la vista: doce fichas de doce bytes
+C 0x8909 FFh: no hay, o se acaba
+C 0x890b busca_en_nadie: Nadie
+C 0x890f busca_en_otro: Otra
+C 0x8918 busca_en_otro: Otra
+C 0x891f 0xEAAC la Y
+C 0x8923 busca_en_otro: Otra
+C 0x892d 0xE9B5 cuadros de mas entre pasos de la gente
+C 0x8932 0xE936 los que se cargan persiguen al grupo
+C 0x8935 siembra: Reparte monstruos por el mapa
+C 0x8939 0xE113 lugar
+C 0x893c es cero?
+C 0x893d vacia_vista_dentro: Dentro
+C 0x8943 vacia_vista_pon: A cero
+C 0x8946 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x8949 compara con 2
+C 0x894b vacia_vista_castillo: En un castillo o pueblo, mas lentos
+C 0x8951 vacia_vista_pon: A cero
+C 0x8958 0xE9B5 cuadros de mas entre pasos de la gente
+C 0x8960 0xE87E primera ficha de los que hay a la vista
+C 0x8963 borra_ram: DE bytes desde HL con C
+C 0x8966 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x8969 es cero?
+C 0x896a vacia_vista_12: Doce
+C 0x8970 vacia_vista_fin: FFh acaba la lista
+C 0x8976 x2
+C 0x8977 x4
+C 0x8978 BC = HL
+C 0x897a x2: dos bytes por entrada
+C 0x897c 0xE87E primera ficha de los que hay a la vista
+C 0x8982 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x8985 compara con 2
+C 0x8987 vacia_vista_sin_barco: Aqui no hay barco
+C 0x898a trae_barco: La ficha del barco
+C 0x8990 0xE87C X del barco (FFh, no hay)
+C 0x8996 0xE87A la ficha del barco
+C 0x8999 0xE115 X del barco (FFh, no hay)
+C 0x899c 0xE87C X del barco (FFh, no hay)
+C 0x899f 0xE116 Y del barco
+C 0x89a2 0xE87D Y del barco
+C 0x89a6 0xE87C X del barco (FFh, no hay)
+C 0x89a9 0xE115 X del barco (FFh, no hay)
+C 0x89ac 0xE87D Y del barco
+C 0x89af 0xE116 Y del barco
+C 0x89b3 0xE87C X del barco (FFh, no hay)
+C 0x89b8 carga_vista_gente: La gente del lugar
+C 0x89bb 0xE87D Y del barco
+C 0x89bf 0xE87C X del barco (FFh, no hay)
+C 0x89c2 se_ve: Si la casilla X = A, Y = E esta en la pantalla
+C 0x89c5 que ha dicho?
+C 0x89c6 carga_vista_gente: La gente del lugar
+C 0x89c9 mete_barco: Mete el barco, echando a otro si hace falta
+C 0x89cc 0xE7EA paso adelante, en Y
+C 0x89d4 era FFh?
+C 0x89df carga_vista_sigue: El siguiente
+C 0x89ed se_ve: Si la casilla X = A, Y = E esta en la pantalla
+C 0x89f2 carga_vista_sigue: El siguiente
+C 0x89f5 mete_ficha: Mete a HL en una ficha libre
+C 0x89f9 carga_vista_otro: Otro
+C 0x89fc 0xE260 columna del mapa que se ve la primera
+C 0x8a00 0xEAAD la X, desde el borde
+C 0x8a04 0xE261 fila del mapa que se ve la primera
+C 0x8a09 0xE25B el mapa da la vuelta
+C 0x8a0c es cero?
+C 0x8a0d se_ve_mira: 16 x 12
+C 0x8a10 0xEAAD la X, desde el borde
+C 0x8a13 los seis bits bajos: de 0 a 63
+C 0x8a15 0xEAAD la X, desde el borde
+C 0x8a19 los seis bits bajos: de 0 a 63
+C 0x8a1c 0xEAAD la X, desde el borde
+C 0x8a1f compara con 16
+C 0x8a21 se_ve_no: No
+C 0x8a27 se_ve_no: No
+C 0x8a2a devuelve 1
+C 0x8a2d devuelve 0
+C 0x8a2f 0xE87A la ficha del barco
+C 0x8a32 mete_ficha: Mete a HL en una ficha libre
+C 0x8a35 que ha dicho?
+C 0x8a38 0xE87E primera ficha de los que hay a la vista
+C 0x8a3b mete_barco: Mete el barco, echando a otro si hace falta
+C 0x8a5c BC = HL
+C 0x8a5e 0xE872 los que hay a la vista: doce fichas de doce bytes
+C 0x8a67 FFh: no hay, o se acaba
+C 0x8a69 mete_ficha_no: No cabe
+C 0x8a6d mete_ficha_busca: Busca una libre
+C 0x8a7f el indice, en 16 bits
+C 0x8a82 HL = BC
+C 0x8a84 0xEAAE la ficha de la gente
+C 0x8a88 tabla t_como_se_mueve
+C 0x8a8b la entrada que toca
+C 0x8a97 mete_ficha_persigue: Persigue
+C 0x8a9d es cero?
+C 0x8a9e mete_ficha_pasea: Pasea
+C 0x8aa3 mete_ficha_pon: La rellena
+C 0x8aac 0xEAAE la ficha de la gente
+C 0x8aaf BC = HL
+C 0x8ad1 guarda BC
+C 0x8ada HL = DE
+C 0x8add rumbo_gente: Hacia donde quiere ir HL
+C 0x8aeb 0xE87E primera ficha de los que hay a la vista
+C 0x8aee resta de dos parejas
+C 0x8af0 la parte baja
+C 0x8af2 la alta, con lo que se lleve
+C 0x8af8 b01 divide_signo: HL = HL / DE, con signo
+C 0x8b05 0xEAB0 el hueco
+C 0x8b08 color_personaje: Los colores de alguien del mapa
+C 0x8b0c 0xEAB0 el hueco
+C 0x8b11 dibujo_personaje: Lleva a la VRAM el dibujo de alguien del mapa
+C 0x8b14 devuelve 1
+C 0x8b17 devuelve 0
+C 0x8b19 0xE9B8 cuadros por paso
+C 0x8b1c 0xE9B5 cuadros de mas entre pasos de la gente
+C 0x8b22 0xEAB4 cada cuantos pasos
+C 0x8b26 0xEAB3 ha habido choque
+C 0x8b29 0xE872 los que hay a la vista: doce fichas de doce bytes
+C 0x8b30 0xEAB1 la ficha
+C 0x8b34 FFh: no hay, o se acaba
+C 0x8b36 mueve_gente_fin: Hecho
+C 0x8b3e 0xE272 pasos que quedan con el tiempo parado
+C 0x8b41 es cero?
+C 0x8b42 mueve_gente_sale: Si ha salido de la pantalla
+C 0x8b48 0xEAB4 cada cuantos pasos
+C 0x8b4c mueve_gente_sale: Si ha salido de la pantalla
+C 0x8b4f 0xEAB1 la ficha
+C 0x8b53 mueve_uno: Un paso de HL
+C 0x8b59 mueve_gente_sale: Si ha salido de la pantalla
+C 0x8b5c apunta_enemigo: Contra quien es la pelea, y donde esta
+C 0x8b61 0xEAB3 ha habido choque
+C 0x8b64 0xEAB1 la ficha
+C 0x8b67 0xEAB1 la ficha
+C 0x8b70 0xEAB1 la ficha
+C 0x8b77 se_ve: Si la casilla X = A, Y = E esta en la pantalla
+C 0x8b7c mueve_gente_sigue: El siguiente
+C 0x8b7f quita_de_vista: Se ha salido
+C 0x8b83 mueve_gente_otro: Uno
+C 0x8b86 0xEAB3 ha habido choque
+C 0x8b8b HL = DE
+C 0x8b8d 0xE9B3 ficha del que ha chocado
+C 0x8b95 0xE93B contra quien es la pelea
+C 0x8b9d 0xE93C X del enemigo en el mapa
+C 0x8ba5 0xE93D Y del enemigo en el mapa
+C 0x8ba9 0xE872 los que hay a la vista: doce fichas de doce bytes
+C 0x8bb0 dos cambios que se anulan: cosa del compilador
+C 0x8bb2 0xEAB5 la ficha
+C 0x8bb8 FFh: no hay, o se acaba
+C 0x8bbd pinta_gente_sigue: El siguiente
+C 0x8bc0 0xEAB5 la ficha
+C 0x8bc9 0xE260 columna del mapa que se ve la primera
+C 0x8bcd los seis bits bajos: de 0 a 63
+C 0x8bcf 0xEAB7 la columna, en la pantalla
+C 0x8bd3 en 16 bits
+C 0x8bda 0xE261 fila del mapa que se ve la primera
+C 0x8bde los seis bits bajos: de 0 a 63
+C 0x8be0 0xEAB8 la fila, en la pantalla
+C 0x8be4 el indice, en 16 bits
+C 0x8be6 x2
+C 0x8be7 x4
+C 0x8be8 x8
+C 0x8be9 x16
+C 0x8beb 0xE6C5 las casillas que se ven
+C 0x8bf2 pinta_gente_tapa: Fuera
+C 0x8bf5 0xEAB7 la columna, en la pantalla
+C 0x8bfc pinta_gente_pon: En su sitio
+C 0x8bff 0xEAB8 la fila, en la pantalla
+C 0x8c02 compara con 2
+C 0x8c04 pinta_gente_pon: En su sitio
+C 0x8c10 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0x8c13 pinta_gente_sigue: El siguiente
+C 0x8c1b el indice, en 16 bits
+C 0x8c1d x2
+C 0x8c1e x4
+C 0x8c1f x8
+C 0x8c20 x16
+C 0x8c22 0xE231 Y del grupo, en puntos
+C 0x8c25 guarda DE, por HL
+C 0x8c26 0xEAB5 la ficha
+C 0x8c2b resta de dos parejas
+C 0x8c2d la parte baja
+C 0x8c2f la alta, con lo que se lleve
+C 0x8c31 0xE263 puntos sueltos arriba y abajo
+C 0x8c3d 0xEAB5 la ficha
+C 0x8c46 el indice, en 16 bits
+C 0x8c48 x2
+C 0x8c49 x4
+C 0x8c4a x8
+C 0x8c4b x16
+C 0x8c4d 0xE22F X del grupo, en puntos
+C 0x8c50 guarda DE, por HL
+C 0x8c51 0xEAB5 la ficha
+C 0x8c56 resta de dos parejas
+C 0x8c58 la parte baja
+C 0x8c5a la alta, con lo que se lleve
+C 0x8c5c 0xE262 puntos sueltos a los lados
+C 0x8c68 0xEAB5 la ficha
+C 0x8c73 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0x8c77 pinta_gente_otro: Uno
+C 0x8c7f azar: Un byte al azar
+C 0x8c87 mueve_uno_da: Da el paso
+C 0x8c8b rumbo_gente: Hacia donde quiere ir HL
+C 0x8c97 vuelve_hacia: Lo pone mirando a E
+C 0x8ca6 paso_gente: Intenta moverlo hacia E
+C 0x8cbd 0xEABB el rumbo
+C 0x8cc0 dos cambios que se anulan: cosa del compilador
+C 0x8cc2 0xEAB9 la ficha
+C 0x8ccc en 16 bits
+C 0x8cce 0xEABD la Y
+C 0x8cd7 el indice, en 16 bits
+C 0x8cd9 x2
+C 0x8cda x4
+C 0x8cdb x8
+C 0x8cdc x16
+C 0x8cdd x32
+C 0x8cde x64
+C 0x8cdf 64 por columna: la casilla
+C 0x8ce0 0xC100 el mapa: 64 x 64, por columnas
+C 0x8ce3 el que toca
+C 0x8ce6 0xEABE la casilla en que esta
+C 0x8ce9 0xEABB el rumbo
+C 0x8cee el indice, en 16 bits
+C 0x8cf0 tabla t_dx_gente
+C 0x8cf3 la entrada que toca
+C 0x8cf6 0xEABC la X de delante
+C 0x8cfb el indice, en 16 bits
+C 0x8cfd tabla t_dy_gente
+C 0x8d00 la entrada que toca
+C 0x8d01 0xEABD la Y
+C 0x8d06 0xE25B el mapa da la vuelta
+C 0x8d0c paso_gente_borde: El mapa no da la vuelta
+C 0x8d0f 0xEABC la X de delante
+C 0x8d12 los seis bits bajos: de 0 a 63
+C 0x8d16 0xEABC la X de delante
+C 0x8d1a los seis bits bajos: de 0 a 63
+C 0x8d1d paso_gente_grupo: Choca con el grupo?
+C 0x8d22 bits 7 y 6: si se pasa de 63
+C 0x8d24 paso_gente_grupo: Choca con el grupo?
+C 0x8d27 devuelve 1
+C 0x8d2d es_del_grupo: Si alguno del grupo esta en X = A, Y = E
+C 0x8d33 paso_gente_suelo: Que hay delante
+C 0x8d36 0xEAB9 la ficha
+C 0x8d3d es FFh, el final?
+C 0x8d41 en 16 bits
+C 0x8d45 x2
+C 0x8d46 x4
+C 0x8d47 x8
+C 0x8d48 x16
+C 0x8d49 x32
+C 0x8d4a x64
+C 0x8d4b 64 por columna: la casilla
+C 0x8d4c 0xC100 el mapa: 64 x 64, por columnas
+C 0x8d4f el que toca
+C 0x8d51 0xEABE la casilla en que esta
+C 0x8d54 los seis bits bajos: de 0 a 63
+C 0x8d58 paso_gente_tierra: Y los de tierra no entran
+C 0x8d5c los seis bits bajos: de 0 a 63
+C 0x8d60 paso_gente_otro: Ni donde hay otro
+C 0x8d63 devuelve 1
+C 0x8d69 paso_gente_otro: Ni donde hay otro
+C 0x8d6c devuelve 1
+C 0x8d6f 0xEABC la X de delante
+C 0x8d74 busca_en: La ficha de quien esta en X = A, Y = E
+C 0x8d7c paso_gente_pon: Se mueve
+C 0x8d7f devuelve 1
+C 0x8d83 0xEAB9 la ficha
+C 0x8d92 devuelve 0
+C 0x8d95 0xEABF la Y
+C 0x8d99 0xE226 una ficha antes de la primera del grupo
+C 0x8da2 es cero?
+C 0x8da3 es_del_grupo_no: Ninguno
+C 0x8dab la palabra a la que apunta
+C 0x8dae en HL
+C 0x8db1 b01 parte_2n_16: HL entre 2 elevado a B
+C 0x8db7 es_del_grupo_otro: Uno
+C 0x8dbe la palabra a la que apunta
+C 0x8dc1 en HL
+C 0x8dc5 b01 parte_2n_16: HL entre 2 elevado a B
+C 0x8dc9 0xEABF la Y
+C 0x8dce es_del_grupo_otro: Uno
+C 0x8dd1 devuelve 1
+C 0x8dd4 devuelve 0
+C 0x8e04 en 16 bits
+C 0x8e0b el indice, en 16 bits
+C 0x8e0d x2
+C 0x8e0e x4
+C 0x8e0f x8
+C 0x8e11 tabla t_postura_gente
+C 0x8e14 la entrada que toca
+C 0x8e1b BC = DE
+C 0x8e24 dibujo_personaje: Lleva a la VRAM el dibujo de alguien del mapa
+C 0x8e2f la palabra a la que apunta
+C 0x8e32 en HL
+C 0x8e43 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0x8e52 pon_personaje: Uno del mapa en las dos tablas de atributos
+C 0x8e56 0xEAC0 monstruos o guardias
+C 0x8e59 0xE7EA paso adelante, en Y
+C 0x8e5c 0xEAC1 puntero a la ficha
+C 0x8e60 siembra_24: 24
+C 0x8e66 siembra_otro: Uno
+C 0x8e6e era FFh?
+C 0x8e6f siembra_fin: FFh acaba la lista
+C 0x8e73 0xEAC0 monstruos o guardias
+C 0x8e76 es cero?
+C 0x8e77 siembra_monstruo: El que toque por el nivel
+C 0x8e7c siembra_pon: Lo pone
+C 0x8e7f elige_monstruo: Que monstruo sale
+C 0x8e82 0xEAC1 puntero a la ficha
+C 0x8e89 0xEAC1 puntero a la ficha
+C 0x8e94 siembra_sitio: Le busca sitio al azar
+C 0x8e98 siembra_otro: Uno
+C 0x8e9d 0xE84E la ultima ficha de la gente
+C 0x8ea2 de 0 a 63
+C 0x8ea5 dado: Un numero al azar de 0 a A
+C 0x8ea8 0xEAC4 la Y
+C 0x8ead de 0 a 63
+C 0x8eaf dado: Un numero al azar de 0 a A
+C 0x8eb2 0xEAC3 la X
+C 0x8eb6 b01 casilla: Que hay en la casilla X = A, Y = E del mapa
+C 0x8ec0 siembra_agua: Los del mar, en el agua
+C 0x8ec8 siembra_tierra: Los de tierra, donde se pueda andar
+C 0x8ecc los seis bits bajos: de 0 a 63
+C 0x8ed0 siembra_vale: Ahi se queda
+C 0x8ed3 siembra_tira: Prueba
+C 0x8ed9 siembra_vale: Ahi se queda
+C 0x8edc siembra_tira: Prueba
+C 0x8ee4 0xEAC3 la X
+C 0x8eec 0xEAC4 la Y
+C 0x8f21 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x8f24 compara con 3
+C 0x8f26 elige_por_nivel: Por el nivel
+C 0x8f29 elige_por_piso: Por el piso
+C 0x8f2d nivel_mayor: El nivel mas alto de los cuatro, hasta 11
+C 0x8f35 el indice, en 16 bits
+C 0x8f37 x2
+C 0x8f38 x4
+C 0x8f39 x8
+C 0x8f3a tabla t_monstruos_nivel
+C 0x8f3d la entrada que toca
+C 0x8f3e 0xEAC6 la fila de la tabla
+C 0x8f41 de 0 a 12
+C 0x8f43 dado: Un numero al azar de 0 a A
+C 0x8f4a 0xEAC5 el puesto
+C 0x8f4f el indice, en 16 bits
+C 0x8f51 trae DE, por HL
+C 0x8f52 0xEAC6 la fila de la tabla
+C 0x8f59 elige_por_nivel_fin: Desde el 15h
+C 0x8f5c 0xEAC5 el puesto
+C 0x8f61 0xEAC5 el puesto
+C 0x8f65 elige_por_nivel_otro: El primero que no sea menor
+C 0x8f68 0xEAC5 el puesto
+C 0x8fa0 0xE7E3 piso del calabozo
+C 0x8fa4 el indice, en 16 bits
+C 0x8fa6 x2: dos bytes por entrada
+C 0x8fa7 BC = HL
+C 0x8fa9 x2: dos bytes por entrada
+C 0x8fab tabla t_monstruos_piso
+C 0x8fae la entrada que toca
+C 0x8faf 0xEAC9 la fila de la tabla
+C 0x8fb2 de 0 a 9
+C 0x8fb4 dado: Un numero al azar de 0 a A
+C 0x8fbb 0xEAC8 el puesto
+C 0x8fc0 el indice, en 16 bits
+C 0x8fc2 trae DE, por HL
+C 0x8fc3 0xEAC9 la fila de la tabla
+C 0x8fca elige_por_piso_fin: Desde el 15h
+C 0x8fcd 0xEAC8 el puesto
+C 0x8fd2 0xEAC8 el puesto
+C 0x8fd6 elige_por_piso_otro: El primero que no sea menor
+C 0x8fd9 0xEAC8 el puesto
+C 0x8fe6 nivel_mayor_tope: Hasta 11
+C 0x8fea el indice, en 16 bits
+C 0x8fee x2
+C 0x8fef x4
+C 0x8ff0 x8
+C 0x8ff1 x16
+C 0x8ff2 x32
+C 0x8ff3 x64
+C 0x8ff4 x65: la ficha de un personaje
+C 0x8ff5 0xE160 nivel
+C 0x8ff8 el que toca
+C 0x8ffd nivel_mayor_sigue: No es mayor
+C 0x9003 nivel_mayor_otro: Otro
+C 0x9009 nivel_mayor_fin: Ese
+C 0x9016 es cero?
+C 0x9017 rumbo_persigue: Hacia el grupo
+C 0x901a azar: Un byte al azar
+C 0x902a 0xE22F X del grupo, en puntos
+C 0x902f b01 parte_2n_16: HL entre 2 elevado a B
+C 0x9032 resta de dos parejas
+C 0x9034 la parte baja
+C 0x9036 la alta, con lo que se lleve
+C 0x9038 0xEACB la distancia a los lados
+C 0x9044 0xE231 Y del grupo, en puntos
+C 0x9049 b01 parte_2n_16: HL entre 2 elevado a B
+C 0x904c resta de dos parejas
+C 0x904e la parte baja
+C 0x9050 la alta, con lo que se lleve
+C 0x9052 es cero?
+C 0x9054 rumbo_lados: A los lados
+C 0x9058 azar: Un byte al azar
+C 0x905f rumbo_lados: A los lados
+C 0x9065 rumbo_arriba: Arriba
+C 0x906b rumbo_gente_fin: Ese
+C 0x9071 rumbo_gente_fin: Ese
+C 0x9074 0xEACB la distancia a los lados
+C 0x9079 rumbo_izquierda: A la izquierda
+C 0x907f rumbo_gente_fin: Ese
+C 0x9089 0xE7E7 hacia donde se mira
+C 0x908d 0xE7E3 piso del calabozo
+C 0x9092 0xE7E6 Y en el calabozo
+C 0x9095 0xE7E5 X en el calabozo
+C 0x909d 0xE296 la paleta puesta
+C 0x90a0 borra_ram: DE bytes desde HL con C
+C 0x90a6 0xE2B4 color 15
+C 0x90b2 llena_vram: DE bytes de la VRAM desde HL con C
+C 0x90b7 0xE7E6 Y en el calabozo
+C 0x90bb 0xE7E5 X en el calabozo
+C 0x90be casilla_que_hace: Pinta la casilla en que se esta y lo que pasa en ella
+C 0x90c1 0xE7E7 hacia donde se mira
+C 0x90c5 0xE7E6 Y en el calabozo
+C 0x90c9 0xE7E5 X en el calabozo
+C 0x90cc rotulo_calabozo: El rotulo
+C 0x90e6 vdp_registro: A al registro E del VDP
+C 0x90e9 borra_letras: Los dibujos y los colores de las letras, a cero
+C 0x90ef vdp_registro: A al registro E del VDP
+C 0x90f2 entra_calabozo: Entra
+C 0x90f5 0xE7E7 hacia donde se mira
+C 0x90f8 mira_a: Prepara los pasos adelante y a la izquierda del rumbo A
+C 0x90fb 0xE114 clase de lugar: 0 mundo, 1 Ambrosia, 2 castillo, 3 calabozo, 4 pueblo, 5 templo
+C 0x90fe b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0x9103 vuelve_mapa: Vuelve a pintar el sitio donde se esta
+C 0x9106 musica 1: la de la portada y los calabozos
+C 0x9108 0xC000 musica que se pide
+C 0x910b b01 numeros_grupo: Los numeros de los cuatro en su ventana
+C 0x9110 0xE7E6 Y en el calabozo
+C 0x9114 0xE7E5 X en el calabozo
+C 0x9117 casilla_que_hace: Pinta la casilla en que se esta y lo que pasa en ella
+C 0x911a 0xE7E7 hacia donde se mira
+C 0x911e 0xE7E6 Y en el calabozo
+C 0x9122 0xE7E5 X en el calabozo
+C 0x9125 rotulo_calabozo: El rotulo
+C 0x9129 0xED4C ha dado un paso
+C 0x9133 llama_banco: Llama a la rutina E de la tabla del banco A, que pone en 0xA000. BC le
+C 0x9136 que ha dicho?
+C 0x9138 boton: El primer boton
+C 0x913b que ha dicho?
+C 0x913f menu_ordenes: El menu de ordenes, y la que se elija
+C 0x9142 que ha dicho?
+C 0x9143 calabozo_sigue: Los numeros
+C 0x9149 calabozo_repinta: Pinta los numeros y la vista
+C 0x914c b01 numeros_grupo: Los numeros de los cuatro en su ventana
+C 0x914f calabozo_vuelta: Una vuelta
+C 0x9152 rumbo_recto: El rumbo del mando, sin diagonales
+C 0x9155 0xED4D rumbo del mando
+C 0x9159 calabozo_vuelta: Una vuelta
+C 0x915e calabozo_atras: Atras
+C 0x9162 paso_calabozo: Un paso adelante
+C 0x9168 calabozo_paso: Un paso
+C 0x916d calabozo_derecha: A la derecha
+C 0x9172 paso_calabozo: Un paso adelante
+C 0x9178 calabozo_paso: Un paso
+C 0x917d calabozo_izquierda: A la izquierda
+C 0x9180 0xE7E7 hacia donde se mira
+C 0x9184 en 16 bits
+C 0x9186 tabla t_gira_derecha
+C 0x9189 la entrada que toca
+C 0x918a lo que pone la tabla
+C 0x918b 0xE7E7 hacia donde se mira
+C 0x9191 calabozo_paso: Un paso
+C 0x9196 calabozo_paso: Un paso
+C 0x9199 0xE7E7 hacia donde se mira
+C 0x919d en 16 bits
+C 0x919f tabla t_gira_izquierda
+C 0x91a2 la entrada que toca
+C 0x91a3 lo que pone la tabla
+C 0x91a4 0xE7E7 hacia donde se mira
+C 0x91a7 mira_a: Prepara los pasos adelante y a la izquierda del rumbo A
+C 0x91aa 0xED4C ha dado un paso
+C 0x91af calabozo_paso_si: Ha podido
+C 0x91b2 0xED4D rumbo del mando
+C 0x91b5 compara con 3
+C 0x91b7 calabozo_paso_si: Ha podido
+C 0x91bc calabozo_paso_no: Hay pared
+C 0x91c2 calabozo_pinta: Lo que se ve ahora
+C 0x91c9 0xC001 sonido que se pide
+C 0x91cc 0xE7E6 Y en el calabozo
+C 0x91d1 0xE7E6 Y en el calabozo
+C 0x91d5 0xE7E5 X en el calabozo
+C 0x91da 0xE7E5 X en el calabozo
+C 0x91dd b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x91e0 0xE7E4 casilla del calabozo
+C 0x91e3 0xE7E7 hacia donde se mira
+C 0x91e7 0xE7E6 Y en el calabozo
+C 0x91eb 0xE7E5 X en el calabozo
+C 0x91ee rotulo_calabozo: El rotulo
+C 0x91f3 0xE7E6 Y en el calabozo
+C 0x91f7 0xE7E5 X en el calabozo
+C 0x91fa casilla_que_hace: Pinta la casilla en que se esta y lo que pasa en ella
+C 0x91fd 0xE7E4 casilla del calabozo
+C 0x9202 calabozo_turno: Si se ha movido, pasa un turno
+C 0x9205 de 0 a 63
+C 0x9207 dado: Un numero al azar de 0 a A
+C 0x920a que ha dicho?
+C 0x920b calabozo_turno: Si se ha movido, pasa un turno
+C 0x920e pelea_calabozo: Una pelea con lo que toque
+C 0x9211 que ha dicho?
+C 0x9213 0xED4C ha dado un paso
+C 0x9216 es cero?
+C 0x9217 calabozo_turno_ya: Pasa
+C 0x921a 0xED4D rumbo del mando
+C 0x921d compara con 3
+C 0x921f calabozo_turno_ya: Pasa
+C 0x9224 calabozo_muertos: Los muertos, al final de la fila
+C 0x9227 pasa_turno: Un turno
+C 0x922a b01 numeros_grupo: Los numeros de los cuatro en su ventana
+C 0x922d 0xE934 ha muerto o resucitado alguien
+C 0x9230 es cero?
+C 0x9231 calabozo_quedan: Si queda alguno
+C 0x9234 b03 ordena_muertos: Los muertos van al final de la fila
+C 0x9237 0xE933 cuantos quedan vivos
+C 0x923a es cero?
+C 0x923b calabozo_espera: Espera 20 cuadros, o a que suelte
+C 0x9242 0xE2B8 cuadros pasados
+C 0x9245 0xE2B8 cuadros pasados
+C 0x9248 compara con 20
+C 0x924a calabozo_vuelta: Una vuelta
+C 0x924d rumbo_recto: El rumbo del mando, sin diagonales
+C 0x9250 que ha dicho?
+C 0x9251 calabozo_espera_mas: Mas
+C 0x9254 boton: El primer boton
+C 0x9257 que ha dicho?
+C 0x9258 calabozo_espera_mas: Mas
+C 0x925b calabozo_vuelta: Una vuelta
+C 0x925e elige_monstruo: Que monstruo sale
+C 0x9261 0xE93B contra quien es la pelea
+C 0x9264 pelea: La pelea, y la vuelta al mapa
+C 0x9270 llena_vram: DE bytes de la VRAM desde HL con C
+C 0x9273 pagina_0: La de jugar
+C 0x9277 vista_a_pagina_2: Lo mismo para la vista del calabozo, de 16 x 16 letras
+C 0x927a 0xE7E7 hacia donde se mira
+C 0x927e 0xE7E6 Y en el calabozo
+C 0x9282 0xE7E5 X en el calabozo
+C 0x9285 rotulo_calabozo: El rotulo
+C 0x9288 b01 numeros_grupo: Los numeros de los cuatro en su ventana
+C 0x92b2 el indice, en 16 bits
+C 0x92b4 tabla t_adelante_x
+C 0x92b7 la entrada que toca
+C 0x92b8 lo que pone la tabla
+C 0x92b9 0xE7E8 paso adelante, en X
+C 0x92bd el indice, en 16 bits
+C 0x92bf tabla t_adelante_y
+C 0x92c2 la entrada que toca
+C 0x92c3 lo que pone la tabla
+C 0x92c4 0xE7EA paso adelante, en Y
+C 0x92c8 el indice, en 16 bits
+C 0x92ca tabla t_izquierda_x
+C 0x92cd la entrada que toca
+C 0x92ce lo que pone la tabla
+C 0x92cf 0xE7E9 a la izquierda, en X
+C 0x92d3 el indice, en 16 bits
+C 0x92d5 tabla t_izquierda_y
+C 0x92d8 la entrada que toca
+C 0x92d9 lo que pone la tabla
+C 0x92da 0xE7EB a la izquierda, en Y
+C 0x92fe 0xED4E el rumbo
+C 0x9309 tabla t_rotulo
+C 0x930c escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0x931a 0xE7E3 piso del calabozo
+C 0x931f el indice, en 16 bits
+C 0x9321 escribe_numero: El numero HL con E cifras, en la columna C y la fila de la pila
+C 0x9329 0xED4E el rumbo
+C 0x932e en 16 bits
+C 0x9330 tabla t_puntos
+C 0x9333 la entrada que toca
+C 0x9338 escribe: El texto HL, desde la fila E y la columna C, hasta FFh
+C 0x933e paso_adelante: Adelante
+C 0x9341 0xE7EA paso adelante, en Y
+C 0x9344 0xE7E6 Y en el calabozo
+C 0x9348 0xED50 la Y
+C 0x934c 0xE7E8 paso adelante, en X
+C 0x934f 0xE7E5 X en el calabozo
+C 0x9353 0xED4F la X
+C 0x9356 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x9359 que ha dicho?
+C 0x935a paso_calabozo_si: Se mueve
+C 0x935d devuelve 0
+C 0x935f 0xE7EA paso adelante, en Y
+C 0x9362 0xE7E6 Y en el calabozo
+C 0x9366 0xED50 la Y
+C 0x936a 0xE7E8 paso adelante, en X
+C 0x936d 0xE7E5 X en el calabozo
+C 0x9371 0xED4F la X
+C 0x9374 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x9377 que ha dicho?
+C 0x9378 paso_calabozo_si: Se mueve
+C 0x937b devuelve 0
+C 0x937d 0xED4F la X
+C 0x9380 0xE7E5 X en el calabozo
+C 0x9383 0xED50 la Y
+C 0x9386 0xE7E6 Y en el calabozo
+C 0x9389 devuelve 1
+C 0x938c 0xED51 la X
+C 0x938f 0xED52 la Y
+C 0x9397 0xED53 la casilla
+C 0x939d que_hace_marca: Una marca
+C 0x93a1 fuente: Una fuente
+C 0x93a7 que_hace_tiempo: El Rey del Tiempo
+C 0x93ab marca_calabozo: Una marca
+C 0x93af 0xE113 lugar
+C 0x93b2 compara con 26
+C 0x93b4 que_hace_vista: La vista normal
+C 0x93b7 0xE7E3 piso del calabozo
+C 0x93ba compara con 7
+C 0x93bc que_hace_vista: La vista normal
+C 0x93bf 0xE7E5 X en el calabozo
+C 0x93c2 era 1?
+C 0x93c3 que_hace_vista: La vista normal
+C 0x93c6 0xE7E6 Y en el calabozo
+C 0x93c9 era 1?
+C 0x93ca que_hace_vista: La vista normal
+C 0x93ce rey_del_tiempo: El Rey del Tiempo dice el orden de las tablillas
+C 0x93d5 b01 pon_sitio_colores: Trae la paleta de la clase de sitio A
+C 0x93da b01 pon_colores: De golpe
+C 0x93e2 0xE6C5 las casillas que se ven
+C 0x93e5 borra_ram: DE bytes desde HL con C
+C 0x93e8 0xED52 la Y
+C 0x93ed 0xED51 la X
+C 0x93f0 0xED51 la X
+C 0x93f8 0xED51 la X
+C 0x93fc 0xED51 la X
+C 0x93ff lado_der_1: El derecho, a una
+C 0x9403 0xED51 la X
+C 0x9407 0xED51 la X
+C 0x940a pinta_frente: Lo de enfrente
+C 0x940e 0xED51 la X
+C 0x9416 pon_letras: Pone el juego de letras del sitio A, si no estaba
+C 0x9419 saca_vista: Las 16 x 16 letras de la vista, a la pantalla
+C 0x941d recupera un solo byte
+C 0x9421 0xED53 la casilla
+C 0x9424 compara con 8
+C 0x9426 que_hace_lee: C
+C 0x942b que_hace_ya: Lo que pasa
+C 0x9432 vista_y_rotulo: La vista a la otra pagina, con el rotulo y los numeros
+C 0x9438 que_hace_viento: El viento
+C 0x943e que_hace_fin: Vuelve la vista
+C 0x9443 que_hace_gremlins: Los gremlins
+C 0x9449 que_hace_fin: Vuelve la vista
+C 0x944e que_hace_trampa: La trampa
+C 0x9454 que_hace_fin: Vuelve la vista
+C 0x9459 que_hace_fin: Vuelve la vista
+C 0x945f b01 trampa: Cae en una trampa
+C 0x9462 b01 vacia_calabozo: La que se pisa, a 0Dh
+C 0x9465 vuelve_vista: Borra la pagina de los mensajes y ensena la vista
+C 0x9474 DE = HL
+C 0x9478 el indice, en 16 bits
+C 0x947a x2
+C 0x947b x4
+C 0x947c x8
+C 0x947d x16
+C 0x947e 0xE6C5 las casillas que se ven
+C 0x9485 a_vram_corto: C bytes de HL a la VRAM en DE
+C 0x948b saca_vista_fila: Una fila
+C 0x949d pon_letras: Pone el juego de letras del sitio A, si no estaba
+C 0x94a0 trae_escena_fuente: Las de una fuente
+C 0x94a3 saca_vista: Las 16 x 16 letras de la vista, a la pantalla
+C 0x94a6 paleta_vista: La paleta de la vista, con toda la luz
+C 0x94ae b01 pon_colores: De golpe
+C 0x94b1 vista_y_rotulo: La vista a la otra pagina, con el rotulo y los numeros
+C 0x94b4 mensaje 39: Aquí hay una fuente. ¿Quién bebe?
+C 0x94b7 dice: El mensaje E de la tabla A en la ventana de abajo
+C 0x94bc quien: Quien lo hace? A = 1, que este vivo
+C 0x94bf compara con 255
+C 0x94c1 fuente_fin: Vuelve la vista
+C 0x94c4 0xED56 quien bebe
+C 0x94c7 b03 que_fuente: Cual de las cuatro fuentes es esta
+C 0x94cb el indice, en 16 bits
+C 0x94cd BC = HL
+C 0x94cf x2: dos bytes por entrada
+C 0x94d1 tabla t_fuentes
+C 0x94d4 la entrada que toca
+C 0x94d5 lo que pone la tabla
+C 0x94d8 0xED54 la fuente
+C 0x94db di_y_espera: Dice el mensaje E y espera un boton
+C 0x94e2 0xED54 la fuente
+C 0x94e6 la palabra, en BC
+C 0x94ea 0xED56 quien bebe
+C 0x94f1 x2
+C 0x94f2 x4
+C 0x94f3 x8
+C 0x94f4 x16
+C 0x94f5 x32
+C 0x94f6 x64
+C 0x94f7 x65: la ficha de un personaje
+C 0x94f8 0xE12A personaje 1
+C 0x94fb el que toca
+C 0x94fd vuelve_vista: Borra la pagina de los mensajes y ensena la vista
+C 0x9510 pon_letras: Pone el juego de letras del sitio A, si no estaba
+C 0x9513 trae_escena_marca: Las 256 letras de la vista de una marca
+C 0x9516 b03 que_marca: Cual de las cuatro marcas es esta
+C 0x951a el indice, en 16 bits
+C 0x951c BC = HL
+C 0x951e x2: dos bytes por entrada
+C 0x9520 tabla t_marcas_calabozo
+C 0x9523 la entrada que toca
+C 0x9524 0xED57 la marca
+C 0x9528 0xE76C la vista: fila 10, columna 7
+C 0x952c 0xE76D la vista: fila 10, columna 8
+C 0x9530 0xE77C la vista: fila 11, columna 7
+C 0x9534 0xE77D la vista: fila 11, columna 8
+C 0x953a paleta_vista: La paleta de la vista, con toda la luz
+C 0x9542 b01 pon_colores: De golpe
+C 0x9545 vista_y_rotulo: La vista a la otra pagina, con el rotulo y los numeros
+C 0x9548 0xED57 la marca
+C 0x954f dice: El mensaje E de la tabla A en la ventana de abajo
+C 0x9554 quien: Quien lo hace? A = 1, que este vivo
+C 0x9558 FFh: no hay, o se acaba
+C 0x955a marca_fin: Vuelve la vista
+C 0x955e HL = BC
+C 0x9560 0xED57 la marca
+C 0x9564 mensaje 38: Al apretar el brazo contra la marca, la señal se ha quedado grabada en él.
+C 0x9568 di_y_espera: Dice el mensaje E y espera un boton
+C 0x956d el indice, en 16 bits
+C 0x9571 x2
+C 0x9572 x4
+C 0x9573 x8
+C 0x9574 x16
+C 0x9575 x32
+C 0x9576 x64
+C 0x9577 x65: la ficha de un personaje
+C 0x9578 0xE12A personaje 1
+C 0x957b el que toca
+C 0x957d ficha +0x3E: marcas
+C 0x9580 donde esta ese dato
+C 0x9583 0xED57 la marca
+C 0x9586 BC = HL
+C 0x9593 b01 quita_vida: Quita DE a la vida de HL
+C 0x9596 mensaje 22: {nombre} ha recibido {cosa} de daño.
+C 0x959a di_y_espera: Dice el mensaje E y espera un boton
+C 0x959f marca_fin: Vuelve la vista
+C 0x95a2 mensaje 29: {nombre} ha muerto.
+C 0x95a5 di_y_espera: Dice el mensaje E y espera un boton
+C 0x95a8 vuelve_vista: Borra la pagina de los mensajes y ensena la vista
+C 0x95af pon_letras: Pone el juego de letras del sitio A, si no estaba
+C 0x95b2 trae_escena_tiempo: Las del Rey del Tiempo
+C 0x95b5 saca_vista: Las 16 x 16 letras de la vista, a la pantalla
+C 0x95b8 paleta_vista: La paleta de la vista, con toda la luz
+C 0x95c0 b01 pon_colores: De golpe
+C 0x95c3 2 veces
+C 0x95c5 destello: La pantalla se pone blanca A veces
+C 0x95c8 vista_y_rotulo: La vista a la otra pagina, con el rotulo y los numeros
+C 0x95cb mensaje 59: Ha aparecido el Rey del Tiempo. «¡Valientes! Bien habéis hecho en llegar hasta aquí. En honor a vues
+C 0x95ce di_y_espera: Dice el mensaje E y espera un boton
+C 0x95d1 vuelve_vista: Borra la pagina de los mensajes y ensena la vista
+C 0x95d8 0xE276 la paleta del sitio
+C 0x95db tabla pal_vista
+C 0x95de copia: LDIR
+C 0x95e3 b01 luz: Los colores de la vista con A de luz
+C 0x95e7 0xE7EC pasos que queda de luz
+C 0x95ea mensaje 33: Un viento tibio os ha acariciado la cara.
+C 0x95ed di_y_espera: Dice el mensaje E y espera un boton
+C 0x95f1 azar: Un byte al azar
+C 0x95f7 el indice, en 16 bits
+C 0x95fb x2
+C 0x95fc x4
+C 0x95fd x8
+C 0x95fe x16
+C 0x95ff x32
+C 0x9600 x64
+C 0x9601 x65: la ficha de un personaje
+C 0x9602 0xE12A personaje 1
+C 0x9605 el que toca
+C 0x9606 0xE91A a que nombre apunta F3h
+C 0x9609 0xFF9C
+C 0x960c suma_comida: Suma DE a la comida de HL, entre 0 y 9999
+C 0x960f b01 vacia_calabozo: La que se pisa, a 0Dh
+C 0x9612 mensaje 36: ¡Un gremlin! Le ha robado la comida a {nombre}.
+C 0x9615 di_y_espera: Dice el mensaje E y espera un boton
+C 0x9619 0xED59 X en el calabozo
+C 0x9624 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x962d b03 dib_pared_encima: Se esta dentro de una pared
+C 0x9630 escaleras_aqui: Aqui
+C 0x9635 escaleras_aqui: Aqui
+C 0x9645 escaleras_1: Una casilla mas alla
+C 0x9650 escaleras_baja: La que baja
+C 0x9653 0xE7EA paso adelante, en Y
+C 0x9658 0xE7E8 paso adelante, en X
+C 0x965c b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x965f compara con 3
+C 0x9661 escaleras_no_1: No tapa
+C 0x9666 escaleras_sube: La que sube
+C 0x966a b03 dib_sube_0: La escalera que sube, en esta casilla
+C 0x9672 escaleras_2: Dos casillas mas alla
+C 0x9675 0xE7EA paso adelante, en Y
+C 0x967a 0xE7E8 paso adelante, en X
+C 0x967e b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x9681 compara con 3
+C 0x9683 escaleras_no_2: No tapa
+C 0x9688 escaleras_baja_pon: La pinta
+C 0x968c b03 dib_baja_0: La que baja, en esta casilla
+C 0x968f escaleras_2: Dos casillas mas alla
+C 0x9692 0xE7EA paso adelante, en Y
+C 0x9697 0xED5A Y en el calabozo
+C 0x969b 0xE7E8 paso adelante, en X
+C 0x969f 0xED59 X en el calabozo
+C 0x96a4 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x96b0 escaleras_1_pared: Pared
+C 0x96bb escaleras_1_baja: La que baja
+C 0x96be 0xE7EA paso adelante, en Y
+C 0x96c3 0xE7E8 paso adelante, en X
+C 0x96c7 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x96ca compara con 3
+C 0x96cc escaleras_no_3: No tapa
+C 0x96d1 escaleras_1_sube: La que sube
+C 0x96d5 b03 dib_sube_1: La que sube, a una casilla
+C 0x96dd escaleras_2: Dos casillas mas alla
+C 0x96e0 0xE7EA paso adelante, en Y
+C 0x96e5 0xE7E8 paso adelante, en X
+C 0x96e9 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x96ec compara con 3
+C 0x96ee escaleras_no_4: No tapa
+C 0x96f3 escaleras_1_baja_pon: La pinta
+C 0x96f7 b03 dib_baja_1: La que baja, a una casilla
+C 0x96fa escaleras_2: Dos casillas mas alla
+C 0x9701 0xE7EA paso adelante, en Y
+C 0x9704 0xED5A Y en el calabozo
+C 0x9709 0xE7E8 paso adelante, en X
+C 0x970c 0xED59 X en el calabozo
+C 0x9710 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x9713 0xED5B la casilla
+C 0x971b 0xED5B la casilla
+C 0x9721 escaleras_2_baja: La que baja
+C 0x9724 b03 dib_sube_2: La que sube, a dos casillas
+C 0x972b b03 dib_baja_2: La que baja, a dos casillas
+C 0x9730 0xE7EA paso adelante, en Y
+C 0x9735 0xE7E8 paso adelante, en X
+C 0x9739 0xED5C la X
+C 0x973d b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x9746 dib_puerta_1: Puerta de frente, pegada
+C 0x974c frente_2: A dos casillas, con los lados
+C 0x974f dib_pared_1: Pared de frente, pegada
+C 0x9753 0xED5C la X
+C 0x9757 0xED5C la X
+C 0x975a lado_izq_2: El lado izquierdo, a dos casillas
+C 0x975e 0xED5C la X
+C 0x9762 0xED5C la X
+C 0x9765 lado_der_2: El derecho, a dos casillas
+C 0x9768 0xE7EA paso adelante, en Y
+C 0x976e 0xE7E8 paso adelante, en X
+C 0x9771 0xED5C la X
+C 0x9775 0xED5C la X
+C 0x9779 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x977f frente_2_pared: Pared
+C 0x9782 dib_puerta_2: Puerta de frente, a dos casillas
+C 0x9788 frente_3: A tres
+C 0x978b dib_pared_2: Pared de frente, a dos casillas
+C 0x978f 0xED5C la X
+C 0x9793 0xED5C la X
+C 0x9796 lado_izq_3: El izquierdo, a tres
+C 0x979a 0xED5C la X
+C 0x979d lado_der_3: El derecho, a tres
+C 0x97a2 0xE7EB a la izquierda, en Y
+C 0x97a7 0xE7E9 a la izquierda, en X
+C 0x97ad b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x97b5 lado_izq_2_pared: Pared
+C 0x97b8 dib_puerta_izq_2: Puerta a la izquierda, a dos casillas
+C 0x97be lado_izq_2_hueco: Hueco
+C 0x97c1 dib_lado_izq_2: Pared izquierda, a dos casillas
+C 0x97c5 0xE7EA paso adelante, en Y
+C 0x97ca 0xE7E8 paso adelante, en X
+C 0x97d0 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x97d8 lado_izq_2_fondo: Mas al fondo
+C 0x97db dib_hueco_izq_2: Pasillo a la izquierda, a dos casillas
+C 0x97df 0xE7EB a la izquierda, en Y
+C 0x97e4 0xE7E9 a la izquierda, en X
+C 0x97e8 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x97eb compara con 3
+C 0x97ee dib_fondo_izq_2: Lo que se ve al fondo por la izquierda
+C 0x97f2 0xED5D la X
+C 0x97f6 0xE7EB a la izquierda, en Y
+C 0x97fc 0xED5D la X
+C 0x97ff 0xE7E9 a la izquierda, en X
+C 0x9803 0xED5D la X
+C 0x9806 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x980c 0xED5D la X
+C 0x9813 lado_der_2_pared: Pared
+C 0x9816 dib_puerta_der_2: Puerta a la derecha, a dos casillas
+C 0x981c lado_der_2_hueco: Hueco
+C 0x981f dib_lado_der_2: Pared derecha, a dos casillas
+C 0x9824 0xED5D la X
+C 0x9827 0xE7EA paso adelante, en Y
+C 0x982b 0xED5E la Y
+C 0x9830 0xE7E8 paso adelante, en X
+C 0x9833 0xED5D la X
+C 0x9838 0xED5D la X
+C 0x983c b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x983f compara con 3
+C 0x9841 lado_der_2_fondo: Mas al fondo
+C 0x9844 dib_hueco_der_2: Pasillo a la derecha
+C 0x9848 0xED5E la Y
+C 0x984b 0xE7EB a la izquierda, en Y
+C 0x9850 0xED5D la X
+C 0x9853 0xE7E9 a la izquierda, en X
+C 0x9857 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x985a compara con 3
+C 0x985d dib_fondo_der_2: Y por la derecha
+C 0x9862 0xE7EB a la izquierda, en Y
+C 0x9867 0xE7E9 a la izquierda, en X
+C 0x986d b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x9875 lado_izq_3_pared: Pared
+C 0x9878 dib_puerta_izq_3: Puerta a la izquierda, a tres
+C 0x987e lado_izq_3_hueco: Hueco
+C 0x9881 dib_lado_izq_3: Pared izquierda, a tres casillas
+C 0x9885 0xE7EB a la izquierda, en Y
+C 0x988a 0xE7E9 a la izquierda, en X
+C 0x988e b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x9891 compara con 3
+C 0x9894 b03 dib_fondo_izq_3: Lo ultimo que se ve al fondo por la izquierda
+C 0x989a 0xE7EB a la izquierda, en Y
+C 0x989e 0xED60 la Y
+C 0x98a3 0xE7E9 a la izquierda, en X
+C 0x98a7 0xED5F la X
+C 0x98aa b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x98ad compara con 1
+C 0x98af lado_der_3_pared: Pared
+C 0x98b2 b03 dib_puerta_der_3: Puerta a la derecha, a tres casillas
+C 0x98b8 lado_der_3_hueco: Hueco
+C 0x98bb dib_lado_der_3: Pared derecha, a tres
+C 0x98bf 0xED60 la Y
+C 0x98c2 0xE7EB a la izquierda, en Y
+C 0x98c7 0xED5F la X
+C 0x98ca 0xE7E9 a la izquierda, en X
+C 0x98ce b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x98d1 compara con 3
+C 0x98d4 b03 dib_fondo_der_3: Y por la derecha
+C 0x98d9 0xE7EB a la izquierda, en Y
+C 0x98de 0xE7E9 a la izquierda, en X
+C 0x98e4 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x98ec lado_izq_1_pared: Pared
+C 0x98ef dib_puerta_izq_1: Puerta a la izquierda
+C 0x98f5 lado_izq_1_hueco: Hueco
+C 0x98f8 dib_lado_izq_1: Pared izquierda, a una casilla
+C 0x98fc 0xE7EA paso adelante, en Y
+C 0x9901 0xE7E8 paso adelante, en X
+C 0x9907 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x990f lado_izq_1_fondo: Mas alla
+C 0x9913 dib_borde_1: El canto de la pared de al lado
+C 0x9917 0xE7EB a la izquierda, en Y
+C 0x991c 0xE7E9 a la izquierda, en X
+C 0x9922 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x992a lado_izq_1_lejos: Y al fondo
+C 0x992d dib_hueco_izq_1: El pasillo de la izquierda
+C 0x9931 0xE7EA paso adelante, en Y
+C 0x9936 0xE7E8 paso adelante, en X
+C 0x993a b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x993d compara con 3
+C 0x9941 dib_borde_2: Lo mismo a dos casillas
+C 0x9945 0xED61 la X
+C 0x9949 0xE7EB a la izquierda, en Y
+C 0x994f 0xED61 la X
+C 0x9952 0xE7E9 a la izquierda, en X
+C 0x9956 0xED61 la X
+C 0x9959 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x995f 0xED61 la X
+C 0x9966 lado_der_1_pared: Pared
+C 0x9969 dib_puerta_der_1: Puerta a la derecha
+C 0x996f lado_der_1_hueco: Hueco
+C 0x9972 dib_lado_der_1: Pared derecha, a una casilla
+C 0x9977 0xED61 la X
+C 0x997a 0xE7EA paso adelante, en Y
+C 0x997e 0xED62 la Y
+C 0x9983 0xE7E8 paso adelante, en X
+C 0x9986 0xED61 la X
+C 0x998b 0xED61 la X
+C 0x998f b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x9992 compara con 3
+C 0x9994 lado_der_1_fondo: Mas alla
+C 0x9999 dib_borde_1: El canto de la pared de al lado
+C 0x999d 0xED62 la Y
+C 0x99a0 0xE7EB a la izquierda, en Y
+C 0x99a6 0xED61 la X
+C 0x99a9 0xE7E9 a la izquierda, en X
+C 0x99ad 0xED61 la X
+C 0x99b0 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x99b6 0xED61 la X
+C 0x99bd lado_der_1_lejos: Y al fondo
+C 0x99c0 dib_hueco_der_1: El de la derecha
+C 0x99c5 0xED61 la X
+C 0x99c8 0xE7EA paso adelante, en Y
+C 0x99ce 0xE7E8 paso adelante, en X
+C 0x99d1 0xED61 la X
+C 0x99d7 b01 casilla_calabozo: Que hay en la casilla X = A, Y = E de este piso
+C 0x99da compara con 3
+C 0x99df dib_borde_2: Lo mismo a dos casillas
+C 0x99fb 0xE6D7 la vista: fila 1, columna 2
+C 0x99fe 0xED63 destino
+C 0x9a03 0xED63 destino
+C 0x9a0a DE = HL
+C 0x9a11 tabla t_ladrillo_12
+C 0x9a14 copia: LDIR
+C 0x9a1c 0xED63 destino
+C 0x9a26 copia: LDIR
+C 0x9a2a era 1?
+C 0x9a2b dib_pared_1_fila: Dos filas
+C 0x9a4a 0xE6E7 la vista: fila 2, columna 2
+C 0x9a4d tabla t_ladrillo_12
+C 0x9a50 copia: LDIR
+C 0x9a56 0xE6F7 la vista: fila 3, columna 2
+C 0x9a5c copia: LDIR
+C 0x9a5f 0xE6F7 la vista: fila 3, columna 2
+C 0x9a62 0xED65 destino
+C 0x9a67 0xED65 destino
+C 0x9a6e DE = HL
+C 0x9a75 tabla t_puerta_12
+C 0x9a78 copia: LDIR
+C 0x9a80 0xED65 destino
+C 0x9a8a copia: LDIR
+C 0x9a8e era 1?
+C 0x9a8f dib_puerta_1_fila: Dos filas
+C 0x9a94 0xE74F la vista: fila 8, columna 10
+C 0x9aa4 0xE70A la vista: fila 4, columna 5
+C 0x9aa7 0xED67 destino
+C 0x9aac 0xED67 destino
+C 0x9ab3 DE = HL
+C 0x9aba tabla t_ladrillo_6
+C 0x9abd copia: LDIR
+C 0x9ac5 0xED67 destino
+C 0x9acf copia: LDIR
+C 0x9ad3 era 1?
+C 0x9ad4 dib_pared_2_fila: Dos filas
+C 0x9ae4 0xE70A la vista: fila 4, columna 5
+C 0x9ae7 0xED69 destino
+C 0x9aec 0xED69 destino
+C 0x9af3 DE = HL
+C 0x9afa tabla t_puerta_6
+C 0x9afd copia: LDIR
+C 0x9b05 0xED69 destino
+C 0x9b0f copia: LDIR
+C 0x9b13 era 1?
+C 0x9b14 dib_puerta_2_fila: Dos filas
+C 0x9b1a 0xE71A la vista: fila 5, columna 5
+C 0x9b1d tabla t_ladrillo_6
+C 0x9b20 copia: LDIR
+C 0x9b25 0xE74E la vista: fila 8, columna 9
+C 0x9b2a dib_borde_1_izq: El izquierdo
+C 0x9b2d 0xE6F3 la vista: fila 2, columna 14
+C 0x9b30 dib_borde_1_pon: Seis veces
+C 0x9b33 0xE6E5 la vista: fila 2, columna 0
+C 0x9b4f dib_borde_1_fila: Dos filas
+C 0x9b54 dib_borde_2_izq: El izquierdo
+C 0x9b57 0xE723 la vista: fila 5, columna 14
+C 0x9b5a dib_borde_2_pon: Tres veces
+C 0x9b5d 0xE715 la vista: fila 5, columna 0
+C 0x9b79 dib_borde_2_fila: Dos filas
+C 0x9b7d 0xE6F3 la vista: fila 2, columna 14
+C 0x9b99 dib_lado_der_1_fila: Dos filas
+C 0x9b9e 0xE6D4 la vista: fila 0, columna 15
+C 0x9ba3 0xE6E3 la vista: fila 1, columna 14
+C 0x9ba8 0xE6E4 la vista: fila 1, columna 15
+C 0x9bad 0xE7B3 la vista: fila 14, columna 14
+C 0x9bb2 0xE7B4 la vista: fila 14, columna 15
+C 0x9bb7 0xE7C4 la vista: fila 15, columna 15
+C 0x9bbb 0xE6E5 la vista: fila 2, columna 0
+C 0x9bd7 dib_lado_izq_1_fila: Dos filas
+C 0x9bdc 0xE6C5 las casillas que se ven
+C 0x9be1 0xE6D5 la vista: fila 1, columna 0
+C 0x9be6 0xE6D6 la vista: fila 1, columna 1
+C 0x9beb 0xE7A5 la vista: fila 14, columna 0
+C 0x9bf0 0xE7A6 la vista: fila 14, columna 1
+C 0x9bf5 0xE7B5 la vista: fila 15, columna 0
+C 0x9bf9 0xE6F3 la vista: fila 2, columna 14
+C 0x9c15 dib_puerta_der_1_fila: Dos filas
+C 0x9c1a 0xE6D4 la vista: fila 0, columna 15
+C 0x9c1f 0xE6E3 la vista: fila 1, columna 14
+C 0x9c24 0xE6E4 la vista: fila 1, columna 15
+C 0x9c29 0xE7B3 la vista: fila 14, columna 14
+C 0x9c2e 0xE7B4 la vista: fila 14, columna 15
+C 0x9c33 0xE7C4 la vista: fila 15, columna 15
+C 0x9c37 0xE6E5 la vista: fila 2, columna 0
+C 0x9c53 dib_puerta_izq_1_fila: Dos filas
+C 0x9c58 0xE6C5 las casillas que se ven
+C 0x9c5d 0xE6D5 la vista: fila 1, columna 0
+C 0x9c62 0xE6D6 la vista: fila 1, columna 1
+C 0x9c67 0xE7A5 la vista: fila 14, columna 0
+C 0x9c6c 0xE7A6 la vista: fila 14, columna 1
+C 0x9c71 0xE7B5 la vista: fila 15, columna 0
+C 0x9c75 0xE715 la vista: fila 5, columna 0
+C 0x9c91 dib_hueco_izq_1_fila: Dos filas
+C 0x9c96 0xE705 la vista: fila 4, columna 0
+C 0x9c9b 0xE706 la vista: fila 4, columna 1
+C 0x9ca0 0xE775 la vista: fila 11, columna 0
+C 0x9ca5 0xE776 la vista: fila 11, columna 1
+C 0x9ca9 0xE723 la vista: fila 5, columna 14
+C 0x9cc5 dib_hueco_der_1_fila: Dos filas
+C 0x9cca 0xE713 la vista: fila 4, columna 14
+C 0x9ccf 0xE714 la vista: fila 4, columna 15
+C 0x9cd4 0xE783 la vista: fila 11, columna 14
+C 0x9cd9 0xE784 la vista: fila 11, columna 15
+C 0x9cdd 0xE717 la vista: fila 5, columna 2
+C 0x9d10 dib_lado_izq_2_fila: Tres filas
+C 0x9d15 0xE6E7 la vista: fila 2, columna 2
+C 0x9d1a 0xE6F7 la vista: fila 3, columna 2
+C 0x9d1f 0xE6F8 la vista: fila 3, columna 3
+C 0x9d24 0xE707 la vista: fila 4, columna 2
+C 0x9d29 0xE708 la vista: fila 4, columna 3
+C 0x9d2e 0xE709 la vista: fila 4, columna 4
+C 0x9d33 0xE777 la vista: fila 11, columna 2
+C 0x9d38 0xE778 la vista: fila 11, columna 3
+C 0x9d3d 0xE779 la vista: fila 11, columna 4
+C 0x9d42 0xE787 la vista: fila 12, columna 2
+C 0x9d47 0xE788 la vista: fila 12, columna 3
+C 0x9d4c 0xE797 la vista: fila 13, columna 2
+C 0x9d50 0xE720 la vista: fila 5, columna 11
+C 0x9d83 dib_lado_der_2_fila: Tres filas
+C 0x9d88 0xE6F2 la vista: fila 2, columna 13
+C 0x9d8d 0xE701 la vista: fila 3, columna 12
+C 0x9d92 0xE702 la vista: fila 3, columna 13
+C 0x9d97 0xE710 la vista: fila 4, columna 11
+C 0x9d9c 0xE711 la vista: fila 4, columna 12
+C 0x9da1 0xE712 la vista: fila 4, columna 13
+C 0x9da6 0xE780 la vista: fila 11, columna 11
+C 0x9dab 0xE781 la vista: fila 11, columna 12
+C 0x9db0 0xE782 la vista: fila 11, columna 13
+C 0x9db5 0xE791 la vista: fila 12, columna 12
+C 0x9dba 0xE792 la vista: fila 12, columna 13
+C 0x9dbf 0xE7A2 la vista: fila 13, columna 13
+C 0x9dc3 0xE717 la vista: fila 5, columna 2
+C 0x9de7 dib_puerta_izq_2_fila: Dos filas
+C 0x9dec 0xE6E7 la vista: fila 2, columna 2
+C 0x9df1 0xE6F7 la vista: fila 3, columna 2
+C 0x9df6 0xE6F8 la vista: fila 3, columna 3
+C 0x9dfb 0xE707 la vista: fila 4, columna 2
+C 0x9e00 0xE708 la vista: fila 4, columna 3
+C 0x9e05 0xE709 la vista: fila 4, columna 4
+C 0x9e0a 0xE777 la vista: fila 11, columna 2
+C 0x9e0f 0xE778 la vista: fila 11, columna 3
+C 0x9e14 0xE779 la vista: fila 11, columna 4
+C 0x9e19 0xE787 la vista: fila 12, columna 2
+C 0x9e1e 0xE788 la vista: fila 12, columna 3
+C 0x9e23 0xE797 la vista: fila 13, columna 2
+C 0x9e28 0xE748 la vista: fila 8, columna 3
+C 0x9e2c 0xE720 la vista: fila 5, columna 11
+C 0x9e50 dib_puerta_der_2_fila: Dos filas
+C 0x9e55 0xE6F2 la vista: fila 2, columna 13
+C 0x9e5a 0xE701 la vista: fila 3, columna 12
+C 0x9e5f 0xE702 la vista: fila 3, columna 13
+C 0x9e64 0xE710 la vista: fila 4, columna 11
+C 0x9e69 0xE711 la vista: fila 4, columna 12
+C 0x9e6e 0xE712 la vista: fila 4, columna 13
+C 0x9e73 0xE780 la vista: fila 11, columna 11
+C 0x9e78 0xE781 la vista: fila 11, columna 12
+C 0x9e7d 0xE782 la vista: fila 11, columna 13
+C 0x9e82 0xE791 la vista: fila 12, columna 12
+C 0x9e87 0xE792 la vista: fila 12, columna 13
+C 0x9e8c 0xE7A2 la vista: fila 13, columna 13
+C 0x9e91 0xE752 la vista: fila 8, columna 13
+C 0x9e95 0xE717 la vista: fila 5, columna 2
+C 0x9eb9 dib_hueco_izq_2_fila: Dos filas
+C 0x9ebd 0xE720 la vista: fila 5, columna 11
+C 0x9ee1 dib_hueco_der_2_fila: Dos filas
+C 0x9ee7 0xE729 la vista: fila 6, columna 4
+C 0x9eea 0xE717 la vista: fila 5, columna 2
+C 0x9eef 0xE718 la vista: fila 5, columna 3
+C 0x9ef4 0xE749 la vista: fila 8, columna 4
+C 0x9ef7 0xE747 la vista: fila 8, columna 2
+C 0x9efa 0xE727 la vista: fila 6, columna 2
+C 0x9eff 0xE748 la vista: fila 8, columna 3
+C 0x9f02 0xE728 la vista: fila 6, columna 3
+C 0x9f07 0xE739 la vista: fila 7, columna 4
+C 0x9f0a 0xE757 la vista: fila 9, columna 2
+C 0x9f0d 0xE737 la vista: fila 7, columna 2
+C 0x9f12 0xE758 la vista: fila 9, columna 3
+C 0x9f15 0xE738 la vista: fila 7, columna 3
+C 0x9f1a 0xE759 la vista: fila 9, columna 4
+C 0x9f1d 0xE767 la vista: fila 10, columna 2
+C 0x9f22 0xE768 la vista: fila 10, columna 3
+C 0x9f28 0xE721 la vista: fila 5, columna 12
+C 0x9f2d 0xE730 la vista: fila 6, columna 11
+C 0x9f30 0xE722 la vista: fila 5, columna 13
+C 0x9f35 0xE751 la vista: fila 8, columna 12
+C 0x9f38 0xE731 la vista: fila 6, columna 12
+C 0x9f3d 0xE750 la vista: fila 8, columna 11
+C 0x9f40 0xE752 la vista: fila 8, columna 13
+C 0x9f43 0xE732 la vista: fila 6, columna 13
+C 0x9f48 0xE761 la vista: fila 9, columna 12
+C 0x9f4b 0xE741 la vista: fila 7, columna 12
+C 0x9f50 0xE762 la vista: fila 9, columna 13
+C 0x9f53 0xE740 la vista: fila 7, columna 11
+C 0x9f56 0xE742 la vista: fila 7, columna 13
+C 0x9f5b 0xE771 la vista: fila 10, columna 12
+C 0x9f60 0xE760 la vista: fila 9, columna 11
+C 0x9f63 0xE772 la vista: fila 10, columna 13
+C 0x9f69 0xE71A la vista: fila 5, columna 5
+C 0x9f6e 0xE72A la vista: fila 6, columna 5
+C 0x9f73 0xE72B la vista: fila 6, columna 6
+C 0x9f78 0xE73A la vista: fila 7, columna 5
+C 0x9f7d 0xE73B la vista: fila 7, columna 6
+C 0x9f82 0xE74A la vista: fila 8, columna 5
+C 0x9f87 0xE74B la vista: fila 8, columna 6
+C 0x9f8c 0xE75A la vista: fila 9, columna 5
+C 0x9f91 0xE75B la vista: fila 9, columna 6
+C 0x9f96 0xE76A la vista: fila 10, columna 5
+C 0x9f9c 0xE71F la vista: fila 5, columna 10
+C 0x9fa1 0xE72E la vista: fila 6, columna 9
+C 0x9fa6 0xE72F la vista: fila 6, columna 10
+C 0x9fab 0xE73E la vista: fila 7, columna 9
+C 0x9fb0 0xE73F la vista: fila 7, columna 10
+C 0x9fb5 0xE74E la vista: fila 8, columna 9
+C 0x9fba 0xE74F la vista: fila 8, columna 10
+C 0x9fbf 0xE75E la vista: fila 9, columna 9
+C 0x9fc4 0xE75F la vista: fila 9, columna 10
+C 0x9fc9 0xE76F la vista: fila 10, columna 10
+C 0x9fcf 0xE71A la vista: fila 5, columna 5
+C 0x9fd4 0xE72A la vista: fila 6, columna 5
+C 0x9fd9 0xE72B la vista: fila 6, columna 6
+C 0x9fde 0xE73A la vista: fila 7, columna 5
+C 0x9fe3 0xE73B la vista: fila 7, columna 6
+C 0x9fe8 0xE74A la vista: fila 8, columna 5
+C 0x9fed 0xE74B la vista: fila 8, columna 6
+C 0x9ff2 0xE75A la vista: fila 9, columna 5
+C 0x9ff7 0xE75B la vista: fila 9, columna 6
+C 0x9ffc 0xE76A la vista: fila 10, columna 5

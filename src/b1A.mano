@@ -1,0 +1,446 @@
+B 0xA000 ===== BANCO 1A: las ordenes (hablar, tiendas, cofres, objetos, dinero, rezar...) y el final =====
+D 0xA000 0xA020 t_rutinas_1A  Las dieciseis rutinas que se llaman desde fuera: una por orden del menu, y usar un objeto en la pelea
+F 0xA000 2
+L 0xA020 orden_nada  No hace nada
+D 0xA022 0xA034 t_dx_dy_1A  Lo que suma cada rumbo a la X y a la Y. No la lee nadie: cada fichero de C lleva la suya
+L 0xA034 orden_atacar  Atacar al de delante
+L 0xA03E orden_atacar_si  8: pelea
+L 0xA044 orden_escalera  Subir o bajar: solo en los calabozos
+L 0xA051 orden_escalera_no  11h: no hay escalera
+L 0xA059 usa_escalera  La escalera de la casilla: 3 sube, 4 baja, 5 las dos cosas
+L 0xA06F usa_escalera_si  Hay
+C 0xA082 35h: subir o bajar
+L 0xA094 usa_escalera_sube  Sube
+L 0xA097 usa_escalera_ya  La que sea
+L 0xA098 usa_escalera_cual  3, sube
+C 0xA0AC del primer piso se sale a la calle
+L 0xA0AF usa_escalera_arriba  Un piso arriba
+L 0xA0B8 usa_escalera_baja  4, baja
+L 0xA0C7 usa_escalera_fin  6: ha cambiado de piso
+D 0xA0CA 0xA0E6 t_oficio_gente  Lo que hace cada codigo de F0h a FDh: adivino, medico, armas, armaduras, comida, taberna, objetos, caballos, guardar, iglesia, casino, templo, Lord British y Noriko
+F 0xA0CA 2
+L 0xA0E6 orden_hablar  Hablar con el de delante
+L 0xA0F3 hablar_si  Su frase
+C 0xA105 F0h en adelante: tiene un oficio
+C 0xA112 dos bytes por oficio
+L 0xA123 hablar_vuelve  Vuelve del oficio
+L 0xA126 hablar_dice  Dice la frase
+C 0xA131 F7h: pregunta si o no
+C 0xA149 si, la frase siguiente; no, la otra
+L 0xA141 hablar_que_si  Si: la siguiente
+L 0xA144 hablar_sigue  La frase que toque
+L 0xA14F hablar_segunda  Es la segunda vez seguida que se habla con el?
+L 0xA15D hablar_segunda_2  Compara lo alto
+C 0xA168 A0h: la segunda frase ensena a sobornar
+L 0xA173 hablar_reza  E4h: ensena a rezar
+L 0xA183 hablar_apunta  Con quien se ha hablado
+L 0xA194 hablar_fin  0
+L 0xA196 noriko  Hidaka Noriko pregunta si se ha comprado su disco, con su musica
+C 0xA19E 6Fh
+C 0xA1BD si se dice que no y luego que si, no se lo cree
+L 0xA19C noriko_otra  Lo pregunta hasta que se diga que si
+L 0xA1BA noriko_a_la_primera  A la primera
+L 0xA1BD noriko_dice  Lo que contesta
+L 0xA1C3 noriko_no  No
+L 0xA1C8 noriko_insiste  Otra vez
+L 0xA1CD si_o_no  Menu de si y no: 0, si
+L 0xA1E0 pregunta  Dice A y pregunta; si no, contesta E
+L 0xA205 pregunta_fin  Lo que ha elegido
+L 0xA207 orden_soborno  Sobornar con 100 monedas al de delante: si es un guardia, se va
+L 0xA211 soborno_quien  Quien paga
+L 0xA22C soborno_no  No puede
+L 0xA22E soborno_paga  Paga
+C 0xA243 0Eh: un guardia
+L 0xA24D soborno_fin  0
+L 0xA24F orden_caballo  Montar o bajar del caballo
+L 0xA25E caballo_si  Los hay
+C 0xA274 embarcados, no
+L 0xA277 caballo_pie  A pie
+L 0xA27A caballo_paso  Dos o tres cuadros por paso
+C 0xA28F 61h monta, 62h baja
+L 0xA297 orden_orden  Cambiar el orden de dos del grupo
+C 0xA2B8 65 bytes en la pila, con 33 `push bc`
+C 0xA2F7 guarda el primero
+C 0xA31C el segundo, en su sitio
+C 0xA33C y el guardado
+C 0xA361 los numeros de personaje
+C 0xA3A0 y los oficios con que se pintan
+C 0xA3C9 se pintan otra vez
+L 0xA2CF orden_no  Se deja
+L 0xA2D3 orden_cambia  Los dos
+L 0xA3CD orden_fin  Suelta los 65 bytes
+D 0xA3D3 0xA3E1 t_vende_armas  A como se venden las armas, de la 1 a la 7
+D 0xA3E1 0xA3ED t_vende_armaduras  Las armaduras, de la 1 a la 6
+D 0xA3ED 0xA3F3 t_vende_comida  La comida: 10, 50 y 100
+D 0xA3F3 0xA401 t_vende_armas_dawn  Las armas de Dawn, de la 8 a la 14
+D 0xA401 0xA40B t_vende_objetos  Los objetos: velas, llave, gema, arena y tienda
+D 0xA40B 0xA419 t_compra_armas  A como las compran: armas
+D 0xA419 0xA425 t_compra_armaduras  Armaduras
+D 0xA425 0xA433 t_compra_armas_dawn  Y armas de Dawn
+F 0xA3D3 2
+F 0xA3E1 2
+F 0xA3ED 2
+F 0xA3F3 2
+F 0xA401 2
+F 0xA40B 2
+F 0xA419 2
+F 0xA425 2
+D 0xA433 0xA488 t_tiendas  Las cinco tiendas, 16 bytes: saludo, si compra, ventana, lista, opciones, precios, rutina, y lo de vender
+F 0xA433 16
+L 0xA488 tienda  Una tienda: armas, armaduras, comida u objetos
+C 0xA490 en Dawn, las armas son otras
+C 0xA4B3 el saludo
+L 0xA49D tienda_ficha  Su ficha
+L 0xA4B9 tienda_que  Comprar o vender
+L 0xA4CE tienda_quien  Quien
+L 0xA4D8 tienda_vende  Vende?
+L 0xA4F2 tienda_lista  La lista de lo que hay
+C 0xA53F si no lo puede usar, avisa
+L 0xA54B tienda_precio  El precio
+C 0xA57C le llega?
+C 0xA587 la rutina que se lo da
+L 0xA59F tienda_vuelve  84h: no le cabe
+L 0xA5AD tienda_cobra  Cobra
+L 0xA5BA tienda_mas  85h: algo mas?
+L 0xA5CE tienda_puede  Mira si el oficio puede con eso
+L 0xA5DB tienda_puede_1  Las armas de la 1
+L 0xA5DE tienda_puede_ya  Cual es
+L 0xA602 tienda_puede_arma  Un arma
+L 0xA61A tienda_puede_no  83h: no la puede llevar; aun asi, la quiere?
+L 0xA622 tienda_compra  La tienda compra lo que lleva
+L 0xA636 tienda_compra_arma  Un arma
+L 0xA637 tienda_compra_que  Que vende
+C 0xA63D EDh: la que lleva puesta no
+L 0xA648 tienda_compra_mira  Si es de las que quieren aqui
+L 0xA65A tienda_compra_no  F1h: aqui no la quieren
+L 0xA663 tienda_compra_precio  Cuanto dan
+C 0xA689 D6h
+L 0xA690 tienda_compra_paga  Se la quita y paga
+L 0xA6A3 tienda_compra_quita  La rutina de quitar armas
+L 0xA6A6 tienda_compra_va  A ella
+L 0xA6AE tienda_compra_vuelve  Le da el dinero
+L 0xA6B8 da_arma  Le da un arma
+L 0xA6BE da_arma_dawn  Las de Dawn son de la 8 en adelante
+L 0xA6CA da_armadura  Una armadura
+L 0xA6D0 da_objeto  Un objeto: las velas, de cinco en cinco
+L 0xA6DB da_objeto_uno  Uno
+L 0xA6DE da_objeto_ya  Se lo da
+L 0xA6E3 da_otro_objeto  Uno solo
+L 0xA6E9 quita_arma  Le quita un arma
+L 0xA6EF quita_arma_dawn  De las de Dawn
+L 0xA6FB quita_armadura  Una armadura
+L 0xA701 quita_objeto  Un objeto
+D 0xA707 0xA70D t_raciones  Las raciones que se compran: 10, 50 y 100
+F 0xA707 2
+L 0xA70D da_comida  Le da comida
+L 0xA72D suma_arma  Suma C a su cuenta del arma E: 1 si no puede
+C 0xA750 no mas de nueve clases
+C 0xA766 ni mas de 99
+L 0xA75E suma_arma_mira  Hasta 99
+L 0xA76B suma_arma_no  No puede
+L 0xA76E suma_arma_si  Hecho
+L 0xA773 suma_armadura  Lo mismo con una armadura
+L 0xA793 suma_armadura_si  Hecho
+L 0xA798 suma_objeto  Y con un objeto
+L 0xA7B8 suma_objeto_si  Hecho
+L 0xA7BD compra_o_vende  80h: comprar o vender
+D 0xA7D1 0xA7E1 t_rumores  Lo que se cuenta en la taberna de cada pueblo
+L 0xA7E1 taberna  La taberna: diez monedas el vaso
+C 0xA7E3 88h
+C 0xA813 el tercero y el quinto cuentan algo; el cuarto, que ya son bastantes
+L 0xA7EE taberna_otro  Otro vaso
+L 0xA82A taberna_quinto  El tercero y el quinto: el rumor
+C 0xA835 en el lugar 4 y en el 0Fh hablan del casino
+L 0xA840 taberna_casino  7Fh
+L 0xA849 taberna_rumor  El de ese pueblo
+L 0xA858 taberna_echa  Y despues del quinto, se acabo
+L 0xA865 taberna_mas  82h: otro?
+D 0xA871 0xA877 t_apuestas  10, 50 y 100
+D 0xA877 0xA87D t_manos  Las seis manos que van pasando: piedra, tijeras, papel, papel, tijeras y piedra
+F 0xA871 2
+L 0xA87D casino  Piedra, papel o tijeras
+C 0xA88F cuanto
+C 0xA8B6 le llega?
+L 0xA8BE casino_mano  Que saca
+C 0xA8DD de 18 a 23 pasos
+L 0xA8E1 casino_gira  Las manos van pasando
+L 0xA903 casino_espera  Un rato
+L 0xA910 casino_gira_sigue  Otra
+L 0xA916 casino_mira  Empate: otra vez
+L 0xA928 casino_gana  Gana la que va detras de la otra
+L 0xA93C casino_pierde  Pierde
+L 0xA93D casino_paga  Cobra o paga
+L 0xA948 casino_resta  Paga
+L 0xA952 casino_fin  9Dh gana, 9Eh pierde
+D 0xA965 0xA96F t_adivino  Lo que cobra el adivino: 100, 300, 500, 700 y 900
+F 0xA965 2
+L 0xA96F adivino  El adivino: cuanto mas se paga, otra pista
+C 0xA987 cuanto
+L 0xA9D1 adivino_otro  En los demas sitios
+L 0xA9D2 adivino_dice  C0h a C9h: segun el precio, y si es el de Dawn
+L 0xA9E6 establo  Cuatro caballos, por 800
+C 0xA9F9 ya los tienen
+L 0xA9FD establo_paga  Quien paga
+D 0xAA25 0xAA29 t_templo_dice  Lo que dice cada templo
+D 0xAA29 0xAA2D t_templo_da  El atributo que sube: destreza, sabiduria, inteligencia y fuerza
+L 0xAA2D templo  Un templo de Ambrosia: cien monedas, un punto
+L 0xAA4B templo_paga  Cobra
+C 0xAA63 el que toque
+C 0xAA81 A0h: otras cien?
+L 0xAA86 lord_british  Lord British sube de nivel
+C 0xAAC2 cien puntos por nivel
+C 0xAAD6 CAh: todavia no
+L 0xAADD british_puede  Le llega
+C 0xAAE5 25 es el ultimo
+L 0xAAEC british_sello  Del 5 no se pasa sin la marca del rey
+C 0xAAF9 bit 3
+L 0xAB05 british_sube  Sube: la experiencia entre cien, mas uno
+L 0xAB3A british_tope  Hasta 25
+L 0xAB44 british_pon  Su nivel, y la vida: cien por nivel y cincuenta mas
+D 0xAB71 0xAB78 t_medico  Que hace cada opcion, en los dos medicos
+D 0xAB78 0xAB80 t_medico_precio  100, 100, 200 y 500
+D 0xAB80 0xAB88 t_medico_hace  Quitar el veneno, el catarro, curar y resucitar
+F 0xAB78 2
+F 0xAB80 2
+L 0xAB88 medico  Un medico; los de los lugares 3 y 0Fh hacen mas cosas
+L 0xAB98 medico_otro  Ese
+L 0xAB9D medico_normal  Los demas
+L 0xAB9E medico_menu  6Ah: que hace falta
+C 0xABDA 4: dar sangre
+C 0xABFD sin cien de vida, no
+L 0xAC04 medico_sangre  Cien de vida por treinta monedas
+L 0xAC3F medico_cura  Quien paga
+L 0xAC76 medico_a_todos  Para resucitar, vale un muerto
+L 0xAC77 medico_a_quien  A quien
+L 0xACAA medico_vuelve  75h: no le hacia falta
+L 0xACB7 medico_cobra  Cobra
+L 0xACD5 medico_resucita  Resucita: 13 de cada 100 veces, a cenizas
+L 0xACE4 medico_resucita_si  Esta muerto
+L 0xAD0A medico_resucita_vive  Vive
+L 0xAD17 medico_veneno  Quita el veneno
+L 0xAD25 medico_veneno_si  Lo tenia
+L 0xAD2D medico_catarro  Quita el catarro
+L 0xAD3C medico_catarro_si  Lo tenia
+L 0xAD44 iglesia  La iglesia: confesarse, o devolver un alma por 900
+L 0xAD6B iglesia_alma  A un muerto o a unas cenizas
+L 0xADB1 iglesia_alma_si  Vuelve
+L 0xADC6 guarda  Guarda la partida
+L 0xADDE guarda_sram  Los 41 bytes y los cuatro personajes, a la SRAM
+L 0xADE8 guarda_personajes  Uno
+L 0xAE11 le_llega  Si el personaje A tiene DE monedas
+L 0xAE2C le_llega_no  68h: no le llega
+L 0xAE34 con_quien  La ficha de quien hay delante, si es gente
+C 0xAE44 los monstruos no hablan
+C 0xAE4E ni los barcos
+L 0xAE53 con_quien_nadie  Nadie
+L 0xAE5D con_quien_si  Ese
+L 0xAE5F a_quien_ataca  La de quien hay delante, monstruos tambien
+L 0xAE6E a_quien_ataca_no  Nadie
+L 0xAE78 delante  Quien hay delante del grupo
+L 0xAE88 figura_delante  Que figura es, o FFh
+L 0xAE93 figura_delante_no  Nadie
+D 0xAE96 0xAE9F t_dx_1A  Lo que suma cada rumbo a la X
+D 0xAE9F 0xAEA8 t_dy_1A  Y a la Y
+L 0xAEA8 orden_objeto  Usar un objeto: quien
+L 0xAEB4 orden_objeto_quien  Ese
+D 0xAEC8 0xAEDA t_usa_objeto  Lo que hace cada uno de los nueve
+F 0xAEC8 2
+L 0xAEDA usa_objeto  Elige uno de los que lleva y lo usa
+C 0xAF0C no lleva nada
+L 0xAF07 usa_objeto_nada  30h
+L 0xAF11 usa_objeto_vale  Si vale aqui
+L 0xAF20 usa_objeto_gasta  Los cinco primeros y el iman se gastan
+L 0xAF30 usa_objeto_quita  Uno menos
+L 0xAF37 usa_objeto_hace  Lo usa
+L 0xAF4D usa_objeto_fin  Hecho
+L 0xAF4E usa_vela  Vela: 230 pasos de luz
+L 0xAF55 usa_gema  Gema: el mapa
+L 0xAF5A usa_tienda  Tienda de campana: 100 de vida a los cuatro
+L 0xAF86 usa_llave  Llave: abre la puerta de delante
+C 0xAF89 C8h: una puerta cerrada
+L 0xAF96 usa_llave_si  La hay
+C 0xAFC6 11h: abierta
+L 0xAFCE usa_arena  Arena del tiempo: se para diez turnos
+L 0xAFD5 usa_pico_plata  Pico de plata: en X = 32, Y = 3 de Sosaria sale el Tenno Tsurugi
+L 0xAFFB usa_pico_plata_no  5Fh: nada
+L 0xB003 usa_pico_oro  Pico de oro: en X = 19, Y = 44, la armadura de la tierra
+L 0xB029 usa_pico_oro_no  60h: nada
+L 0xB031 usa_cuerno  Cuerno de plata: su musica
+C 0xB045 en la pelea no sirve
+L 0xB04F usa_cuerno_mapa  Alguien tiene que llevar la marca de la serpiente
+C 0xB059 delante de ella, por arriba o por abajo
+L 0xB06E usa_cuerno_serpiente  La serpiente se hunde: cuatro casillas de agua
+L 0xB092 usa_cuerno_nada  5Ch: nada
+L 0xB098 usa_cuerno_fin  Vuelve la musica
+L 0xB0A3 hay_marca_serpiente  Si alguno de los cuatro la lleva
+L 0xB0C3 hay_marca_serpiente_si  Si
+L 0xB0C6 hay_marca_serpiente_no  No
+L 0xB0C8 usa_iman  Iman de corazones: 4, al castillo de Lord British
+D 0xB0D1 0xB119 t_objeto_vale  Donde vale cada objeto: nueve filas de ocho sitios
+F 0xB0D1 8
+L 0xB119 objeto_donde  Si el objeto A vale aqui
+C 0xB13E en el castillo de Exodus vale siempre su columna, tambien en la pelea: alli no se puede parar el tiempo con la arena
+C 0xB142 en las demas peleas, la ultima
+L 0xB153 objeto_donde_fin  0, 1 o 2
+D 0xB158 0xB16A t_dar  Dar un objeto, un arma o una armadura: la lista, darla y quitarla
+F 0xB158 6
+L 0xB16A orden_dar  Dar algo a otro
+C 0xB183 1Dh: a Noriko, la flor
+L 0xB178 dar_quien  Quien da
+C 0xB19D no la lleva
+L 0xB1A2 dar_flor  La flor: a cambio, el iman de corazones
+L 0xB1BF dar_flor_primera  El primero
+L 0xB1C2 dar_flor_dice  Lo que contesta
+L 0xB1DB dar_que  5Bh: objeto, arma o armadura
+L 0xB1F7 dar_cual  Cual, que no lo lleve puesto
+C 0xB205 a quien
+L 0xB213 dar_no  Se deja
+L 0xB215 dar_da  Se lo da
+L 0xB23B dar_quita  Y se lo quita al otro
+L 0xB253 dar_fin  F3h
+L 0xB25B elige_cosa  Elige un objeto, arma o armadura de los que lleva; C, el mensaje si lo lleva puesto
+C 0xB26E la lista que toque
+L 0xB292 elige_cosa_vuelve  Que ha elegido
+L 0xB2A0 elige_cosa_nada  FEh: no lleva nada
+L 0xB2AC elige_cosa_mira  Si es arma o armadura
+C 0xB2C4 cuantas tiene
+L 0xB2C9 elige_cosa_armadura  Armadura
+L 0xB2D7 elige_cosa_una  Solo tiene una
+L 0xB2EB elige_cosa_puesta  La que lleva
+L 0xB2F0 elige_cosa_compara  Es esa?
+L 0xB300 elige_cosa_fin  La que sea
+L 0xB306 dice_nada  30h: no lleva nada
+D 0xB30D 0xB331 t_rotulos_estado  Los rotulos: atributos, MMP, MHP, EXP y GOLD
+L 0xB331 orden_estado  La pantalla de estado de los cuatro
+L 0xB337 estado_pinta  Los cuatro
+C 0xB36C elige a uno
+L 0xB38B estado_fin  Vuelve
+L 0xB39E estado_uno  Uno: retrato y numeros
+C 0xB3C4 la fuerza
+C 0xB3EB la destreza
+C 0xB404 la inteligencia
+C 0xB435 la sabiduria
+C 0xB45F la magia maxima
+C 0xB484 la vida maxima
+C 0xB499 la experiencia
+C 0xB4C9 el dinero
+D 0xB4E2 0xB4E6 t_ropa_arma  "Arma"
+D 0xB4E6 0xB4EA t_ropa_armadura  "Armadura"
+D 0xB4EA 0xB4F5 t_ropa_flor  "Flor de Ambrosia"
+L 0xB4F5 cambia_ropa  Lo que lleva uno: arma y marcas, y armadura y tablillas
+L 0xB50C ropa_dos  Las dos listas
+L 0xB50F ropa_otra  Una
+C 0xB53C la flor
+L 0xB556 ropa_titulo  Su titulo
+L 0xB566 ropa_titulo_arma  Arma
+L 0xB569 ropa_elige  Elige
+L 0xB585 ropa_lista_arma  Las armas
+L 0xB588 ropa_lista_va  A la lista
+L 0xB592 ropa_vuelve  Que ha elegido
+C 0xB5A7 si no puede con ella, otra vez
+L 0xB5B6 ropa_pon_arma  Se pone el arma
+L 0xB5CB ropa_sigue  La otra lista
+L 0xB5D5 ropa_nombres  Su raza y su oficio
+L 0xB5F0 ropa_marcas  Sus marcas (E = 0) o sus tablillas
+L 0xB601 ropa_marcas_0  Las marcas
+L 0xB606 ropa_marcas_ya  Los cuatro bits
+L 0xB610 ropa_marcas_bit  Uno
+L 0xB63C ropa_marcas_marca  Una marca
+L 0xB64B ropa_marcas_sigue  El siguiente
+L 0xB650 lista_armas  La lista de sus armas
+L 0xB67B lista_armaduras  La de sus armaduras
+L 0xB6A6 lista_objetos  Y la de sus objetos
+D 0xB6C2 0xB6C8 t_escribe_cosa  Como se escribe un arma, una armadura y un objeto
+D 0xB6C8 0xB6CE t_cuenta_cosa  Y como se cuentan
+F 0xB6C2 2
+F 0xB6C8 2
+L 0xB6CE lista_cosas  Una lista de lo que tiene, con cuantas; devuelve la elegida, FEh si no hay nada
+C 0xB6D1 diez bytes en la pila: que cosa hay en cada linea
+C 0xB700 cuantas clases tiene
+L 0xB701 lista_vuelve  Dos filas por linea
+L 0xB70C lista_ventana  La ventana
+L 0xB742 lista_otra  Una
+C 0xB753 no tiene ninguna
+C 0xB78B la que lleva puesta
+C 0xB79B con un punto delante
+L 0xB79E lista_escribe  Su nombre
+L 0xB7C4 lista_cuantas  Cuantas, si se pide
+L 0xB7D5 lista_cifra  Dos cifras
+L 0xB7EF lista_sigue  La siguiente
+L 0xB7F7 lista_menu  Elige
+L 0xB810 lista_cual  Que cosa es esa linea
+L 0xB819 lista_fin  Suelta la pila
+L 0xB81F orden_abrir  Abrir un cofre, o coger una flor
+L 0xB832 abrir_quien  Quien lo abre: 50 contra la trampa
+L 0xB849 abrir_flor  En Ambrosia, la casilla 1Bh es una flor
+L 0xB864 abrir_flor_quien  Quien la coge
+L 0xB880 abrir_flor_primera  Aun no llevaba
+L 0xB883 abrir_flor_ya  Solo una por persona
+L 0xB89D abrir_nada  0Fh: no hay nada
+L 0xB8A5 orden_comida  Reparte la comida a partes iguales
+C 0xB8B7 entre cuatro
+D 0xB8D0 0xB8D6 t_pasar_dinero  10, 100 y 1.000
+F 0xB8D0 2
+L 0xB8D6 orden_dinero  Pasa dinero de uno a otro
+L 0xB8E8 dinero_cuanto  Cuanto
+L 0xB904 dinero_a_quien  A quien
+L 0xB914 dinero_pasa  Lo que tenga, si no le llega
+L 0xB943 dinero_pasa_ya  Resta y suma
+L 0xB97C dinero_fin  Suelta la pila
+D 0xB980 0xB984 t_gp  La cifra y "GP"
+L 0xB984 ventana_dinero  Una ventana con lo que tiene
+L 0xB9B5 paga  Suma DE al dinero de A, y la ventana
+L 0xB9CE paga_quien_2  F9h: quien paga
+L 0xB9DA paga_quien  Quien paga, y su dinero
+L 0xB9E6 paga_quien_fin  Ese
+D 0xB9E8 0xB9EC t_da_tablilla  El mensaje de cada tablilla: amor, luna, sol y muerte
+L 0xB9EC orden_rezar  Rezar
+L 0xB9F8 rezar_quien  Quien reza
+C 0xBA0A en el lugar 7, X = 48, Y = 48: el cuerno de plata
+L 0xBA36 rezar_templo  En un templo de Ambrosia, la tablilla
+C 0xBA4B con el sacerdote delante
+C 0xBA5A un bit por templo
+C 0xBA6D ya la tiene
+C 0xBA8F lo que oye
+L 0xBAA2 rezar_exodus  Delante de los altares de Exodus, con las cuatro tablillas
+C 0xBAB0 la fila 11
+C 0xBABB y las cuatro columnas del centro
+L 0xBAC6 rezar_nada  57h: nada
+L 0xBACE tienen_cuatro  Si entre todos tienen las cuatro tablillas
+L 0xBAE5 tienen_cuatro_no  No
+D 0xBAE7 0xBAEB t_orden_altares  El orden: amor, sol, luna y muerte
+L 0xBAEB altares  Poner las cuatro tablillas
+C 0xBAEE a oscuras
+C 0xBB0D la musica 12
+C 0xBB17 48h: se oye una voz
+C 0xBB25 4Dh: las cuatro
+L 0xBB2F altares_otro  Uno
+C 0xBB74 si no es la suya, se apunta y sigue
+L 0xBB80 altares_sigue  El siguiente
+L 0xBB85 altares_mira  Alguna mal: 7, mueren los cuatro
+L 0xBB94 altares_bien  Todas bien
+C 0xBBA3 seis destellos
+C 0xBBB7 FFh: el final
+L 0xBBBA vacia_gente  Ya no hay nadie en el castillo
+L 0xBBBD vacia_gente_otro  Otro
+L 0xBBD0 vacia_gente_fin  Ni por salir
+L 0xBBD6 ankh  El castillo a la luz, y el Ankh
+C 0xBBDC los altares, apagados: la casilla 0Ah
+C 0xBC34 FAh: el Ankh
+C 0xBC43 E3h: el castillo se hunde
+C 0xBC4F E4h: hay que salir
+L 0xBC54 exodus_cae  Todos los altares cerrados
+C 0xBC79 53h
+C 0xBC83 54h
+C 0xBC8E E2h
+L 0xBC99 altares_vista  Los cuatro altares, con sus dibujos
+C 0xBCE8 y sus casillas: la 22h
+L 0xBD18 siete  Devuelve 7. No la llama nadie
+D 0xBD1B 0xBD3B pal_exodus  La paleta de la escena de los altares
+L 0xBD3B paleta_exodus  La pone
+D 0xBD48 0xBE32 t_huida  El camino de la huida: las 116 casillas que quedan firmes
+F 0xBD48 2
+L 0xBE32 prepara_huida  Marca esas casillas en la copia del mapa: las demas se pueden hundir
+L 0xBE40 prepara_huida_otra  Una
+L 0xBE62 pon_casilla_punto  La casilla C en el punto X = HL, Y = DE del mapa
+D 0xBE9B 0xC000 hueco_1A  Ceros hasta el final del banco
